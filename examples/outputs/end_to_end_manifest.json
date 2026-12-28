@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "benchmark_stage": "INTEGRATED_WORKFLOW_BENCHMARK",
+  "generated_date": "2026-12-28",
+  "calculation_id": "end_to_end_he_i_10830",
+  "status": "success",
+  "synthetic_fixture": true,
+  "is_observation": false,
+  "configuration_file": "examples/inputs/end_to_end_slab.json",
+  "configuration_sha256": "ae74a88ba719bec9fa0eef2c0b53a2a6a8d3673c349aca533e14cb451bfe9cdc",
+  "configuration_canonical_sha256": "c215db237054f3c389752540627e637060e36da7f57614ce0d30cb7d4b556dcd",
+  "engine_version": "1.0.0",
+  "engine_workflow_schema_version": "1.0",
+  "outputs": {
+    "result_json": "examples/outputs/end_to_end_result.json",
+    "result_json_sha256": "8b19561a1db5d417471864ab0ab7b12e7c7f3256514996beaccbe4dd119b038d",
+    "stokes_hdf5": "examples/outputs/end_to_end_result.h5",
+    "stokes_hdf5_sha256": "07067c9a4ccdb6da698d263ce56f7bd372b43c5518666c32b4e2becddecc23b3"
+  },
+  "checks": {
+    "preflight_complete": true,
+    "single_see_reused": true,
+    "standardized_validation_ok": true,
+    "hdf5_roundtrip": {
+      "validation_ok": true,
+      "arrays_bitwise_equal": {
+        "wavelength": true,
+        "I": true,
+        "Q": true,
+        "U": true,
+        "V": true
+      }
+    },
+    "deterministic_repeat": true,
+    "all_stages_connected": [
+      "atomic_data_registry",
+      "atomic_model_and_magnetic_hamiltonian",
+      "radiation_field_tensors",
+      "statistical_equilibrium_density_matrix",
+      "hanle_diagnostics",
+      "zeeman_diagnostics",
+      "collision_summary",
+      "polarized_line_coefficients",
+      "propagation_and_stokes_transfer",
+      "hazel_reference_backend",
+      "validation_and_diagnostics"
+    ],
+    "missing_inputs": [],
+    "affected_calculations": []
+  },
+  "warnings": [
+    "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+    "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+    "Weak-field linear Zeeman approximation is NOT valid at this field (B=50 G, mixing=3.144e-04, shift deviation fraction=5.064e-03); only the exact field-dressed components are normative.",
+    "Exact H_B is within each LS term only; inter-term/configurations mixing is neglected in M2-A (higher-term/inter-term boundary not quantifiable from the two-term atomic model) and 3He hyperfine structure is omitted.",
+    "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+    "Synthetic fixture note: integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+  ],
+  "limitations": [
+    "Homogeneous single slab only; no 3D atmospheric structure, escape, stellar-disk spatial integration, occultation, planet transit geometry or covering fractions.",
+    "No continuum opacity/emission, other species, line overlap or scattering phase matrix; line-only coefficients plus external boundary condition.",
+    "No magnetic inversion or observational fitting; synthetic configurations are not observations.",
+    "Collision-enabled results are conditional on explicitly supplied partial/flagged rate models.",
+    "The integrated engine is a homogeneous local slab atomic line synthesis; it is not a planetary transit/3D atmosphere/escape/stellar-disk LOS/inversion model.",
+    "Missing measured Lande g, quantitative A/f uncertainties, complete collisional/photoionization/recombination data remain flagged; no imaginary/undocumented inputs are inserted."
+  ],
+  "no_modifications": [
+    "Original ISEF project (not modified)",
+    "HAZEL source (not modified)",
+    "External reference environment (not bundled)"
+  ]
+}

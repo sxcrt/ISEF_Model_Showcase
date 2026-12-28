@@ -1,0 +1,693 @@
+{
+  "schema_version": "1.0",
+  "benchmark_stage": "INTEGRATED_WORKFLOW_BENCHMARK",
+  "generated_date": "2026-12-24",
+  "title": "Solar full-Stokes benchmark data inspection and compatibility assessment",
+  "data_origin": "SOLAR observations/products only; not exoplanet observations; ExoData read-only (no files modified)",
+  "firs_2023_09_20": {
+    "level_1_5": {
+      "file": "data/raw/SSODA/FIRS_20230920/firs_20230920_142717_l1.5.fits",
+      "size_bytes": 4920580800,
+      "sha256": "a6b19b431c14f0d2549514f4dbeb5a7a154b1b56babd28545f103ba4f6875d69",
+      "hdus": [
+        "PRIMARY",
+        "Stokes-I",
+        "Stokes-Q",
+        "Stokes-U",
+        "Stokes-V",
+        "lambda-coordinate",
+        "time-coordinate"
+      ],
+      "data_shape_numpy": [
+        503,
+        300,
+        1019
+      ],
+      "axes_interpretation": "FITS axes: axis1 HPLN spatial x=1019, axis2 HPLT spatial y=300, axis3 WAVE=503; numpy array shape (503 wavelength, 300 y, 1019 x)",
+      "wavelength_angstrom": {
+        "min": 10818.950923487419,
+        "max": 10858.002638461568,
+        "step_median": 0.03836121313725016,
+        "frame_header": "CTYPE3=WAVE, CUNIT3=Angstrom; air/vacuum not explicitly labelled in L1.5 header",
+        "resolving_power_approx": 282537.38332508394
+      },
+      "time_coordinate_s": {
+        "min": 52048.0,
+        "max": 55763.0,
+        "n_scans": 300
+      },
+      "calibration": {
+        "bunit": "Corrected DN",
+        "steps": {
+          "ORIGIN": "NMSU/SSOC",
+          "TELESCOP": "DST",
+          "INSTRUME": "FIRS",
+          "DATA_LEV": 1.5,
+          "DATE_OBS": "2023-09-20T14:27:28.000",
+          "DATE_END": "2023-09-20T15:29:23.000",
+          "BUNIT": "Corrected DN",
+          "FOVX": 90.0,
+          "FOVY": 75.45,
+          "EXPTIME": 125,
+          "PRSTEP1": "DARK-SUBTRACTION,FLATFIELDING",
+          "PRSTEP2": "POLARIZATION-CALIBRATION",
+          "PRSTEP3": "PREFILTER,FRINGE-CORRECTIONS",
+          "PRSTEP4": "WAVELENGTH-CALIBRATION",
+          "PRSTEP5": "CORRECT-POINTING"
+        },
+        "absolute_flux_calibrated": false,
+        "uncertainty_hdu_present": false,
+        "note": "Corrected DN relative counts; no error/uncertainty cube in acquired L1.5 file."
+      },
+      "sample_central_pixel": {
+        "index_yx": [
+          150,
+          509
+        ],
+        "stokes_stats": {
+          "n_wavelength_points": 503,
+          "finite_counts": {
+            "I": 503,
+            "Q": 503,
+            "U": 503,
+            "V": 503
+          },
+          "I": {
+            "min": 2559.6171510107656,
+            "max": 9471.834725722509,
+            "max_abs": 9471.834725722509,
+            "rms": 5253.451319525462
+          },
+          "Q": {
+            "min": -1037.6480541331352,
+            "max": 652.5049450500858,
+            "max_abs": 1037.6480541331352,
+            "rms": 70.10233313769608
+          },
+          "U": {
+            "min": -742.3723502067346,
+            "max": 423.2494271144697,
+            "max_abs": 742.3723502067346,
+            "rms": 50.16305613363709
+          },
+          "V": {
+            "min": -619.4066396012229,
+            "max": 291.82833448545557,
+            "max_abs": 619.4066396012229,
+            "rms": 43.32510843594453
+          },
+          "diagnostic_ratios_over_abs_I": {
+            "max_abs_linear_polarization": 0.13470088156075127,
+            "max_abs_abs_circular_polarization": 0.08498184478422338,
+            "peak_abs_V": 619.4066396012229,
+            "peak_abs_Q": 1037.6480541331352,
+            "peak_abs_U": 742.3723502067346
+          }
+        }
+      }
+    },
+    "level_1_5_derived_maps": {
+      "file": "data/raw/SSODA/FIRS_20230920/firs_20230920_142717_l1.5_derived_parameter_maps.fits",
+      "size_bytes": 21827520,
+      "sha256": "3425eb06d4045d2b55abbc264cea1927663e2eddea76ecfe0c6c35706316ece5",
+      "hdus": [
+        "PRIMARY",
+        "INT-ABSCPL-0",
+        "INT-ABSCPL-1",
+        "INT-ABSCPL-2",
+        "MEAN-CPL-0",
+        "MEAN-CPL-1",
+        "MEAN-CPL-2",
+        "NET-CPL-0",
+        "NET-CPL-1",
+        "NET-CPL-2",
+        "MEAN-LPL-0",
+        "MEAN-LPL-1",
+        "MEAN-LPL-2",
+        "VLOS-0",
+        "VLOS-1",
+        "VLOS-2",
+        "VWIDTH-0",
+        "VWIDTH-1",
+        "VWIDTH-2"
+      ],
+      "note": "initial data assessment derived circular/linear polarization, VLOS and VWIDTH maps; no uncertainty arrays."
+    },
+    "level_2": {
+      "file": "data/raw/SSODA/FIRS_20230920/firs_hazel_HeI_SiI_20230920_142717_l2.fits",
+      "size_bytes": 1539771840,
+      "sha256": "6489056235d132117c2b53179164c0696a879b7f46abe975f612f73516532417",
+      "hdus": [
+        "PRIMARY",
+        "CHROMOSPHERE",
+        "PHOTOSPHERE",
+        "Stokes-I/Ic",
+        "Stokes-Q/Ic",
+        "Stokes-U/Ic",
+        "Stokes-V/Ic",
+        "SYNTHETICStokes-I",
+        "SYNTHETICStokes-Q",
+        "SYNTHETICStokes-U",
+        "SYNTHETICStokes-V",
+        "CHISQ",
+        "lambda-coordinate"
+      ],
+      "primary_metadata": {
+        "DATE": "2024-03-22T17:10:54",
+        "ORIGIN": "NMSU/SSOC",
+        "TELESCOP": "DST",
+        "INSTRUME": "FIRS",
+        "DATA_LEV": 2,
+        "DATE_OBS": "2023-09-20T14:27:28.000",
+        "PRSTEP5": "HAZEL2-INVERSION"
+      },
+      "wavelength_angstrom": {
+        "min": 10824.014603621592,
+        "max": 10831.4566789703,
+        "step_median": 0.03836121313725016,
+        "n_points": 195
+      },
+      "stokes_cube_shape_numpy": [
+        251,
+        299,
+        195
+      ],
+      "chromosphere_binary_table": {
+        "columns": [
+          {
+            "name": "Bx",
+            "unit": "Gauss",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "Bx_err",
+            "unit": "Gauss",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "By",
+            "unit": "Gauss",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "By_err",
+            "unit": "Gauss",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "Bz",
+            "unit": "Gauss",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "Bz_err",
+            "unit": "Gauss",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "v",
+            "unit": "km/s",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "v_err",
+            "unit": "km/s",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "deltav",
+            "unit": "km/s",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "deltav_err",
+            "unit": "km/s",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "tau",
+            "unit": "log10(OpticalDepth)",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "tau_err",
+            "unit": "log10(OpticalDepth)",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "a",
+            "unit": "Damping",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "a_err",
+            "unit": "Damping",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "beta",
+            "unit": "plasmaB",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "beta_err",
+            "unit": "plasmaB",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "ff",
+            "unit": "FillFactor",
+            "shape": [
+              251,
+              299
+            ]
+          },
+          {
+            "name": "ff_err",
+            "unit": "FillFactor",
+            "shape": [
+              251,
+              299
+            ]
+          }
+        ],
+        "note": "HAZEL Level-2 atmospheric maps Bx,By,Bz,v,deltav,tau,a,beta,ff and errors; 299x251 pixels, plus 73-level Si I photosphere table."
+      },
+      "photosphere_columns": [
+        "logTau",
+        "Bx",
+        "Bx_err",
+        "By",
+        "By_err",
+        "Bz",
+        "Bz_err",
+        "T",
+        "T_err",
+        "v",
+        "v_err",
+        "vmac",
+        "vmic",
+        "vmic_err",
+        "ff",
+        "ff_err"
+      ],
+      "selected_pixel": {
+        "selection": "minimum CHISQ pixel in acquired L2 cube",
+        "index_yx": [
+          130,
+          145
+        ],
+        "chisq": 0.22597610949297423,
+        "chromosphere_parameters": {
+          "Bx": 9.755462671440796,
+          "Bx_err": 16.107195990082616,
+          "By": 2.3391360612998824,
+          "By_err": 4.592558768088107,
+          "Bz": 10.76209939398376,
+          "Bz_err": 17.87919017172165,
+          "v": 2.3887665095756105,
+          "v_err": 0.2697468026072474,
+          "deltav": 13.56689735622338,
+          "deltav_err": 11.597438888770094,
+          "tau": 0.3420953445264391,
+          "tau_err": 22.76895451745278,
+          "a": 0.05624362692519801,
+          "a_err": 22.75313362693247,
+          "beta": 1.0127824865516095,
+          "beta_err": 247.71540560282818,
+          "ff": 1.0499998334305003,
+          "ff_err": 8583673.259015875
+        },
+        "observed_stokes_stats": {
+          "n_wavelength_points": 195,
+          "finite_counts": {
+            "I": 195,
+            "Q": 195,
+            "U": 195,
+            "V": 195
+          },
+          "I": {
+            "min": 0.2826988705535014,
+            "max": 0.5096699587072046,
+            "max_abs": 0.5096699587072046,
+            "rms": 0.46830722487855453
+          },
+          "Q": {
+            "min": 0.0,
+            "max": 0.0,
+            "max_abs": 0.0,
+            "rms": 0.0
+          },
+          "U": {
+            "min": -0.01982502428475055,
+            "max": 0.010827819113688603,
+            "max_abs": 0.01982502428475055,
+            "rms": 0.003019540221555948
+          },
+          "V": {
+            "min": -0.051338777238712614,
+            "max": 0.04605827128726808,
+            "max_abs": 0.051338777238712614,
+            "rms": 0.010952425002463241
+          },
+          "diagnostic_ratios_over_abs_I": {
+            "max_abs_linear_polarization": 0.07012770955163268,
+            "max_abs_abs_circular_polarization": 0.1541549067586939,
+            "peak_abs_V": 0.051338777238712614,
+            "peak_abs_Q": 0.0,
+            "peak_abs_U": 0.01982502428475055
+          }
+        },
+        "hazel_synthetic_stokes_stats": {
+          "n_wavelength_points": 195,
+          "finite_counts": {
+            "I": 195,
+            "Q": 195,
+            "U": 195,
+            "V": 195
+          },
+          "I": {
+            "min": 0.2939591422078695,
+            "max": 0.5093419947189094,
+            "max_abs": 0.5093419947189094,
+            "rms": 0.468095197455272
+          },
+          "Q": {
+            "min": -5.311192368147762e-07,
+            "max": 0.002847042477139364,
+            "max_abs": 0.002847042477139364,
+            "rms": 0.0004009492054459945
+          },
+          "U": {
+            "min": -0.015615921187762463,
+            "max": 0.013951606316979307,
+            "max_abs": 0.015615921187762463,
+            "rms": 0.0029066869798149405
+          },
+          "V": {
+            "min": -0.047136782033126344,
+            "max": 0.04461756849299381,
+            "max_abs": 0.047136782033126344,
+            "rms": 0.011059304351520128
+          },
+          "diagnostic_ratios_over_abs_I": {
+            "max_abs_linear_polarization": 0.05399842693966927,
+            "max_abs_abs_circular_polarization": 0.14631813544440217,
+            "peak_abs_V": 0.047136782033126344,
+            "peak_abs_Q": 0.002847042477139364,
+            "peak_abs_U": 0.015615921187762463
+          }
+        },
+        "observed_vs_hazel_synthetic_consistency": {
+          "I": {
+            "n_finite": 195,
+            "correlation_obs_vs_hazel_synthetic": 0.9933623358642621,
+            "rms_difference": 0.0059386486852814075,
+            "observed_max_abs": 0.5096699587072046,
+            "synthetic_max_abs": 0.5093419947189094
+          },
+          "Q": {
+            "n_finite": 195,
+            "correlation_obs_vs_hazel_synthetic": null,
+            "rms_difference": 0.0004009492054459945,
+            "observed_max_abs": 0.0,
+            "synthetic_max_abs": 0.002847042477139364
+          },
+          "U": {
+            "n_finite": 195,
+            "correlation_obs_vs_hazel_synthetic": 0.8860356721690076,
+            "rms_difference": 0.0017646798631946524,
+            "observed_max_abs": 0.01982502428475055,
+            "synthetic_max_abs": 0.015615921187762463
+          },
+          "V": {
+            "n_finite": 195,
+            "correlation_obs_vs_hazel_synthetic": 0.9817380409495284,
+            "rms_difference": 0.0025084783318925705,
+            "observed_max_abs": 0.051338777238712614,
+            "synthetic_max_abs": 0.047136782033126344
+          }
+        },
+        "note": "This is consistency of the acquired HAZEL Level-2 product's own synthetic vs observed profiles, NOT validation of our engine."
+      },
+      "uncertainty_information": "Atmospheric parameter uncertainties present in CHROMOSPHERE table; CHISQ map present; no independent per-wavelength Stokes noise/error cube found in acquired HDUs."
+    }
+  },
+  "gregor_gris_2014": {
+    "quiet_sun_20140508": {
+      "available": true,
+      "directory": "data/raw/GREGOR/GRIS/gris_20140508_000/gris_20140508_000/l1/l1data",
+      "fits_file_count": 44,
+      "first_file": "data/raw/GREGOR/GRIS/gris_20140508_000/gris_20140508_000/l1/l1data/gris-sp_l1_20140508T091612_000_wl1083_001_0001_v1.fits",
+      "first_file_size_bytes": 7617600,
+      "shape_numpy_first_file": [
+        4,
+        1010,
+        470,
+        1
+      ],
+      "stokes_axis": "CTYPE4=STOKES, CRVAL4=1, CDELT4=1; numpy axis 0 has length 4 (I,Q,U,V order per header)",
+      "wavelength_angstrom": {
+        "start": 10823.529,
+        "end_approx": 10841.769702,
+        "step": 0.018078,
+        "resolving_power_approx": 598712.7447726518,
+        "frame_header": "CTYPE3=WAVE, CUNIT3=Angstrom; air/vacuum frame not explicit in inspected header"
+      },
+      "header": {
+        "INSTRUME": "GRIS",
+        "TELESCOP": "GREGOR",
+        "DATE-OBS": "2014-05-08T09:16:12",
+        "BUNIT": "phot.flux",
+        "EXPTIME": 1000.0,
+        "CHECKSUM": "3kel4jbk3jbk3jbk"
+      },
+      "data_level": "Level 1.0 (header/granule naming and header calibration keywords)",
+      "error_arrays_present": false,
+      "inversion_products_acquired": false,
+      "sample_central_pixel": {
+        "spatial_index": 235,
+        "stokes_stats": {
+          "n_wavelength_points": 1010,
+          "finite_counts": {
+            "I": 1010,
+            "Q": 1010,
+            "U": 1010,
+            "V": 1010
+          },
+          "I": {
+            "min": 31142.0,
+            "max": 72262.0,
+            "max_abs": 72262.0,
+            "rms": 67122.6149888957
+          },
+          "Q": {
+            "min": -322.0,
+            "max": 417.0,
+            "max_abs": 417.0,
+            "rms": 107.85042355682307
+          },
+          "U": {
+            "min": -330.0,
+            "max": 330.0,
+            "max_abs": 330.0,
+            "rms": 101.39345966760547
+          },
+          "V": {
+            "min": -480.0,
+            "max": 350.0,
+            "max_abs": 480.0,
+            "rms": 134.68110116085697
+          },
+          "diagnostic_ratios_over_abs_I": {
+            "max_abs_linear_polarization": 0.010127321504665344,
+            "max_abs_abs_circular_polarization": 0.010175680790897553,
+            "peak_abs_V": 480.0,
+            "peak_abs_Q": 417.0,
+            "peak_abs_U": 330.0
+          }
+        }
+      },
+      "note": "Full-Stokes solar He I 10830 triplet observations; no per-pixel uncertainty arrays or inversion products in acquired archive."
+    },
+    "sunspot_20140507": {
+      "available": true,
+      "directory": "data/raw/GREGOR/GRIS/gris_20140507_002/gris_20140507_002/l1/l1data",
+      "fits_file_count": 160,
+      "first_file": "data/raw/GREGOR/GRIS/gris_20140507_002/gris_20140507_002/l1/l1data/gris-sp_l1_20140507T092036_002_wl1083_001_0001_v1.fits",
+      "first_file_size_bytes": 7583040,
+      "shape_numpy_first_file": [
+        4,
+        1010,
+        468,
+        1
+      ],
+      "stokes_axis": "CTYPE4=STOKES, CRVAL4=1, CDELT4=1; numpy axis 0 has length 4 (I,Q,U,V order per header)",
+      "wavelength_angstrom": {
+        "start": 10823.532,
+        "end_approx": 10841.756558,
+        "step": 0.018062,
+        "resolving_power_approx": 599243.2731701914,
+        "frame_header": "CTYPE3=WAVE, CUNIT3=Angstrom; air/vacuum frame not explicit in inspected header"
+      },
+      "header": {
+        "INSTRUME": "GRIS",
+        "TELESCOP": "GREGOR",
+        "DATE-OBS": "2014-05-07T09:20:36",
+        "BUNIT": "phot.flux",
+        "EXPTIME": 1.0,
+        "CHECKSUM": "d9oAe7n6d7nAd7n3"
+      },
+      "data_level": "Level 1.0 (header/granule naming and header calibration keywords)",
+      "error_arrays_present": false,
+      "inversion_products_acquired": false,
+      "sample_central_pixel": {
+        "spatial_index": 234,
+        "stokes_stats": {
+          "n_wavelength_points": 1010,
+          "finite_counts": {
+            "I": 1010,
+            "Q": 1010,
+            "U": 1010,
+            "V": 1010
+          },
+          "I": {
+            "min": 33072.0,
+            "max": 75870.0,
+            "max_abs": 75870.0,
+            "rms": 71042.45219252171
+          },
+          "Q": {
+            "min": -339.0,
+            "max": 245.0,
+            "max_abs": 339.0,
+            "rms": 106.0018167227093
+          },
+          "U": {
+            "min": -291.0,
+            "max": 290.0,
+            "max_abs": 291.0,
+            "rms": 94.12666839408637
+          },
+          "V": {
+            "min": -1281.0,
+            "max": 1276.0,
+            "max_abs": 1281.0,
+            "rms": 192.88944661090557
+          },
+          "diagnostic_ratios_over_abs_I": {
+            "max_abs_linear_polarization": 0.005835492049809533,
+            "max_abs_abs_circular_polarization": 0.031882951653944024,
+            "peak_abs_V": 1281.0,
+            "peak_abs_Q": 339.0,
+            "peak_abs_U": 291.0
+          }
+        }
+      },
+      "note": "Full-Stokes solar He I 10830 triplet observations; no per-pixel uncertainty arrays or inversion products in acquired archive."
+    }
+  },
+  "compatibility_with_current_engine": {
+    "firs_level_1_5": {
+      "type": "solar observed full-Stokes active-region/flare scan (DST/FIRS)",
+      "is_exoplanet_observation": false,
+      "compatible_features": [
+        "Full Stokes I/Q/U/V spectral coverage includes He I 10830 Å region",
+        "Useful future solar full-Stokes observational benchmark at R≈282,000"
+      ],
+      "blocking_incompatibilities": [
+        "Engine is a single homogeneous slab; FIRS solar profiles require stratified chromosphere/photosphere and flare active-region atmosphere",
+        "No solar photospheric continuum/limb darkening, Si I blend, multi-layer non-LTE populations or flare radiation field in engine",
+        "L1.5 intensity unit is relative Corrected DN with no absolute radiometric flux or uncertainty cube",
+        "Wavelength frame air/vacuum is not explicitly labelled in L1.5 header"
+      ],
+      "direct_engine_profile_comparison_attempted": false,
+      "reason_no_forced_comparison": "Reproducing FIRS profiles would require unavailable multi-layer solar atmosphere and radiation-field inputs; forcing a homogeneous-slab fit would be physically invalid."
+    },
+    "firs_level_2_hazel": {
+      "type": "solar HAZEL Level-2 inversion product (observed + HAZEL synthetic Stokes, atmospheric maps and errors)",
+      "is_exoplanet_observation": false,
+      "compatible_features": [
+        "Contains atmospheric parameter maps (Bx,By,Bz,v,deltav,tau,a,beta,ff + errors) that a future multi-layer solar forward model could consume",
+        "Contains HAZEL observed/synthetic Stokes and CHISQ for product consistency inspection"
+      ],
+      "blocking_incompatibilities": [
+        "HAZEL inversion uses a five-term four-line helium atom plus Si I photosphere and solar chromosphere/CLV radiation; our engine is two-term M2-A homogeneous slab",
+        "No engine implementation of HAZEL's multi-layer solar atmosphere, Si I line synthesis, photospheric continuum or flare boundary conditions",
+        "Wavelength range 10824.01–10831.46 Å is a reduced 195-point window; not a direct equivalent configuration"
+      ],
+      "direct_engine_profile_comparison_attempted": false,
+      "reason_no_forced_comparison": "The L2 product is useful as an independent HAZEL solar product and future atmosphere-parameter source, but the current engine cannot execute its multi-layer five-term/Si I solar RT model; comparing a homogeneous two-term slab directly would be invalid."
+    },
+    "gris": {
+      "type": "solar GREGOR/GRIS Level-1 full-Stokes observations (quiet Sun and sunspot)",
+      "is_exoplanet_observation": false,
+      "compatible_features": [
+        "Covers full He I 10830 triplet wavelength range at R≈600,000 with full Stokes I/Q/U/V",
+        "Two contrasting solar targets (quiet Sun μ≈0.488; sunspot μ≈0.265) for future stratified solar tests"
+      ],
+      "blocking_incompatibilities": [
+        "No acquired inversion/atmospheric parameter maps or uncertainty arrays",
+        "Requires stratified solar chromosphere/photosphere, photospheric continuum/CLV, instrument PSF/calibration and active-region model not present in current engine",
+        "Engine lacks solar radiation-field reconstruction (Allen/CLV) and multi-term/non-LTE solar atmosphere coupling"
+      ],
+      "direct_engine_profile_comparison_attempted": false,
+      "reason_no_forced_comparison": "Spectral coverage is overlapping and scientifically interesting, but the current engine lacks the solar atmospheric geometry/RT inputs needed to reproduce these observations; no invalid fit or exoplanet claim is made."
+    },
+    "overall_solar_benchmarking_verdict": "PARTIAL",
+    "verdict_explanation": "Acquired FIRS (L1.5 + L2 HAZEL) and GRIS data were inspected and integrity/calibration/compatibility assessed. No direct observation-to-engine profile reproduction was performed because the engine lacks multi-layer solar chromosphere/photosphere, continuum/Si I/CLV radiation and five-term solar RT capabilities; only solar-compatible HAZEL subproblems (Hamiltonian and matched effective two-term slab) were benchmarked. Solar data are not planetary observations and cannot validate an exoplanet atmosphere/transit model."
+  },
+  "limitations": [
+    "Current engine cannot reproduce observed solar FIRS/GRIS full-Stokes profiles; no forced comparison or exoplanet inference is claimed.",
+    "FIRS L1.5/GRIS lack per-wavelength uncertainty arrays; FIRS L2 has atmospheric-parameter errors and CHISQ but no independent Stokes noise cube in the inspected HDUs.",
+    "Solar active-region/flare and sunspot conditions differ physically from exoplanet upper atmospheres."
+  ]
+}

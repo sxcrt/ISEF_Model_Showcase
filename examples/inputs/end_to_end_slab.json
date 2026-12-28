@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "calculation_id": "end_to_end_he_i_10830",
+  "engine_version_target": "1.0.0",
+  "description": "Complete integrated engine example: He I 10830 synthetic homogeneous slab through model loader, radiation field, full SEE/Hanle/Zeeman with explicit collision-free input, polarized coefficients, EQ-065/EQ-066a transfer and standardized output.",
+  "scientific_disclaimer": "Synthetic homogeneous-slab atomic-polarization calculation. Not an observation, not a complete exoplanet transit, not a 3D atmosphere and not a magnetic-field inversion.",
+  "atomic_model_file": "data/he_i_10830_atomic_model.json",
+  "radiation_field": {
+    "type": "collimated_beam",
+    "direction": [0.0, 0.0, 1.0],
+    "dilution": 0.01,
+    "spectrum": {
+      "type": "constant_occupation",
+      "occupation": 0.01,
+      "provenance": "integrated workflow synthetic anisotropic radiation fixture; not a measured or reconstructed stellar field"
+    },
+    "label": "synthetic_collimated_beam",
+    "provenance": {
+      "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+    }
+  },
+  "magnetic_field_T": [0.0, 0.0, 0.005],
+  "wavelength_grid_nm": {
+    "start_nm": 1082.6,
+    "stop_nm": 1083.4,
+    "n_points": 41,
+    "frame": "vacuum"
+  },
+  "line_of_sight_world": [0.8660254037844386, 0.0, 0.5],
+  "north_hint_world": [0.0, 0.0, 1.0],
+  "line_profile": {
+    "profile_type": "voigt",
+    "doppler_width_velocity_m_s": 12000.0,
+    "include_natural_broadening": true,
+    "lower_natural_rate_s_inv": 0.0,
+    "extra_lorentz_hwhm_hz": 0.0,
+    "bulk_velocity_m_s": 0.0,
+    "relativistic_doppler": false
+  },
+  "slab": {
+    "number_density_m3": 10000000000000000.0,
+    "optical_depth_tau": 0.5,
+    "optical_depth_reference": "max_eta_I"
+  },
+  "boundary_stokes": [1.0e-9, 0.0, 0.0, 0.0],
+  "output_normalization": "physical",
+  "collisions": {
+    "mode": "none",
+    "note": "Explicit collision-free baseline. Missing collisional rates remain flagged; no rates fabricated."
+  },
+  "see_settings": {
+    "radiation_coupling_mode": "flat_multiplet",
+    "include_stimulated_emission": true,
+    "collision_model": "none",
+    "method": "lu",
+    "condition_number_limit": 1000000000000.0,
+    "residual_tolerance": 1e-08,
+    "trace_tolerance": 1e-09,
+    "positivity_tolerance": 1e-10
+  },
+  "synthetic_fixture_note": "integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+}

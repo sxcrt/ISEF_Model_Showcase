@@ -1,0 +1,4664 @@
+{
+  "schema_version": "1.0",
+  "benchmark_stage": "POLARIZED_SYNTHESIS_BENCHMARK",
+  "generated_date": "2026-12-24",
+  "title": "polarized-synthesis stage reproducible polarized synthesis examples",
+  "status": "synthetic homogeneous-slab spectra; not observations, not complete exoplanet transit, no planetary/3D/LOS integration, no inversion",
+  "backend": {
+    "identifier": "atomic_physics_engine.polarized_synthesis",
+    "software_version": "1.0.0"
+  },
+  "atomic_model": {
+    "identifier": "he_i_10830_m2a_nist",
+    "mode": "M2-A",
+    "system_id": "HeI_10830_M2A_full_multiterm",
+    "file": "data/he_i_10830_atomic_model.json"
+  },
+  "examples": {
+    "main_polarized_spectrum": {
+      "description": "Main synthetic spectrum: anisotropic beam + uniform B=50 G along +z, tau_mode=0.5 relative to max eta_I, physical SI Stokes output. Full standardized result is stored.",
+      "synthetic_fixture": true,
+      "full_standardized_result": {
+        "schema_version": "1.0",
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "atomic_model": {
+          "identifier": "he_i_10830_m2a_nist",
+          "mode": "M2-A",
+          "system_id": "HeI_10830_M2A_full_multiterm",
+          "model_file": "data\\he_i_10830_atomic_model.json",
+          "model_sha256": "2c46b0098291b116a21566590c30823f39fe76395c35c0c3be74e6690ccd5c66",
+          "summary": {
+            "system_id": "HeI_10830_M2A_full_multiterm",
+            "model_id": "he_i_10830_m2a_nist",
+            "mode": "M2-A",
+            "model_source_path": "data\\he_i_10830_atomic_model.json",
+            "terms": {
+              "lower": {
+                "label": "2^3S",
+                "L": 0.0,
+                "S": 1.0,
+                "J_values": [
+                  1.0
+                ]
+              },
+              "upper": {
+                "label": "2^3P",
+                "L": 1.0,
+                "S": 1.0,
+                "J_values": [
+                  0.0,
+                  1.0,
+                  2.0
+                ]
+              }
+            },
+            "n_lower_states": 3,
+            "n_upper_states": 9,
+            "transitions": [
+              {
+                "transition_id": "HeI_10830_J1_J0",
+                "lower_level_id": "HeI_1s2s_23S_J1",
+                "upper_level_id": "HeI_1s2p_23P_J0",
+                "lower_J": 1.0,
+                "upper_J": 0.0,
+                "wavelength_vac_nm": 1083.205748169953,
+                "wavelength_air_nm": 1082.9090955008473,
+                "frequency_Hz": 276764094454646.94,
+                "A_ul_s": 10216000.0,
+                "f_lu": 0.059902,
+                "reduced_dipole_C_m": 2.14627359650146e-29,
+                "g_lower": 3.0,
+                "g_upper": 1.0,
+                "lande_g_lower_LS_estimate": 2.0,
+                "lande_g_upper_LS_estimate": 0.0
+              },
+              {
+                "transition_id": "HeI_10830_J1_J1",
+                "lower_level_id": "HeI_1s2s_23S_J1",
+                "upper_level_id": "HeI_1s2p_23P_J1",
+                "lower_J": 1.0,
+                "upper_J": 1.0,
+                "wavelength_vac_nm": 1083.3216760698845,
+                "wavelength_air_nm": 1083.0249919590178,
+                "frequency_Hz": 276734477502036.38,
+                "A_ul_s": 10216000.0,
+                "f_lu": 0.17974,
+                "reduced_dipole_C_m": 3.718051711789633e-29,
+                "g_lower": 3.0,
+                "g_upper": 3.0,
+                "lande_g_lower_LS_estimate": 2.0,
+                "lande_g_upper_LS_estimate": 1.5
+              },
+              {
+                "transition_id": "HeI_10830_J1_J2",
+                "lower_level_id": "HeI_1s2s_23S_J1",
+                "upper_level_id": "HeI_1s2p_23P_J2",
+                "lower_J": 1.0,
+                "upper_J": 2.0,
+                "wavelength_vac_nm": 1083.3306453913915,
+                "wavelength_air_nm": 1083.0339588478796,
+                "frequency_Hz": 276732186323186.2,
+                "A_ul_s": 10216000.0,
+                "f_lu": 0.29958,
+                "reduced_dipole_C_m": 4.800043731701346e-29,
+                "g_lower": 3.0,
+                "g_upper": 5.0,
+                "lande_g_lower_LS_estimate": 2.0,
+                "lande_g_upper_LS_estimate": 1.5
+              }
+            ],
+            "upper_fine_structure_relative_cm": {
+              "0.0": 0.0,
+              "1.0": -0.9879152000066824,
+              "2.0": -1.0643407000170555
+            },
+            "collision_model": "none",
+            "missing_parameter_count": 13,
+            "missing_parameter_names": [
+              "AT_HeI_10830_A_uncertainty",
+              "AT_HeI_10830_f_uncertainty",
+              "AT_HeI_10830_observed_wavelength",
+              "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+              "AT_measured_lande_g_HeI_2S3_2P3",
+              "COL_He2S3_H_spin_exchange_rate",
+              "COL_collisional_alignment_transfer_matrix",
+              "COL_electron_impact_state_to_state_M_rates",
+              "COL_neutral_pressure_broadening_damping",
+              "COL_other_ionization_excitation_cascade_rates",
+              "COL_photoionization_He2S3_2P3_cross_section_table",
+              "COL_radiative_recombination_He_to_2S3_2P3_table",
+              "COL_rank_dependent_depolarization_2S3_2P3"
+            ],
+            "g_L": 1.0,
+            "g_S": 2.0,
+            "lande_g_origin": "DERIVED LS-coupling estimates (g_L=1,g_S=2); not measured",
+            "model_validation_ok": true,
+            "model_baseline_ready": true
+          }
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "vacuum",
+          "values": [
+            1082.6,
+            1082.62,
+            1082.6399999999999,
+            1082.6599999999999,
+            1082.6799999999998,
+            1082.6999999999998,
+            1082.72,
+            1082.74,
+            1082.76,
+            1082.78,
+            1082.8,
+            1082.82,
+            1082.84,
+            1082.86,
+            1082.8799999999999,
+            1082.9,
+            1082.92,
+            1082.94,
+            1082.96,
+            1082.98,
+            1083.0,
+            1083.02,
+            1083.04,
+            1083.06,
+            1083.08,
+            1083.1,
+            1083.1200000000001,
+            1083.14,
+            1083.16,
+            1083.18,
+            1083.2,
+            1083.22,
+            1083.24,
+            1083.26,
+            1083.28,
+            1083.3000000000002,
+            1083.3200000000002,
+            1083.3400000000001,
+            1083.3600000000001,
+            1083.38,
+            1083.4
+          ],
+          "vacuum_values_nm": [
+            1082.6,
+            1082.62,
+            1082.6399999999999,
+            1082.6599999999999,
+            1082.6799999999998,
+            1082.6999999999998,
+            1082.72,
+            1082.74,
+            1082.76,
+            1082.78,
+            1082.8,
+            1082.82,
+            1082.84,
+            1082.86,
+            1082.8799999999999,
+            1082.9,
+            1082.92,
+            1082.94,
+            1082.96,
+            1082.98,
+            1083.0,
+            1083.02,
+            1083.04,
+            1083.06,
+            1083.08,
+            1083.1,
+            1083.1200000000001,
+            1083.14,
+            1083.16,
+            1083.18,
+            1083.2,
+            1083.22,
+            1083.24,
+            1083.26,
+            1083.28,
+            1083.3000000000002,
+            1083.3200000000002,
+            1083.3400000000001,
+            1083.3600000000001,
+            1083.38,
+            1083.4
+          ],
+          "grid": {
+            "start_nm": 1082.6,
+            "stop_nm": 1083.4,
+            "n_points": 41,
+            "frame": "vacuum"
+          }
+        },
+        "stokes": {
+          "columns": [
+            "I",
+            "Q",
+            "U",
+            "V"
+          ],
+          "units": "W m^-2 Hz^-1 sr^-1",
+          "normalization": "physical specific intensity in W m^-2 Hz^-1 sr^-1; line-only homogeneous slab",
+          "normalization_mode": "physical",
+          "reference_convention": "EQ-063a in the observer frame built from line_of_sight_world and north_hint_world: z=propagation toward observer, x=projected north, y=k x x, x cross y = k; no RCP/LCP label ambiguity; V>0 pure state E_y=-i E_x.",
+          "eq_063a_sign_basis_mapped": true,
+          "values": {
+            "I": [
+              9.999999126197282e-10,
+              9.99999907416143e-10,
+              9.999999017298438e-10,
+              9.99999895498638e-10,
+              9.999998886498677e-10,
+              9.99999881098192e-10,
+              9.999998727427941e-10,
+              9.999998634638307e-10,
+              9.999998531178729e-10,
+              9.99999841531992e-10,
+              9.999998284959972e-10,
+              9.99999813752111e-10,
+              9.999997969810428e-10,
+              9.9999977778289e-10,
+              9.999997556504492e-10,
+              9.999997299311268e-10,
+              9.999996997711803e-10,
+              9.999996640316444e-10,
+              9.999996211568963e-10,
+              9.999995689596618e-10,
+              9.9999950423924e-10,
+              9.999994214883936e-10,
+              9.999992874206714e-10,
+              9.999984204574576e-10,
+              9.999855380535065e-10,
+              9.998411802921912e-10,
+              9.987913736388357e-10,
+              9.93966767872644e-10,
+              9.804013472539476e-10,
+              9.585877292982865e-10,
+              9.4254607631641e-10,
+              9.462715074895594e-10,
+              9.591246389912587e-10,
+              9.418811742999875e-10,
+              8.532540520387645e-10,
+              7.137307252580296e-10,
+              6.181334974111747e-10,
+              6.347248129510859e-10,
+              7.528561264411267e-10,
+              8.898365935493199e-10,
+              9.689490417520462e-10
+            ],
+            "Q": [
+              3.268962292660278e-19,
+              3.8722195536001767e-19,
+              4.576612040677774e-19,
+              5.402054218609699e-19,
+              6.373168792912332e-19,
+              7.520616011149909e-19,
+              8.882867031631493e-19,
+              1.0508595391719976e-18,
+              1.2459940073117998e-18,
+              1.4817015182596887e-18,
+              1.7684230556645863e-18,
+              2.119928848482025e-18,
+              2.554621088877289e-18,
+              3.097456668496677e-18,
+              3.782846723818592e-18,
+              4.65913736008377e-18,
+              5.795730840356947e-18,
+              7.294779391721823e-18,
+              9.311147587610763e-18,
+              1.2088162999276434e-17,
+              1.60280796398612e-17,
+              2.1995186949541868e-17,
+              3.8226081941459544e-17,
+              2.5035144786940956e-16,
+              3.748081188777989e-15,
+              4.323767442487078e-14,
+              3.303623675102928e-13,
+              1.6459822889665944e-12,
+              5.312307269051129e-12,
+              1.1104834229830617e-11,
+              1.5251144833475464e-11,
+              1.3905790743967946e-11,
+              7.81346081534986e-12,
+              3.0200176174660283e-13,
+              -7.1301785663496345e-12,
+              -1.2646717559720435e-11,
+              -1.3894402388241936e-11,
+              -1.1464860478276553e-11,
+              -6.89069650864606e-12,
+              -2.627171756800052e-12,
+              -5.902822180388069e-13
+            ],
+            "U": [
+              -5.362353791865583e-25,
+              -5.896239398720224e-25,
+              -6.492400025419178e-25,
+              -7.158184310742017e-25,
+              -7.901416365440165e-25,
+              -8.730151127882577e-25,
+              -9.652223864729397e-25,
+              -1.0674471702028448e-24,
+              -1.1801437587408576e-24,
+              -1.3033264150091896e-24,
+              -1.4362331032936658e-24,
+              -1.5767968298158064e-24,
+              -1.7208288174629487e-24,
+              -1.8607879315755252e-24,
+              -1.984008657670934e-24,
+              -2.0703859410411226e-24,
+              -2.090098508623288e-24,
+              -2.004063948319256e-24,
+              -1.7770631137799644e-24,
+              -1.4407577345097021e-24,
+              -1.5537301063057134e-24,
+              -1.8975473000431166e-23,
+              -7.293587430679901e-22,
+              -2.1090025544411382e-20,
+              -4.0517967162902793e-19,
+              -5.11305698697763e-18,
+              -4.2297654657048584e-17,
+              -2.296850811765391e-16,
+              -8.238509464797834e-16,
+              -1.953105768032926e-15,
+              -3.000191788592759e-15,
+              -2.837572989944594e-15,
+              -1.097237770291049e-15,
+              1.8308122613445194e-15,
+              5.4244272129473044e-15,
+              9.216279628568683e-15,
+              1.1712696219019976e-14,
+              9.94756049105699e-15,
+              5.242445434588826e-15,
+              1.8260427590522924e-15,
+              4.584959759858584e-16
+            ],
+            "V": [
+              1.688519913931873e-20,
+              1.838137221120168e-20,
+              2.0062936634787394e-20,
+              2.1960228077294087e-20,
+              2.4109926800230932e-20,
+              2.6556720365624102e-20,
+              2.93555050614782e-20,
+              3.2574339508829153e-20,
+              3.62984662789533e-20,
+              4.063587849170206e-20,
+              4.5725168300328256e-20,
+              5.1746824896500865e-20,
+              5.893988507886313e-20,
+              6.762713764762953e-20,
+              7.825446215864622e-20,
+              9.145443230147911e-20,
+              1.0815344849821175e-19,
+              1.2976107407761075e-19,
+              1.585244361807452e-19,
+              1.9824697706266924e-19,
+              2.565020338668731e-19,
+              3.8487644424709903e-19,
+              1.9716625538756768e-18,
+              3.5812444898102745e-17,
+              5.313622614101056e-16,
+              5.056515708604099e-15,
+              2.9782562073428284e-14,
+              1.0387477756153103e-13,
+              1.9124314345663495e-13,
+              9.869401136900646e-14,
+              -2.7605866260050807e-13,
+              -6.131565204182584e-13,
+              -4.803897738183681e-13,
+              1.8235472060479238e-13,
+              9.78779845873966e-13,
+              1.1683657365003948e-12,
+              5.547176786311154e-13,
+              -3.1971280932677307e-13,
+              -8.70804822637796e-13,
+              -7.317458413801343e-13,
+              -3.0606316469798274e-13
+            ]
+          },
+          "summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 6.181334974111747e-10,
+              "max": 9.999999126197282e-10,
+              "max_abs": 9.999999126197282e-10,
+              "mean": 9.549481680706302e-10,
+              "rms": 9.59878495103991e-10
+            },
+            "Q": {
+              "min": -1.3894402388241936e-11,
+              "max": 1.5251144833475464e-11,
+              "max_abs": 1.5251144833475464e-11,
+              "mean": 1.1437742211578122e-14,
+              "rms": 5.48051217155033e-12
+            },
+            "U": {
+              "min": -3.000191788592759e-15,
+              "max": 1.1712696219019976e-14,
+              "max_abs": 1.1712696219019976e-14,
+              "mean": 8.699823873216199e-16,
+              "rms": 3.1533567741067284e-15
+            },
+            "V": {
+              "min": -8.70804822637796e-13,
+              "max": 1.1683657365003948e-12,
+              "max_abs": 1.1683657365003948e-12,
+              "mean": -6.938818538989949e-15,
+              "rms": 3.4551687310062033e-13
+            }
+          }
+        },
+        "input_configuration": {
+          "radiation_field": {
+            "label": "synthetic_collimated_beam",
+            "description": {
+              "label": "synthetic_collimated_beam",
+              "frame": "world",
+              "n_directional_components": 1,
+              "n_isotropic_backgrounds": 0,
+              "total_directional_solid_angle_sr": 0.12566370614359174,
+              "directional_dilution_sum": 0.01,
+              "has_precomputed_tensor_table": false,
+              "provenance": {
+                "model": "single_unpolarized_beam",
+                "beam_solid_angle_sr": 0.12566370614359174,
+                "beam_dilution": 0.01,
+                "radiation_input_explicit": true,
+                "source": "polarized-synthesis stage synthetic anisotropic radiation fixture; not an observation or reconstructed stellar field"
+              },
+              "quadrature_metadata": {}
+            },
+            "provenance": {
+              "model": "single_unpolarized_beam",
+              "beam_solid_angle_sr": 0.12566370614359174,
+              "beam_dilution": 0.01,
+              "radiation_input_explicit": true,
+              "source": "polarized-synthesis stage synthetic anisotropic radiation fixture; not an observation or reconstructed stellar field"
+            }
+          },
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "collision_configuration": {
+            "collision_model": "none",
+            "model_id": "none",
+            "active_process_count": 0,
+            "processes": [],
+            "elastic_records": [],
+            "missing_required_processes": [
+              "rank_resolved_depolarization_lower_K1",
+              "rank_resolved_depolarization_lower_K2",
+              "rank_resolved_depolarization_upper_K1",
+              "rank_resolved_depolarization_upper_K2",
+              "inelastic_excitation_deexcitation_lower_upper",
+              "collisional_alignment_transfer_matrix",
+              "elastic_neutral_pressure_broadening",
+              "He2S3_H_spin_exchange_rate",
+              "photoionization_He2S3_2P3_table",
+              "radiative_recombination_table"
+            ],
+            "policy": "No collisional operator is active. Missing collision rates are explicitly recorded and are not replaced by invented zeros as a physical claim.",
+            "scientific_limitation": "Collision-free two-term model; not validated for high-density atmospheres where depolarizing/inelastic collisions matter."
+          },
+          "wavelength_grid": {
+            "values_nm": [
+              1082.6,
+              1082.62,
+              1082.6399999999999,
+              1082.6599999999999,
+              1082.6799999999998,
+              1082.6999999999998,
+              1082.72,
+              1082.74,
+              1082.76,
+              1082.78,
+              1082.8,
+              1082.82,
+              1082.84,
+              1082.86,
+              1082.8799999999999,
+              1082.9,
+              1082.92,
+              1082.94,
+              1082.96,
+              1082.98,
+              1083.0,
+              1083.02,
+              1083.04,
+              1083.06,
+              1083.08,
+              1083.1,
+              1083.1200000000001,
+              1083.14,
+              1083.16,
+              1083.18,
+              1083.2,
+              1083.22,
+              1083.24,
+              1083.26,
+              1083.28,
+              1083.3000000000002,
+              1083.3200000000002,
+              1083.3400000000001,
+              1083.3600000000001,
+              1083.38,
+              1083.4
+            ],
+            "frame": "vacuum",
+            "n_points": 41,
+            "min_nm": 1082.6,
+            "max_nm": 1083.4,
+            "step_nm": 0.01999999999998181
+          },
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.7987110063262847,
+          "slab_geometry_note": "derived length_m = optical_depth_tau / max_nu(eta_net_I) (relative optical-depth scaling matching HAZEL tau convention)",
+          "boundary_stokes_input": [
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1e-09,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "boundary_units": "W m^-2 Hz^-1 sr^-1",
+          "line_of_sight_world": [
+            0.8660254037844386,
+            0.0,
+            0.5000000000000001
+          ],
+          "north_hint_world": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "output_normalization": "physical",
+          "see_settings": {
+            "radiation_coupling_mode": "flat_multiplet",
+            "reference_frequency_hz": null,
+            "include_stimulated_emission": true,
+            "collision_model": "none",
+            "condition_number_limit": 1000000000000.0,
+            "residual_tolerance": 1e-08,
+            "trace_tolerance": 1e-09,
+            "positivity_tolerance": 1e-10
+          },
+          "synthetic_fixture_note": "Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        },
+        "provenance": {
+          "calculation_date": "2026-12-24",
+          "backend_identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "our implementation (atomic_physics_engine)",
+          "software_version": "1.0.0",
+          "polarized_line_schema_version": "1.0",
+          "atomic_model_file": "data\\he_i_10830_atomic_model.json",
+          "atomic_model_sha256": "2c46b0098291b116a21566590c30823f39fe76395c35c0c3be74e6690ccd5c66",
+          "atomic_model_relation": "NIST two-term M2-A model, unmodified",
+          "radiation_field_input": "explicit user-supplied unpolarized RadiationField; no solar/Allen default",
+          "hazel_used_for_this_result": false,
+          "provenance_extra": {},
+          "source_modifications": "none (ExoData/frozen snapshot/HAZEL source/Windows .venv untouched)",
+          "deterministic_reproduction": "fixed inputs, frequency grid and static date; no timestamps in saved output"
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "execution": {
+          "status": "success",
+          "calculation_date": "2026-12-24",
+          "method": "density-matrix/magnetic solver full Hermitian SEE + field-dressed polarized line coefficients + exact augmented 5x5 matrix exponential slab transfer",
+          "converged": true,
+          "deterministic": true
+        },
+        "validation": {
+          "ok": true,
+          "checks": {
+            "execution_status_present": true,
+            "stokes_columns": true,
+            "wavelength_numeric": true,
+            "n_points_at_least_two": true,
+            "shapes_match": true,
+            "wavelength_monotonic": true,
+            "wavelength_finite": true,
+            "stokes_finite": true,
+            "units_recorded": true
+          },
+          "issues": []
+        },
+        "diagnostics": {
+          "combined_magnetic_solver": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "magnitude_T": 0.005,
+              "magnitude_G": 50.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "solver_diagnostics": {
+              "schema_version": "1.0",
+              "method": "direct dense LU (numpy.linalg.solve) on real Hermitian coordinates",
+              "linear_system_dimension": 90,
+              "lower_block_dimension": 3,
+              "upper_block_dimension": 9,
+              "operator_max_abs_s_inv": 201803817780.0509,
+              "rate_scale_s_inv": 201803817780.0509,
+              "trace_row_replaced": 0,
+              "condition_number": 1410315216.7908795,
+              "singular_value_max": 3.4641016159700264,
+              "singular_value_min": 2.456260540003576e-09,
+              "rank_estimate": 90,
+              "nullity_estimate": 0,
+              "rank_tolerance": 6.922665672644043e-14,
+              "matrix_scaling": "L / max_abs(L) with trace row set to unit trace coefficients",
+              "settings": {
+                "radiation_coupling_mode": "flat_multiplet",
+                "reference_frequency_hz": null,
+                "include_stimulated_emission": true,
+                "collision_model": "none",
+                "condition_number_limit": 1000000000000.0,
+                "residual_tolerance": 1e-08,
+                "trace_tolerance": 1e-09,
+                "positivity_tolerance": 1e-10
+              },
+              "convergence": {
+                "iterative": false,
+                "linear_solve": true,
+                "tolerance_basis": "direct solve; residual/condition/trace/positivity checks"
+              },
+              "singular_values_summary": {
+                "count": 90,
+                "first_10": [
+                  3.4641016159700264,
+                  1.0000034339780257,
+                  1.0000034339780255,
+                  0.9967517575190797,
+                  0.9967517575190792,
+                  0.9934889927951118,
+                  0.9934889909945905,
+                  0.9902151368599003,
+                  0.9902151368599003,
+                  0.986930192659653
+                ],
+                "last_10": [
+                  6.390744849898265e-05,
+                  5.062898679078959e-05,
+                  5.062848549240845e-05,
+                  5.0628370923331414e-05,
+                  5.061903321190242e-05,
+                  5.061544441832432e-05,
+                  5.061542267705647e-05,
+                  3.6406512558178514e-05,
+                  6.303375445252435e-09,
+                  2.456260540003576e-09
+                ]
+              },
+              "residual_scaled_inf": 1.3234889800848443e-23,
+              "linear_residual_inf_s_inv": 1.1368683772161603e-12,
+              "relative_linear_residual": 5.633532555143485e-24,
+              "trace_lower": 0.9997001267619843,
+              "trace_upper": 0.0002998732380156614,
+              "trace_total": 0.9999999999999999,
+              "trace_error": 1.1102230246251565e-16,
+              "hermiticity_error_lower": 0.0,
+              "hermiticity_error_upper": 0.0,
+              "min_eigenvalue_lower": 0.1819827386634664,
+              "min_eigenvalue_upper": 1.3230942515493486e-05,
+              "min_eigenvalue_global": 1.3230942515493486e-05,
+              "max_eigenvalue_lower": 0.41141663646511833,
+              "max_eigenvalue_upper": 6.170323998377016e-05,
+              "positivity_ok": true,
+              "physical_checks_ok": true,
+              "physical_check_failures": [],
+              "tensor_hermiticity_error": 0.0
+            },
+            "hanle_response_summary": {
+              "lower_alignment_K2_norm": 0.1852434418672109,
+              "lower_alignment_K2_depolarization_ratio": 0.9985541350770455,
+              "lower_alignment_plane_rotation_Q2": {
+                "available": false,
+                "reason": "Q component vanishes at B or at zero-field reference",
+                "abs_B": 0.0,
+                "abs_zero": 0.0
+              },
+              "regimes": {
+                "lower_K2_Q2": {
+                  "regime": "saturated",
+                  "field_T": 0.005,
+                  "field_G": 50.0,
+                  "critical_field_T": 8.712659944205916e-09,
+                  "critical_field_G": 8.712659944205916e-05,
+                  "ratio_B_over_BH": 573877.556569288,
+                  "analytic_EQ043_modulus": 1.7425319888385377e-06,
+                  "analytic_EQ043_phase_rad": -1.5707945842629079,
+                  "analytic_EQ044_linear_rotation_rad": -0.7853972921314539,
+                  "thresholds": {
+                    "weak_ratio": 0.1,
+                    "saturated_ratio": 10.0,
+                    "note": "explicit reporting convention, not a sharp physical boundary"
+                  }
+                },
+                "upper_K2_Q2": {
+                  "J=1": {
+                    "regime": "saturated",
+                    "field_T": 0.005,
+                    "field_G": 50.0,
+                    "critical_field_T": 3.872293147822153e-05,
+                    "critical_field_G": 0.3872293147822153,
+                    "ratio_B_over_BH": 129.12245558712647,
+                    "analytic_EQ043_modulus": 0.007744354051304322,
+                    "analytic_EQ043_phase_rad": -1.5630518953302053,
+                    "analytic_EQ044_linear_rotation_rad": -0.7815259476651026,
+                    "thresholds": {
+                      "weak_ratio": 0.1,
+                      "saturated_ratio": 10.0,
+                      "note": "explicit reporting convention, not a sharp physical boundary"
+                    }
+                  },
+                  "J=2": {
+                    "regime": "saturated",
+                    "field_T": 0.005,
+                    "field_G": 50.0,
+                    "critical_field_T": 3.872293147822153e-05,
+                    "critical_field_G": 0.3872293147822153,
+                    "ratio_B_over_BH": 129.12245558712647,
+                    "analytic_EQ043_modulus": 0.007744354051304322,
+                    "analytic_EQ043_phase_rad": -1.5630518953302053,
+                    "analytic_EQ044_linear_rotation_rad": -0.7815259476651026,
+                    "thresholds": {
+                      "weak_ratio": 0.1,
+                      "saturated_ratio": 10.0,
+                      "note": "explicit reporting convention, not a sharp physical boundary"
+                    }
+                  }
+                }
+              }
+            },
+            "double_counting_guard": {
+              "single_magnetic_hamiltonian_used": true,
+              "single_field_vector_used": true,
+              "hanle_contribution": "H_B enters the density-matrix SEE commutator -i/hbar[H_atom+H_B,rho] once; magnetic sublevel mixing and coherence precession act on the full density matrix and its response is reported in hanle_diagnostics.",
+              "zeeman_contribution": "Transition frequencies and dipole strengths use eigenvalues and eigenvectors of the same H_atom+H_B and the same CG dipole blocks; no additional Zeeman term is added to the SEE.",
+              "weak_field_formula_role": "Weak-field linear Zeeman frequencies are retained only as labelled diagnostic comparisons and never added to or substituted into the exact combined result.",
+              "no_isolated_hanle_factor_substitution": "The single-coherence EQ-043/EQ-044 formula is a diagnostic only; the normative Hanle response is the full SEE result."
+            },
+            "zeeman_result_included": false
+          },
+          "line_coefficients": {
+            "units": {
+              "emission": "W m^-3 Hz^-1 sr^-1",
+              "eta_abs": "m^-1",
+              "eta_stim": "m^-1",
+              "eta_net": "m^-1",
+              "rho_abs": "m^-1",
+              "rho_stim": "m^-1",
+              "rho_net": "m^-1"
+            },
+            "diagnostics": {
+              "method": "field-dressed eigenbasis transformation + direct density-matrix dipole response sums; line profiles from LineProfileSpec",
+              "density_matrix_trace_total": 0.9999999999999999,
+              "density_matrix_hermiticity_error_lower": 0.0,
+              "density_matrix_hermiticity_error_upper": 0.0,
+              "number_of_frequency_points": 41,
+              "number_of_field_dressed_lower_states": 3,
+              "number_of_field_dressed_upper_states": 9,
+              "number_of_emission_pair_terms": 45,
+              "number_of_absorption_pair_terms": 19,
+              "number_of_stimulated_emission_pair_terms": 45,
+              "upper_field_dressed_spontaneous_decay_rates_s-1": [
+                10215992.249604022,
+                10215996.243109506,
+                10215996.006526586,
+                10216000.157733578,
+                10215999.86668507,
+                10215999.975585239,
+                10216003.993507482,
+                10216003.756860308,
+                10216007.75039989
+              ],
+              "upper_decay_rate_range_s-1": [
+                10215992.249604022,
+                10216007.75039989
+              ],
+              "dipole_scales_C_m_by_J": {
+                "J=0": 2.1462735965014598e-29,
+                "J=1": 2.1466181566626935e-29,
+                "J=2": 2.1466448158111945e-29
+              },
+              "coherence_profile_approximation": "Off-diagonal field-dressed coherence pairs use a line profile centered at the mean of the two transition frequencies and the mean upper decay rate (explicit complete-redistribution multi-term approximation).",
+              "coherence_weight_threshold": 1e-18,
+              "max_pair_rest_frequency_split_hz": 31908954005.375,
+              "dipole_matrix_element_convention": "D_{alpha beta,i} = <upper alpha| d_i |lower beta> in observer sky basis; emission coherency uses D^* emitted-field amplitude; absorption response uses D.",
+              "emission_units": "W m^-3 Hz^-1 sr^-1",
+              "eta_units": "m^-1",
+              "rho_units": "m^-1",
+              "absorption_meets_stimulated_emission": "eta_net = eta_abs - eta_stim; rho_net = rho_abs - rho_stim",
+              "propagation_matrix_convention": "EQ-065 / radiative_transfer.build_propagation_matrix",
+              "profile_rest_frequency_spread_note": "Pair prefactors are evaluated at the pair mean rest frequency; off-diagonal coherence pairs use the mean-frequency profile approximation documented above."
+            },
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "observer_frame": {
+              "name": "observer",
+              "axes_columns_world": [
+                [
+                  -0.5000000000000001,
+                  0.0,
+                  0.8660254037844386
+                ],
+                [
+                  0.0,
+                  -1.0,
+                  0.0
+                ],
+                [
+                  0.8660254037844386,
+                  0.0,
+                  0.5000000000000001
+                ]
+              ],
+              "z_axis_propagation_world": [
+                0.8660254037844386,
+                0.0,
+                0.5000000000000001
+              ],
+              "x_axis_sky_reference_world": [
+                -0.5000000000000001,
+                0.0,
+                0.8660254037844386
+              ],
+              "stokes_convention": "EQ-063a"
+            },
+            "quantization_frame": {
+              "name": "magnetic",
+              "axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "summary": {
+              "max_abs_emission": [
+                1.8276559557687325e-11,
+                5.594018686604159e-12,
+                3.0814879110195774e-33,
+                7.35836532190863e-14
+              ],
+              "max_abs_eta_abs": [
+                0.6260671395131907,
+                0.02121964475456939,
+                0.0,
+                0.0021506554771484193
+              ],
+              "max_abs_eta_net": [
+                0.626008651489326,
+                0.021237546540162668,
+                0.0,
+                0.0021504200193974664
+              ],
+              "max_abs_rho_net": [
+                0.02274738201389546,
+                0.0,
+                0.0020363405976100545
+              ],
+              "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+              "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+            },
+            "warnings": []
+          },
+          "transfer": {
+            "frequency_count": 41,
+            "method": "exact augmented 5x5 matrix exponential (scipy.linalg.expm) per frequency",
+            "matrix_exponential_converged": true,
+            "max_eta_I_optical_depth": 0.5,
+            "max_frobenius_K_L": 1.0002988693551225,
+            "note": "Homogeneous single layer only; no continuum, scattering phase matrix or planetary/transit geometry is included.",
+            "length_m_values_count": 41,
+            "length_m_first": 0.7987110063262847,
+            "length_m_last": 0.7987110063262847
+          },
+          "transfer_units": {
+            "propagation_matrix": "m^-1",
+            "emission_per_length": "W m^-3 Hz^-1 sr^-1",
+            "emergent_stokes": "W m^-2 Hz^-1 sr^-1"
+          },
+          "normalization_factor": null,
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "stokes_convention": {
+            "stokes_order": [
+              "I",
+              "Q",
+              "U",
+              "V"
+            ],
+            "stokes_definition": "EQ-063a: I=|Ex|^2+|Ey|^2, Q=|Ex|^2-|Ey|^2, U=2 Re(Ex Ey*), V=2 Im(Ex Ey*)",
+            "time_dependence": "exp(-i omega t)",
+            "observer_basis": "right-handed sky frame: z = propagation direction k toward observer, x = projected reference/north direction, y = k x x, so e_x x e_y = k",
+            "sign_notes": "Q>0 linear parallel e_x; U>0 at +45 deg from e_x toward e_y; V>0 pure state E_y=-i E_x. No RCP/LCP label is attached.",
+            "transfer_equation": "dS/ds = -K S + j, s increasing toward observer",
+            "propagation_matrix_pattern": [
+              [
+                "eta_I",
+                "eta_Q",
+                "eta_U",
+                "eta_V"
+              ],
+              [
+                "eta_Q",
+                "eta_I",
+                "rho_V",
+                "-rho_U"
+              ],
+              [
+                "eta_U",
+                "-rho_V",
+                "eta_I",
+                "rho_Q"
+              ],
+              [
+                "eta_V",
+                "rho_U",
+                "-rho_Q",
+                "eta_I"
+              ]
+            ],
+            "unit_note": "eta and rho have identical inverse-length units; j has intensity per length; boundary and emergent Stokes share intensity units.",
+            "same_convention_everywhere": "Internal atomic line coefficients, slab transfer and our synthesis output all use this convention. HAZEL outputs are not silently mapped; any comparison explicitly labels backend and frame/basis status."
+          },
+          "missing_parameters": {
+            "collision_model": "none",
+            "missing_parameter_names": [
+              "AT_HeI_10830_A_uncertainty",
+              "AT_HeI_10830_f_uncertainty",
+              "AT_HeI_10830_observed_wavelength",
+              "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+              "AT_measured_lande_g_HeI_2S3_2P3",
+              "COL_He2S3_H_spin_exchange_rate",
+              "COL_collisional_alignment_transfer_matrix",
+              "COL_electron_impact_state_to_state_M_rates",
+              "COL_neutral_pressure_broadening_damping",
+              "COL_other_ionization_excitation_cascade_rates",
+              "COL_photoionization_He2S3_2P3_cross_section_table",
+              "COL_radiative_recombination_He_to_2S3_2P3_table",
+              "COL_rank_dependent_depolarization_2S3_2P3"
+            ],
+            "dependencies": {
+              "AT_HeI_10830_A_uncertainty": {
+                "used_in_this_calculation": true,
+                "substitution": "nominal NIST A_ul=1.0216e7 s^-1; no uncertainty interval",
+                "affected_quantities": [
+                  "spontaneous/absorption rates",
+                  "kappa coupling",
+                  "alignment amplitude"
+                ]
+              },
+              "AT_HeI_10830_f_uncertainty": {
+                "used_in_this_calculation": true,
+                "substitution": "nominal NIST f_lu; used only for model cross-checks",
+                "affected_quantities": [
+                  "radiative-rate normalization cross-check"
+                ]
+              },
+              "AT_HeI_10830_observed_wavelength": {
+                "used_in_this_calculation": false,
+                "substitution": "NIST Ritz vacuum wavelength; observed value not needed",
+                "affected_quantities": [
+                  "wavelength provenance only"
+                ]
+              },
+              "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f": {
+                "used_in_this_calculation": false,
+                "substitution": "M2-B extended model not used; baseline M2-A only",
+                "affected_quantities": [
+                  "extended five-term pumping (not part of baseline)"
+                ]
+              },
+              "AT_measured_lande_g_HeI_2S3_2P3": {
+                "used_in_this_calculation": true,
+                "substitution": "LS-coupling DERIVED g values (2.0; 0,1.5,1.5) from atomic model",
+                "affected_quantities": [
+                  "H_B",
+                  "Zeeman coherences",
+                  "Hanle scales",
+                  "Larmor precession"
+                ]
+              },
+              "COL_He2S3_H_spin_exchange_rate": {
+                "used_in_this_calculation": false,
+                "substitution": "collision_model='none' (zero collisional operator, explicitly flagged)",
+                "affected_quantities": [
+                  "lower-level coherence relaxation",
+                  "alignment amplitude"
+                ]
+              },
+              "COL_collisional_alignment_transfer_matrix": {
+                "used_in_this_calculation": false,
+                "substitution": "collision_model='none'",
+                "affected_quantities": [
+                  "inter-level alignment transfer"
+                ]
+              },
+              "COL_electron_impact_state_to_state_M_rates": {
+                "used_in_this_calculation": false,
+                "substitution": "collision_model='none'",
+                "affected_quantities": [
+                  "level/M-sublevel populations",
+                  "alignment transfer"
+                ]
+              },
+              "COL_neutral_pressure_broadening_damping": {
+                "used_in_this_calculation": false,
+                "substitution": "not needed for zero-width atomic SEE; RT not implemented here",
+                "affected_quantities": [
+                  "line profiles (future RT)"
+                ]
+              },
+              "COL_other_ionization_excitation_cascade_rates": {
+                "used_in_this_calculation": false,
+                "substitution": "omitted; closed two-term atom",
+                "affected_quantities": [
+                  "population balance beyond 2^3S/2^3P"
+                ]
+              },
+              "COL_photoionization_He2S3_2P3_cross_section_table": {
+                "used_in_this_calculation": false,
+                "substitution": "closed two-term atom; no photoionization sink",
+                "affected_quantities": [
+                  "absolute metastable population",
+                  "external source/sink"
+                ]
+              },
+              "COL_radiative_recombination_He_to_2S3_2P3_table": {
+                "used_in_this_calculation": false,
+                "substitution": "closed two-term atom; no recombination source",
+                "affected_quantities": [
+                  "absolute metastable population",
+                  "level balance"
+                ]
+              },
+              "COL_rank_dependent_depolarization_2S3_2P3": {
+                "used_in_this_calculation": false,
+                "substitution": "collision_model='none'",
+                "affected_quantities": [
+                  "K=1,2 coherence decay",
+                  "Hanle/alignment"
+                ]
+              }
+            },
+            "policy": "No missing atomic parameter is replaced by an invented value; nominal atomic model inputs are used with explicit provenance; collision rates are used only when explicitly supplied and labelled.",
+            "collision_missing_required_processes": [
+              "rank_resolved_depolarization_lower_K1",
+              "rank_resolved_depolarization_lower_K2",
+              "rank_resolved_depolarization_upper_K1",
+              "rank_resolved_depolarization_upper_K2",
+              "inelastic_excitation_deexcitation_lower_upper",
+              "collisional_alignment_transfer_matrix",
+              "elastic_neutral_pressure_broadening",
+              "He2S3_H_spin_exchange_rate",
+              "photoionization_He2S3_2P3_table",
+              "radiative_recombination_table"
+            ],
+            "magnetic_parameter_note": "Measured Lande g-factors and quantitative A/f uncertainties are MISSING; collision/photoionization/recombination rates remain MISSING/incomplete; no arbitrary constants have been inserted."
+          },
+          "limitations": [
+            "Homogeneous single slab only; no 3D atmospheric structure, escape, stellar-disk spatial integration, occultation, planet transit geometry or covering fractions.",
+            "No continuum opacity/emission, other species, line overlap or scattering phase matrix; line-only coefficients plus external boundary condition.",
+            "No magnetic inversion or observational fitting; synthetic configurations are not observations.",
+            "Collision-enabled results are conditional on explicitly supplied partial/flagged rate models."
+          ]
+        },
+        "assumptions": {
+          "scientific_scope": "Atomic polarized spectral synthesis under specified local physical conditions (He I 10830 M2-A, single homogeneous slab). This is NOT a complete exoplanet transit, escaping atmosphere, 3D atmosphere, stellar disk synthesis, planetary LOS integration or magnetic-field inversion.",
+          "stokes_reference_convention": "EQ-063a in the observer frame built from line_of_sight_world and north_hint_world: z=propagation toward observer, x=projected north, y=k x x, x cross y = k; no RCP/LCP label ambiguity; V>0 pure state E_y=-i E_x.",
+          "units": "physical SI line coefficients; output Stokes units: W m^-2 Hz^-1 sr^-1; wavelength_nm frame: vacuum",
+          "line_profile": "{'profile_type': 'voigt', 'doppler_width_velocity_m_s': 12000.0, 'doppler_width_velocity_definition': 'Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)', 'temperature_K': None, 'atomic_mass_kg': None, 'microturbulent_velocity_m_s': 0.0, 'doppler_width_from_thermal_plus_microturbulent': False, 'bulk_velocity_m_s': 0.0, 'bulk_velocity_convention': 'positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)', 'relativistic_doppler': False, 'include_natural_broadening': True, 'natural_broadening_definition': 'Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1', 'lower_natural_rate_s_inv': 0.0, 'extra_lorentz_hwhm_hz': 0.0, 'extra_lorentz_note': 'Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.', 'normalization': 'integral Re[profile(nu)] dnu = 1 in Hz'}",
+          "slab": "{'mode': 'optical_depth_tau', 'number_density_m3': 1e+16, 'length_m': None, 'optical_depth_tau': 0.5, 'optical_depth_reference': 'max_eta_I', 'note': 'Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I).'}",
+          "radiation_field": "Explicitly supplied unpolarized RadiationField; no solar/Allen default",
+          "magnetic_field": "One uniform field vector passed once into the full SEE and field-dressed line coefficients; no double counting; no magnetic inversion",
+          "collisions": "Zero collisions unless an explicit CollisionModel was supplied with collision_model='explicit_rates'; missing rates remain flagged",
+          "provenance": "Atomic model NIST M2-A; this result identifies backend='atomic_physics_engine.polarized_synthesis' (our implementation, not HAZEL)",
+          "not_claimed": "No complete planetary transit spectrum, atmospheric escape, 3D structure, stellar-disk integration, planetary LOS integration or transit covering fraction."
+        }
+      }
+    },
+    "zero_field_unpolarized_limit": {
+      "label": "zero_field_isotropic",
+      "description": "Zero-field isotropic unpolarized radiation and unpolarized boundary: Stokes Q/U/V must vanish; line-only I dip retained.",
+      "synthetic_fixture": true,
+      "backend": {
+        "identifier": "atomic_physics_engine.polarized_synthesis",
+        "implementation": "native_implementation",
+        "framework": "atomic_physics_engine",
+        "software_version": "1.0.0",
+        "hazel_used": false,
+        "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+      },
+      "wavelength": {
+        "unit": "nm",
+        "frame": "vacuum",
+        "grid": {
+          "start_nm": 1082.6,
+          "stop_nm": 1083.4,
+          "n_points": 41,
+          "frame": "vacuum"
+        }
+      },
+      "stokes_summary": {
+        "n_points": 41,
+        "wavelength_nm": {
+          "min": 1082.6,
+          "max": 1083.4,
+          "step": 0.01999999999998181
+        },
+        "I": {
+          "min": 6.18825949026488e-10,
+          "max": 9.999999122269926e-10,
+          "max_abs": 9.999999122269926e-10,
+          "mean": 9.547813005051717e-10,
+          "rms": 9.596974071736748e-10
+        },
+        "Q": {
+          "min": -5.532189373698926e-26,
+          "max": 1.5916008605759562e-26,
+          "max_abs": 5.532189373698926e-26,
+          "mean": -4.050858846940537e-27,
+          "rms": 1.4359585075598126e-26
+        },
+        "U": {
+          "min": -7.689870034855842e-45,
+          "max": 5.950452136088858e-43,
+          "max_abs": 5.950452136088858e-43,
+          "mean": 6.776342339057844e-44,
+          "rms": 1.5436630606201895e-43
+        },
+        "V": {
+          "min": -1.9984006507911156e-26,
+          "max": 2.3101492255036768e-26,
+          "max_abs": 2.3101492255036768e-26,
+          "mean": 8.746769613463503e-28,
+          "rms": 7.815338872491603e-27
+        }
+      },
+      "stokes_units": "W m^-2 Hz^-1 sr^-1",
+      "stokes_normalization_mode": "physical",
+      "input_highlights": {
+        "magnetic_field": {
+          "vector_input_frame_T": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "input_frame_name": "world",
+          "input_frame_axes_columns_world": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "vector_world_T": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "magnitude_T": 0.0,
+          "magnitude_G": 0.0,
+          "inclination_rad": null,
+          "inclination_deg": null,
+          "azimuth_rad": null,
+          "azimuth_deg": null,
+          "unit_vector_input_frame": null,
+          "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+          "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+          "magnetic_quantization_frame_name": null,
+          "magnetic_quantization_frame_axes_columns_world": null
+        },
+        "slab": {
+          "mode": "optical_depth_tau",
+          "number_density_m3": 1e+16,
+          "length_m": null,
+          "optical_depth_tau": 0.5,
+          "optical_depth_reference": "max_eta_I",
+          "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+        },
+        "derived_slab_length_m": 0.8017081996404504,
+        "line_profile": {
+          "profile_type": "voigt",
+          "doppler_width_velocity_m_s": 12000.0,
+          "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+          "temperature_K": null,
+          "atomic_mass_kg": null,
+          "microturbulent_velocity_m_s": 0.0,
+          "doppler_width_from_thermal_plus_microturbulent": false,
+          "bulk_velocity_m_s": 0.0,
+          "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+          "relativistic_doppler": false,
+          "include_natural_broadening": true,
+          "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+          "lower_natural_rate_s_inv": 0.0,
+          "extra_lorentz_hwhm_hz": 0.0,
+          "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+          "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+        },
+        "radiation_field_label": "synthetic_isotropic_unpolarized",
+        "output_normalization": "physical"
+      },
+      "line_coefficient_summary": {
+        "max_abs_emission": [
+          1.948864003652053e-11,
+          1.4136387421560532e-27,
+          0.0,
+          1.6155871338926322e-27
+        ],
+        "max_abs_eta_abs": [
+          0.6237306793472515,
+          1.1102230246251565e-16,
+          0.0,
+          3.469446951953614e-17
+        ],
+        "max_abs_eta_net": [
+          0.6236683125159999,
+          1.1102230246251565e-16,
+          0.0,
+          3.469192842069438e-17
+        ],
+        "max_abs_rho_net": [
+          5.551115123125783e-17,
+          0.0,
+          4.8569716228508836e-17
+        ],
+        "integral_emission_I_W_m-2_sr-1": -0.44248233462860337,
+        "max_abs_emission_over_eta_net_I": 3.124840503423935e-11
+      },
+      "convergence": {
+        "see_linear_solve": true,
+        "see_physical_checks_ok": true,
+        "matrix_exponential_converged": true,
+        "stokes_finite": true,
+        "stokes_dimensions_valid": [
+          41,
+          4
+        ]
+      },
+      "warnings": [
+        "B=0 exactly: both Hanle precession/depolarization and Zeeman splitting vanish; field inclination/azimuth are undefined.",
+        "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+        "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+      ],
+      "validation_ok": true,
+      "max_abs": {
+        "I": 9.999999122269926e-10,
+        "Q": 5.532189373698926e-26,
+        "U": 5.950452136088858e-43,
+        "V": 2.3101492255036768e-26
+      },
+      "unpolarized_limit_check": {
+        "stokes_I_peak_to_peak": 3.811739632005046e-10,
+        "max_abs_Q": 5.532189373698926e-26,
+        "max_abs_U": 5.950452136088858e-43,
+        "max_abs_V": 2.3101492255036768e-26,
+        "max_polarized_over_I_span": 1.4513555247184845e-16,
+        "passed": true
+      }
+    },
+    "relative_normalization_example": {
+      "label": "relative_to_boundary_I",
+      "description": "Same main physical spectrum with output divided by constant boundary I; raw physical arrays retained in diagnostics.",
+      "synthetic_fixture": true,
+      "backend": {
+        "identifier": "atomic_physics_engine.polarized_synthesis",
+        "implementation": "native_implementation",
+        "framework": "atomic_physics_engine",
+        "software_version": "1.0.0",
+        "hazel_used": false,
+        "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+      },
+      "wavelength": {
+        "unit": "nm",
+        "frame": "vacuum",
+        "grid": {
+          "start_nm": 1082.6,
+          "stop_nm": 1083.4,
+          "n_points": 41,
+          "frame": "vacuum"
+        }
+      },
+      "stokes_summary": {
+        "n_points": 41,
+        "wavelength_nm": {
+          "min": 1082.6,
+          "max": 1083.4,
+          "step": 0.01999999999998181
+        },
+        "I": {
+          "min": 0.6181334974111746,
+          "max": 0.9999999126197282,
+          "max_abs": 0.9999999126197282,
+          "mean": 0.9549481680706302,
+          "rms": 0.959878495103991
+        },
+        "Q": {
+          "min": -0.013894402388241935,
+          "max": 0.015251144833475463,
+          "max_abs": 0.015251144833475463,
+          "mean": 1.1437742211578e-05,
+          "rms": 0.00548051217155033
+        },
+        "U": {
+          "min": -3.0001917885927587e-06,
+          "max": 1.1712696219019975e-05,
+          "max_abs": 1.1712696219019975e-05,
+          "mean": 8.699823873216198e-07,
+          "rms": 3.153356774106728e-06
+        },
+        "V": {
+          "min": -0.000870804822637796,
+          "max": 0.0011683657365003947,
+          "max_abs": 0.0011683657365003947,
+          "mean": -6.938818538989954e-06,
+          "rms": 0.00034551687310062026
+        }
+      },
+      "stokes_units": "dimensionless relative intensity",
+      "stokes_normalization_mode": "relative_to_boundary_I",
+      "input_highlights": {
+        "magnetic_field": {
+          "vector_input_frame_T": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "input_frame_name": "world",
+          "input_frame_axes_columns_world": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "vector_world_T": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "magnitude_T": 0.005,
+          "magnitude_G": 50.0,
+          "inclination_rad": 0.0,
+          "inclination_deg": 0.0,
+          "azimuth_rad": 0.0,
+          "azimuth_deg": 0.0,
+          "unit_vector_input_frame": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+          "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+          "magnetic_quantization_frame_name": "magnetic",
+          "magnetic_quantization_frame_axes_columns_world": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "slab": {
+          "mode": "optical_depth_tau",
+          "number_density_m3": 1e+16,
+          "length_m": null,
+          "optical_depth_tau": 0.5,
+          "optical_depth_reference": "max_eta_I",
+          "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+        },
+        "derived_slab_length_m": 0.7987110063262847,
+        "line_profile": {
+          "profile_type": "voigt",
+          "doppler_width_velocity_m_s": 12000.0,
+          "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+          "temperature_K": null,
+          "atomic_mass_kg": null,
+          "microturbulent_velocity_m_s": 0.0,
+          "doppler_width_from_thermal_plus_microturbulent": false,
+          "bulk_velocity_m_s": 0.0,
+          "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+          "relativistic_doppler": false,
+          "include_natural_broadening": true,
+          "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+          "lower_natural_rate_s_inv": 0.0,
+          "extra_lorentz_hwhm_hz": 0.0,
+          "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+          "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+        },
+        "radiation_field_label": "synthetic_collimated_beam",
+        "output_normalization": "relative_to_boundary_I"
+      },
+      "line_coefficient_summary": {
+        "max_abs_emission": [
+          1.8276559557687325e-11,
+          5.594018686604159e-12,
+          3.0814879110195774e-33,
+          7.35836532190863e-14
+        ],
+        "max_abs_eta_abs": [
+          0.6260671395131907,
+          0.02121964475456939,
+          0.0,
+          0.0021506554771484193
+        ],
+        "max_abs_eta_net": [
+          0.626008651489326,
+          0.021237546540162668,
+          0.0,
+          0.0021504200193974664
+        ],
+        "max_abs_rho_net": [
+          0.02274738201389546,
+          0.0,
+          0.0020363405976100545
+        ],
+        "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+        "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+      },
+      "convergence": {
+        "see_linear_solve": true,
+        "see_physical_checks_ok": true,
+        "matrix_exponential_converged": true,
+        "stokes_finite": true,
+        "stokes_dimensions_valid": [
+          41,
+          4
+        ]
+      },
+      "warnings": [
+        "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+        "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+        "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+        "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+      ],
+      "validation_ok": true,
+      "max_abs": {
+        "I": 0.9999999126197282,
+        "Q": 0.015251144833475463,
+        "U": 1.1712696219019975e-05,
+        "V": 0.0011683657365003947
+      },
+      "equivalence_check": {
+        "normalization_factor": 1e-09,
+        "max_abs_diff_vs_physical_over_boundary_I": {
+          "I": 0.0,
+          "Q": 0.0,
+          "U": 0.0,
+          "V": 0.0
+        },
+        "passed": true
+      }
+    },
+    "magnetic_field_scan": {
+      "description": "Uniform field magnitude scan along +z at fixed slab tau=0.5; compact Stokes and line-coefficient summaries.",
+      "cases": [
+        {
+          "label": "B=0_T",
+          "description": "Uniform +z field B=0 T (0 G)",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 6.181329202028257e-10,
+              "max": 9.999999126231647e-10,
+              "max_abs": 9.999999126231647e-10,
+              "mean": 9.549498046170974e-10,
+              "rms": 9.598800221128206e-10
+            },
+            "Q": {
+              "min": -1.3904532803641376e-11,
+              "max": 1.5276576641991545e-11,
+              "max_abs": 1.5276576641991545e-11,
+              "mean": 1.1748084407906196e-14,
+              "rms": 5.487256389403228e-12
+            },
+            "U": {
+              "min": -5.149516844955509e-29,
+              "max": 2.980509076631707e-29,
+              "max_abs": 5.149516844955509e-29,
+              "mean": -5.415112051394897e-31,
+              "rms": 1.212674139440437e-29
+            },
+            "V": {
+              "min": -7.740115215958733e-27,
+              "max": 2.101710665224241e-27,
+              "max_abs": 7.740115215958733e-27,
+              "mean": -6.599869082623832e-29,
+              "rms": 1.427483991230531e-27
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "magnitude_T": 0.0,
+              "magnitude_G": 0.0,
+              "inclination_rad": null,
+              "inclination_deg": null,
+              "azimuth_rad": null,
+              "azimuth_deg": null,
+              "unit_vector_input_frame": null,
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": null,
+              "magnetic_quantization_frame_axes_columns_world": null
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 0.5,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 0.7986811820186394,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.827644690299726e-11,
+              5.5963035842471716e-12,
+              0.0,
+              2.0194839173657902e-27
+            ],
+            "max_abs_eta_abs": [
+              0.626090515532481,
+              0.02123848741486567,
+              0.0,
+              1.3877787807814457e-17
+            ],
+            "max_abs_eta_net": [
+              0.6260320278690767,
+              0.021256396512448376,
+              0.0,
+              1.3875246708972694e-17
+            ],
+            "max_abs_rho_net": [
+              0.022778900683849215,
+              1.1309109937248425e-26,
+              1.0407070306439961e-17
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.4299550283719562,
+            "max_abs_emission_over_eta_net_I": 2.919410843117351e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "B=0 exactly: both Hanle precession/depolarization and Zeeman splitting vanish; field inclination/azimuth are undefined.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.999999126231647e-10,
+            "Q": 1.5276576641991545e-11,
+            "U": 5.149516844955509e-29,
+            "V": 7.740115215958733e-27
+          }
+        },
+        {
+          "label": "B=0.0005_T",
+          "description": "Uniform +z field B=0.0005 T (5 G)",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 6.181329259764072e-10,
+              "max": 9.999999126231302e-10,
+              "max_abs": 9.999999126231302e-10,
+              "mean": 9.549497882505405e-10,
+              "rms": 9.598800068415256e-10
+            },
+            "Q": {
+              "min": -1.3904431452086822e-11,
+              "max": 1.5276322271797436e-11,
+              "max_abs": 1.5276322271797436e-11,
+              "mean": 1.1744982426970663e-14,
+              "rms": 5.487188924685058e-12
+            },
+            "U": {
+              "min": -3.0071275309985995e-16,
+              "max": 1.171914239234841e-15,
+              "max_abs": 1.171914239234841e-15,
+              "mean": 8.698274343986498e-17,
+              "rms": 3.1553387945107007e-16
+            },
+            "V": {
+              "min": -8.706019866340471e-14,
+              "max": 1.168479358382726e-13,
+              "max_abs": 1.168479358382726e-13,
+              "mean": -6.946750226583215e-16,
+              "rms": 3.455407130419774e-14
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.0005
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.0005
+              ],
+              "magnitude_T": 0.0005,
+              "magnitude_G": 5.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 0.5,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 0.7986814802748685,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.8276448031226073e-11,
+              5.596280697589755e-12,
+              3.697785493223493e-32,
+              7.359446085989112e-15
+            ],
+            "max_abs_eta_abs": [
+              0.626090281753342,
+              0.02123829893127771,
+              0.0,
+              0.00021509294690757325
+            ],
+            "max_abs_eta_net": [
+              0.6260317940863278,
+              0.02125620795561994,
+              0.0,
+              0.00021506939767432104
+            ],
+            "max_abs_rho_net": [
+              0.022778585445059205,
+              2.261821987449685e-26,
+              0.00020363241868977554
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.42995505850608207,
+            "max_abs_emission_over_eta_net_I": 2.9194121135492694e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+            "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.999999126231302e-10,
+            "Q": 1.5276322271797436e-11,
+            "U": 1.171914239234841e-15,
+            "V": 1.168479358382726e-13
+          }
+        },
+        {
+          "label": "B=0.005_T",
+          "description": "Uniform +z field B=0.005 T (50 G)",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 6.181334974111747e-10,
+              "max": 9.999999126197282e-10,
+              "max_abs": 9.999999126197282e-10,
+              "mean": 9.549481680706302e-10,
+              "rms": 9.59878495103991e-10
+            },
+            "Q": {
+              "min": -1.3894402388241936e-11,
+              "max": 1.5251144833475464e-11,
+              "max_abs": 1.5251144833475464e-11,
+              "mean": 1.1437742211578122e-14,
+              "rms": 5.48051217155033e-12
+            },
+            "U": {
+              "min": -3.000191788592759e-15,
+              "max": 1.1712696219019976e-14,
+              "max_abs": 1.1712696219019976e-14,
+              "mean": 8.699823873216199e-16,
+              "rms": 3.1533567741067284e-15
+            },
+            "V": {
+              "min": -8.70804822637796e-13,
+              "max": 1.1683657365003948e-12,
+              "max_abs": 1.1683657365003948e-12,
+              "mean": -6.938818538989949e-15,
+              "rms": 3.4551687310062033e-13
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "magnitude_T": 0.005,
+              "magnitude_G": 50.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 0.5,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 0.7987110063262847,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.8276559557687325e-11,
+              5.594018686604159e-12,
+              3.0814879110195774e-33,
+              7.35836532190863e-14
+            ],
+            "max_abs_eta_abs": [
+              0.6260671395131907,
+              0.02121964475456939,
+              0.0,
+              0.0021506554771484193
+            ],
+            "max_abs_eta_net": [
+              0.626008651489326,
+              0.021237546540162668,
+              0.0,
+              0.0021504200193974664
+            ],
+            "max_abs_rho_net": [
+              0.02274738201389546,
+              0.0,
+              0.0020363405976100545
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+            "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+            "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.999999126197282e-10,
+            "Q": 1.5251144833475464e-11,
+            "U": 1.1712696219019976e-14,
+            "V": 1.1683657365003948e-12
+          }
+        },
+        {
+          "label": "B=0.05_T",
+          "description": "Uniform +z field B=0.05 T (500 G)",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 6.181891828959632e-10,
+              "max": 9.99999912280688e-10,
+              "max_abs": 9.99999912280688e-10,
+              "mean": 9.547872983311316e-10,
+              "rms": 9.597285553808975e-10
+            },
+            "Q": {
+              "min": -1.2937297095066375e-11,
+              "max": 1.2785460508605553e-11,
+              "max_abs": 1.2937297095066375e-11,
+              "mean": -2.053640807292615e-14,
+              "rms": 4.835785455230077e-12
+            },
+            "U": {
+              "min": -2.353687510886967e-14,
+              "max": 1.1081300129289978e-13,
+              "max_abs": 1.1081300129289978e-13,
+              "mean": 8.802222204931387e-15,
+              "rms": 2.962985949936431e-14
+            },
+            "V": {
+              "min": -8.894013816020052e-12,
+              "max": 1.1575308399684972e-11,
+              "max_abs": 1.1575308399684972e-11,
+              "mean": -6.201530461863878e-14,
+              "rms": 3.4337826551444623e-12
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.05
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.05
+              ],
+              "magnitude_T": 0.05,
+              "magnitude_G": 500.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 0.5,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 0.8016491637986478,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.828602010082504e-11,
+              5.402152782356169e-12,
+              9.860761315262648e-32,
+              7.261997226283406e-13
+            ],
+            "max_abs_eta_abs": [
+              0.6237727596085798,
+              0.019411874765396298,
+              0.0,
+              0.021244598766483307
+            ],
+            "max_abs_eta_net": [
+              0.6237142413156515,
+              0.019429162553022135,
+              0.0,
+              0.021242275024264828
+            ],
+            "max_abs_rho_net": [
+              0.019682200478093784,
+              1.0339757656912846e-25,
+              0.020401482486829096
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.43018622906723747,
+            "max_abs_emission_over_eta_net_I": 2.9317945446063315e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+            "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.99999912280688e-10,
+            "Q": 1.2937297095066375e-11,
+            "U": 1.1081300129289978e-13,
+            "V": 1.1575308399684972e-11
+          }
+        }
+      ]
+    },
+    "optical_depth_scan": {
+      "description": "Relative optical-depth scan tau=0.1,0.5,1.0 at B=50 G along +z; compact summaries.",
+      "cases": [
+        {
+          "label": "tau=0.1",
+          "description": "tau=0.1",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 9.076223717932847e-10,
+              "max": 9.999999825239452e-10,
+              "max_abs": 9.999999825239452e-10,
+              "mean": 9.897942910167016e-10,
+              "rms": 9.900578531673624e-10
+            },
+            "Q": {
+              "min": -3.9247055826191194e-12,
+              "max": 3.2015274431731642e-12,
+              "max_abs": 3.9247055826191194e-12,
+              "mean": -6.589701819629733e-14,
+              "rms": 1.3014471386978198e-12
+            },
+            "U": {
+              "min": -1.2600604816427073e-16,
+              "max": 6.763544436747672e-16,
+              "max_abs": 6.763544436747672e-16,
+              "mean": 4.866199057662792e-17,
+              "rms": 1.7045905804151627e-16
+            },
+            "V": {
+              "min": -2.207606343542844e-13,
+              "max": 3.093050764304806e-13,
+              "max_abs": 3.093050764304806e-13,
+              "mean": -2.221314684023759e-17,
+              "rms": 8.468039344552804e-14
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "magnitude_T": 0.005,
+              "magnitude_G": 50.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 0.1,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 0.15974220126525693,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.8276559557687325e-11,
+              5.594018686604159e-12,
+              3.0814879110195774e-33,
+              7.35836532190863e-14
+            ],
+            "max_abs_eta_abs": [
+              0.6260671395131907,
+              0.02121964475456939,
+              0.0,
+              0.0021506554771484193
+            ],
+            "max_abs_eta_net": [
+              0.626008651489326,
+              0.021237546540162668,
+              0.0,
+              0.0021504200193974664
+            ],
+            "max_abs_rho_net": [
+              0.02274738201389546,
+              0.0,
+              0.0020363405976100545
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+            "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+            "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.999999825239452e-10,
+            "Q": 3.9247055826191194e-12,
+            "U": 6.763544436747672e-16,
+            "V": 3.093050764304806e-13
+          }
+        },
+        {
+          "label": "tau=0.5",
+          "description": "tau=0.5",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 6.181334974111747e-10,
+              "max": 9.999999126197282e-10,
+              "max_abs": 9.999999126197282e-10,
+              "mean": 9.549481680706302e-10,
+              "rms": 9.59878495103991e-10
+            },
+            "Q": {
+              "min": -1.3894402388241936e-11,
+              "max": 1.5251144833475464e-11,
+              "max_abs": 1.5251144833475464e-11,
+              "mean": 1.1437742211578122e-14,
+              "rms": 5.48051217155033e-12
+            },
+            "U": {
+              "min": -3.000191788592759e-15,
+              "max": 1.1712696219019976e-14,
+              "max_abs": 1.1712696219019976e-14,
+              "mean": 8.699823873216199e-16,
+              "rms": 3.1533567741067284e-15
+            },
+            "V": {
+              "min": -8.70804822637796e-13,
+              "max": 1.1683657365003948e-12,
+              "max_abs": 1.1683657365003948e-12,
+              "mean": -6.938818538989949e-15,
+              "rms": 3.4551687310062033e-13
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "magnitude_T": 0.005,
+              "magnitude_G": 50.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 0.5,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 0.7987110063262847,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.8276559557687325e-11,
+              5.594018686604159e-12,
+              3.0814879110195774e-33,
+              7.35836532190863e-14
+            ],
+            "max_abs_eta_abs": [
+              0.6260671395131907,
+              0.02121964475456939,
+              0.0,
+              0.0021506554771484193
+            ],
+            "max_abs_eta_net": [
+              0.626008651489326,
+              0.021237546540162668,
+              0.0,
+              0.0021504200193974664
+            ],
+            "max_abs_rho_net": [
+              0.02274738201389546,
+              0.0,
+              0.0020363405976100545
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+            "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+            "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.999999126197282e-10,
+            "Q": 1.5251144833475464e-11,
+            "U": 1.1712696219019976e-14,
+            "V": 1.1683657365003948e-12
+          }
+        },
+        {
+          "label": "tau=1",
+          "description": "tau=1",
+          "synthetic_fixture": true,
+          "backend": {
+            "identifier": "atomic_physics_engine.polarized_synthesis",
+            "implementation": "native_implementation",
+            "framework": "atomic_physics_engine",
+            "software_version": "1.0.0",
+            "hazel_used": false,
+            "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+          },
+          "wavelength": {
+            "unit": "nm",
+            "frame": "vacuum",
+            "grid": {
+              "start_nm": 1082.6,
+              "stop_nm": 1083.4,
+              "n_points": 41,
+              "frame": "vacuum"
+            }
+          },
+          "stokes_summary": {
+            "n_points": 41,
+            "wavelength_nm": {
+              "min": 1082.6,
+              "max": 1083.4,
+              "step": 0.01999999999998181
+            },
+            "I": {
+              "min": 3.866296048042965e-10,
+              "max": 9.99999825239464e-10,
+              "max_abs": 9.99999825239464e-10,
+              "mean": 9.21742557155156e-10,
+              "rms": 9.358181688513591e-10
+            },
+            "Q": {
+              "min": -1.8709634192791368e-11,
+              "max": 2.8714783076233468e-11,
+              "max_abs": 2.8714783076233468e-11,
+              "mean": 5.921377190556157e-13,
+              "rms": 9.29396946681239e-12
+            },
+            "U": {
+              "min": -1.1291661657200668e-14,
+              "max": 2.9873506412068836e-14,
+              "max_abs": 2.9873506412068836e-14,
+              "mean": 2.2764548192539313e-15,
+              "rms": 8.921553983389888e-15
+            },
+            "V": {
+              "min": -1.2962858918335396e-12,
+              "max": 1.6602104037547316e-12,
+              "max_abs": 1.6602104037547316e-12,
+              "mean": -2.470205810397981e-14,
+              "rms": 5.538748116899445e-13
+            }
+          },
+          "stokes_units": "W m^-2 Hz^-1 sr^-1",
+          "stokes_normalization_mode": "physical",
+          "input_highlights": {
+            "magnetic_field": {
+              "vector_input_frame_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "input_frame_name": "world",
+              "input_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ],
+              "vector_world_T": [
+                0.0,
+                0.0,
+                0.005
+              ],
+              "magnitude_T": 0.005,
+              "magnitude_G": 50.0,
+              "inclination_rad": 0.0,
+              "inclination_deg": 0.0,
+              "azimuth_rad": 0.0,
+              "azimuth_deg": 0.0,
+              "unit_vector_input_frame": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+              "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+              "magnetic_quantization_frame_name": "magnetic",
+              "magnetic_quantization_frame_axes_columns_world": [
+                [
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              ]
+            },
+            "slab": {
+              "mode": "optical_depth_tau",
+              "number_density_m3": 1e+16,
+              "length_m": null,
+              "optical_depth_tau": 1.0,
+              "optical_depth_reference": "max_eta_I",
+              "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+            },
+            "derived_slab_length_m": 1.5974220126525693,
+            "line_profile": {
+              "profile_type": "voigt",
+              "doppler_width_velocity_m_s": 12000.0,
+              "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+              "temperature_K": null,
+              "atomic_mass_kg": null,
+              "microturbulent_velocity_m_s": 0.0,
+              "doppler_width_from_thermal_plus_microturbulent": false,
+              "bulk_velocity_m_s": 0.0,
+              "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+              "relativistic_doppler": false,
+              "include_natural_broadening": true,
+              "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+              "lower_natural_rate_s_inv": 0.0,
+              "extra_lorentz_hwhm_hz": 0.0,
+              "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+              "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+            },
+            "radiation_field_label": "synthetic_collimated_beam",
+            "output_normalization": "physical"
+          },
+          "line_coefficient_summary": {
+            "max_abs_emission": [
+              1.8276559557687325e-11,
+              5.594018686604159e-12,
+              3.0814879110195774e-33,
+              7.35836532190863e-14
+            ],
+            "max_abs_eta_abs": [
+              0.6260671395131907,
+              0.02121964475456939,
+              0.0,
+              0.0021506554771484193
+            ],
+            "max_abs_eta_net": [
+              0.626008651489326,
+              0.021237546540162668,
+              0.0,
+              0.0021504200193974664
+            ],
+            "max_abs_rho_net": [
+              0.02274738201389546,
+              0.0,
+              0.0020363405976100545
+            ],
+            "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+            "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+          },
+          "convergence": {
+            "see_linear_solve": true,
+            "see_physical_checks_ok": true,
+            "matrix_exponential_converged": true,
+            "stokes_finite": true,
+            "stokes_dimensions_valid": [
+              41,
+              4
+            ]
+          },
+          "warnings": [
+            "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+            "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+            "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+            "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+          ],
+          "validation_ok": true,
+          "max_abs": {
+            "I": 9.99999825239464e-10,
+            "Q": 2.8714783076233468e-11,
+            "U": 2.9873506412068836e-14,
+            "V": 1.6602104037547316e-12
+          }
+        }
+      ]
+    },
+    "radiation_anisotropy_comparison": {
+      "description": "Isotropic unpolarized vs anisotropic collimated beam at B=50 G; shows radiation-driving contribution to linear polarization.",
+      "anisotropic_beam": {
+        "label": "anisotropic_beam",
+        "description": "Collimated anisotropic beam",
+        "synthetic_fixture": true,
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "vacuum",
+          "grid": {
+            "start_nm": 1082.6,
+            "stop_nm": 1083.4,
+            "n_points": 41,
+            "frame": "vacuum"
+          }
+        },
+        "stokes_summary": {
+          "n_points": 41,
+          "wavelength_nm": {
+            "min": 1082.6,
+            "max": 1083.4,
+            "step": 0.01999999999998181
+          },
+          "I": {
+            "min": 6.181334974111747e-10,
+            "max": 9.999999126197282e-10,
+            "max_abs": 9.999999126197282e-10,
+            "mean": 9.549481680706302e-10,
+            "rms": 9.59878495103991e-10
+          },
+          "Q": {
+            "min": -1.3894402388241936e-11,
+            "max": 1.5251144833475464e-11,
+            "max_abs": 1.5251144833475464e-11,
+            "mean": 1.1437742211578122e-14,
+            "rms": 5.48051217155033e-12
+          },
+          "U": {
+            "min": -3.000191788592759e-15,
+            "max": 1.1712696219019976e-14,
+            "max_abs": 1.1712696219019976e-14,
+            "mean": 8.699823873216199e-16,
+            "rms": 3.1533567741067284e-15
+          },
+          "V": {
+            "min": -8.70804822637796e-13,
+            "max": 1.1683657365003948e-12,
+            "max_abs": 1.1683657365003948e-12,
+            "mean": -6.938818538989949e-15,
+            "rms": 3.4551687310062033e-13
+          }
+        },
+        "stokes_units": "W m^-2 Hz^-1 sr^-1",
+        "stokes_normalization_mode": "physical",
+        "input_highlights": {
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.7987110063262847,
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "radiation_field_label": "synthetic_collimated_beam",
+          "output_normalization": "physical"
+        },
+        "line_coefficient_summary": {
+          "max_abs_emission": [
+            1.8276559557687325e-11,
+            5.594018686604159e-12,
+            3.0814879110195774e-33,
+            7.35836532190863e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6260671395131907,
+            0.02121964475456939,
+            0.0,
+            0.0021506554771484193
+          ],
+          "max_abs_eta_net": [
+            0.626008651489326,
+            0.021237546540162668,
+            0.0,
+            0.0021504200193974664
+          ],
+          "max_abs_rho_net": [
+            0.02274738201389546,
+            0.0,
+            0.0020363405976100545
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+          "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+        },
+        "convergence": {
+          "see_linear_solve": true,
+          "see_physical_checks_ok": true,
+          "matrix_exponential_converged": true,
+          "stokes_finite": true,
+          "stokes_dimensions_valid": [
+            41,
+            4
+          ]
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "validation_ok": true,
+        "max_abs": {
+          "I": 9.999999126197282e-10,
+          "Q": 1.5251144833475464e-11,
+          "U": 1.1712696219019976e-14,
+          "V": 1.1683657365003948e-12
+        }
+      },
+      "isotropic_unpolarized": {
+        "label": "isotropic_unpolarized",
+        "description": "Uniform isotropic unpolarized radiation",
+        "synthetic_fixture": true,
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "vacuum",
+          "grid": {
+            "start_nm": 1082.6,
+            "stop_nm": 1083.4,
+            "n_points": 41,
+            "frame": "vacuum"
+          }
+        },
+        "stokes_summary": {
+          "n_points": 41,
+          "wavelength_nm": {
+            "min": 1082.6,
+            "max": 1083.4,
+            "step": 0.01999999999998181
+          },
+          "I": {
+            "min": 6.188260869181186e-10,
+            "max": 9.99999912224168e-10,
+            "max_abs": 9.99999912224168e-10,
+            "mean": 9.547799775419486e-10,
+            "rms": 9.59696202931456e-10
+          },
+          "Q": {
+            "min": -5.4539911105708055e-15,
+            "max": 5.649970788185556e-15,
+            "max_abs": 5.649970788185556e-15,
+            "mean": 1.0318917026810544e-16,
+            "rms": 1.8710382203351437e-15
+          },
+          "U": {
+            "min": 1.0384955263807181e-29,
+            "max": 5.7627805700658854e-18,
+            "max_abs": 5.7627805700658854e-18,
+            "mean": 7.73251459715659e-19,
+            "rms": 1.777872084771484e-18
+          },
+          "V": {
+            "min": -1.057688606343197e-12,
+            "max": 1.1021123397353522e-12,
+            "max_abs": 1.1021123397353522e-12,
+            "mean": -2.4195212515112157e-16,
+            "rms": 3.4747723567630093e-13
+          }
+        },
+        "stokes_units": "W m^-2 Hz^-1 sr^-1",
+        "stokes_normalization_mode": "physical",
+        "input_highlights": {
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.8017337578779437,
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "radiation_field_label": "synthetic_isotropic_unpolarized",
+          "output_normalization": "physical"
+        },
+        "line_coefficient_summary": {
+          "max_abs_emission": [
+            1.9488018791164602e-11,
+            3.617703722001578e-16,
+            0.0,
+            6.287775131588072e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6237107956181731,
+            1.1578763209563192e-05,
+            0.0,
+            0.0020122064241264934
+          ],
+          "max_abs_eta_net": [
+            0.6236484307750956,
+            1.1577605449018307e-05,
+            0.0,
+            0.002012005223604133
+          ],
+          "max_abs_rho_net": [
+            1.1316390669889787e-05,
+            0.0,
+            0.0023060891963388036
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4424815647839881,
+          "max_abs_emission_over_eta_net_I": 3.1248405078072756e-11
+        },
+        "convergence": {
+          "see_linear_solve": true,
+          "see_physical_checks_ok": true,
+          "matrix_exponential_converged": true,
+          "stokes_finite": true,
+          "stokes_dimensions_valid": [
+            41,
+            4
+          ]
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "validation_ok": true,
+        "max_abs": {
+          "I": 9.99999912224168e-10,
+          "Q": 5.649970788185556e-15,
+          "U": 5.7627805700658854e-18,
+          "V": 1.1021123397353522e-12
+        }
+      }
+    },
+    "collision_depolarization_comparison": {
+      "description": "Controlled sensitivity-assumed lower-state K=2 depolarization rate=2e8 s^-1 vs collision-free; rates are assumed sensitivity inputs, not established helium collision rates.",
+      "collision_free": {
+        "label": "collision_free",
+        "description": "No collision model",
+        "synthetic_fixture": true,
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "vacuum",
+          "grid": {
+            "start_nm": 1082.6,
+            "stop_nm": 1083.4,
+            "n_points": 41,
+            "frame": "vacuum"
+          }
+        },
+        "stokes_summary": {
+          "n_points": 41,
+          "wavelength_nm": {
+            "min": 1082.6,
+            "max": 1083.4,
+            "step": 0.01999999999998181
+          },
+          "I": {
+            "min": 6.181334974111747e-10,
+            "max": 9.999999126197282e-10,
+            "max_abs": 9.999999126197282e-10,
+            "mean": 9.549481680706302e-10,
+            "rms": 9.59878495103991e-10
+          },
+          "Q": {
+            "min": -1.3894402388241936e-11,
+            "max": 1.5251144833475464e-11,
+            "max_abs": 1.5251144833475464e-11,
+            "mean": 1.1437742211578122e-14,
+            "rms": 5.48051217155033e-12
+          },
+          "U": {
+            "min": -3.000191788592759e-15,
+            "max": 1.1712696219019976e-14,
+            "max_abs": 1.1712696219019976e-14,
+            "mean": 8.699823873216199e-16,
+            "rms": 3.1533567741067284e-15
+          },
+          "V": {
+            "min": -8.70804822637796e-13,
+            "max": 1.1683657365003948e-12,
+            "max_abs": 1.1683657365003948e-12,
+            "mean": -6.938818538989949e-15,
+            "rms": 3.4551687310062033e-13
+          }
+        },
+        "stokes_units": "W m^-2 Hz^-1 sr^-1",
+        "stokes_normalization_mode": "physical",
+        "input_highlights": {
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.7987110063262847,
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "radiation_field_label": "synthetic_collimated_beam",
+          "output_normalization": "physical"
+        },
+        "line_coefficient_summary": {
+          "max_abs_emission": [
+            1.8276559557687325e-11,
+            5.594018686604159e-12,
+            3.0814879110195774e-33,
+            7.35836532190863e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6260671395131907,
+            0.02121964475456939,
+            0.0,
+            0.0021506554771484193
+          ],
+          "max_abs_eta_net": [
+            0.626008651489326,
+            0.021237546540162668,
+            0.0,
+            0.0021504200193974664
+          ],
+          "max_abs_rho_net": [
+            0.02274738201389546,
+            0.0,
+            0.0020363405976100545
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+          "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+        },
+        "convergence": {
+          "see_linear_solve": true,
+          "see_physical_checks_ok": true,
+          "matrix_exponential_converged": true,
+          "stokes_finite": true,
+          "stokes_dimensions_valid": [
+            41,
+            4
+          ]
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "validation_ok": true,
+        "max_abs": {
+          "I": 9.999999126197282e-10,
+          "Q": 1.5251144833475464e-11,
+          "U": 1.1712696219019976e-14,
+          "V": 1.1683657365003948e-12
+        }
+      },
+      "lower_K2_depolarization": {
+        "label": "lower_K2_depolarization",
+        "description": "Explicit sensitivity-assumed lower K=2 rate 2e8 s^-1",
+        "synthetic_fixture": true,
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "vacuum",
+          "grid": {
+            "start_nm": 1082.6,
+            "stop_nm": 1083.4,
+            "n_points": 41,
+            "frame": "vacuum"
+          }
+        },
+        "stokes_summary": {
+          "n_points": 41,
+          "wavelength_nm": {
+            "min": 1082.6,
+            "max": 1083.4,
+            "step": 0.01999999999998181
+          },
+          "I": {
+            "min": 6.185865322437119e-10,
+            "max": 9.99999912177442e-10,
+            "max_abs": 9.99999912177442e-10,
+            "mean": 9.547550954429954e-10,
+            "rms": 9.596776207227458e-10
+          },
+          "Q": {
+            "min": -2.1647772143340444e-12,
+            "max": 4.602124684493584e-16,
+            "max_abs": 2.1647772143340444e-12,
+            "mean": -2.245543484468233e-13,
+            "rms": 6.014800867301456e-13
+          },
+          "U": {
+            "min": -2.7446268919902923e-16,
+            "max": 1.6688928191603152e-15,
+            "max_abs": 1.6688928191603152e-15,
+            "mean": 8.341226088242342e-17,
+            "rms": 3.712650183568484e-16
+          },
+          "V": {
+            "min": -9.208395215712645e-13,
+            "max": 1.1502443827019638e-12,
+            "max_abs": 1.1502443827019638e-12,
+            "mean": -5.050626075427418e-15,
+            "rms": 3.409945517475077e-13
+          }
+        },
+        "stokes_units": "W m^-2 Hz^-1 sr^-1",
+        "stokes_normalization_mode": "physical",
+        "input_highlights": {
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.801731538677322,
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "radiation_field_label": "synthetic_collimated_beam",
+          "output_normalization": "physical"
+        },
+        "line_coefficient_summary": {
+          "max_abs_emission": [
+            1.910822194745126e-11,
+            3.4137243117298074e-12,
+            5.7777898331617076e-34,
+            6.393355922378816e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6237113064688575,
+            1.1518967749701847e-05,
+            0.0,
+            0.0020983187870480813
+          ],
+          "max_abs_eta_net": [
+            0.6236501570399592,
+            2.2443464298544905e-05,
+            0.0,
+            0.0020981142084556775
+          ],
+          "max_abs_rho_net": [
+            1.7852800984193927e-05,
+            0.0,
+            0.00209451881258681
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4347990239493896,
+          "max_abs_emission_over_eta_net_I": 3.063932836663575e-11
+        },
+        "convergence": {
+          "see_linear_solve": true,
+          "see_physical_checks_ok": true,
+          "matrix_exponential_converged": true,
+          "stokes_finite": true,
+          "stokes_dimensions_valid": [
+            41,
+            4
+          ]
+        },
+        "warnings": [
+          "collision model is partial; missing processes: rank_resolved_depolarization_lower_K1, rank_resolved_depolarization_upper_K1, rank_resolved_depolarization_upper_K2, inelastic_excitation_deexcitation_lower_upper, collisional_alignment_transfer_matrix, elastic_neutral_pressure_broadening, He2S3_H_spin_exchange_rate, photoionization_He2S3_2P3_table, radiative_recombination_table",
+          "sensitivity-assumed collision rates active (controlled test inputs, not experimentally established): depol_lower_J1_K2_0",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is partial; omitted/missing processes: rank_resolved_depolarization_lower_K1, rank_resolved_depolarization_upper_K1, rank_resolved_depolarization_upper_K2, inelastic_excitation_deexcitation_lower_upper, collisional_alignment_transfer_matrix, elastic_neutral_pressure_broadening, He2S3_H_spin_exchange_rate, photoionization_He2S3_2P3_table, radiative_recombination_table",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "validation_ok": true,
+        "max_abs": {
+          "I": 9.99999912177442e-10,
+          "Q": 2.1647772143340444e-12,
+          "U": 1.6688928191603152e-15,
+          "V": 1.1502443827019638e-12
+        }
+      },
+      "effect_max_abs_delta": {
+        "I": 2.474467246549989e-12,
+        "Q": 1.5254670753530667e-11,
+        "U": 1.004380339985966e-14,
+        "V": 1.1696246033990673e-13
+      }
+    },
+    "air_wavelength_frame_equivalence": {
+      "description": "Air-frame input grid (same 41 points) mapped edlen-style to vacuum; physics matches vacuum-frame run at converted wavelengths.",
+      "air_frame_compact": {
+        "label": "air_frame",
+        "description": "Air-frame input grid",
+        "synthetic_fixture": true,
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "air",
+          "grid": {
+            "start_nm": 1082.6,
+            "stop_nm": 1083.4,
+            "n_points": 41,
+            "frame": "air"
+          }
+        },
+        "stokes_summary": {
+          "n_points": 41,
+          "wavelength_nm": {
+            "min": 1082.6,
+            "max": 1083.4,
+            "step": 0.01999999999998181
+          },
+          "I": {
+            "min": 6.181695301508345e-10,
+            "max": 9.99999729590261e-10,
+            "max_abs": 9.99999729590261e-10,
+            "mean": 9.54077349025702e-10,
+            "rms": 9.591553422930515e-10
+          },
+          "Q": {
+            "min": -1.413751950811505e-11,
+            "max": 1.5145404125682524e-11,
+            "max_abs": 1.5145404125682524e-11,
+            "mean": 1.6341211317414233e-14,
+            "rms": 5.5637464115621e-12
+          },
+          "U": {
+            "min": -3.089769321154553e-15,
+            "max": 1.1874233256039898e-14,
+            "max_abs": 1.1874233256039898e-14,
+            "mean": 8.98155184850673e-16,
+            "rms": 3.25135688685455e-15
+          },
+          "V": {
+            "min": -8.356582852785483e-13,
+            "max": 1.2163511280057688e-12,
+            "max_abs": 1.2163511280057688e-12,
+            "mean": -9.285694388616185e-15,
+            "rms": 3.506320895955345e-13
+          }
+        },
+        "stokes_units": "W m^-2 Hz^-1 sr^-1",
+        "stokes_normalization_mode": "physical",
+        "input_highlights": {
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.8138867607662416,
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "radiation_field_label": "synthetic_collimated_beam",
+          "output_normalization": "physical"
+        },
+        "line_coefficient_summary": {
+          "max_abs_emission": [
+            1.8040871032072327e-11,
+            5.5157481612689904e-12,
+            3.0814879110195774e-33,
+            7.435543304693122e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6143938111655773,
+            0.021260198936064234,
+            0.0,
+            0.0021399094579215225
+          ],
+          "max_abs_eta_net": [
+            0.6143360773300578,
+            0.021277540490071363,
+            0.0,
+            0.0021396715281260187
+          ],
+          "max_abs_rho_net": [
+            0.022626574672332086,
+            0.0,
+            0.00216507376495488
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4343287544423981,
+          "max_abs_emission_over_eta_net_I": 2.9366452171389734e-11
+        },
+        "convergence": {
+          "see_linear_solve": true,
+          "see_physical_checks_ok": true,
+          "matrix_exponential_converged": true,
+          "stokes_finite": true,
+          "stokes_dimensions_valid": [
+            41,
+            4
+          ]
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "validation_ok": true,
+        "max_abs": {
+          "I": 9.99999729590261e-10,
+          "Q": 1.5145404125682524e-11,
+          "U": 1.1874233256039898e-14,
+          "V": 1.2163511280057688e-12
+        }
+      },
+      "vacuum_mapped_compact": {
+        "label": "vacuum_mapped",
+        "description": "Vacuum grid obtained by Edlen air-to-vacuum conversion",
+        "synthetic_fixture": true,
+        "backend": {
+          "identifier": "atomic_physics_engine.polarized_synthesis",
+          "implementation": "native_implementation",
+          "framework": "atomic_physics_engine",
+          "software_version": "1.0.0",
+          "hazel_used": false,
+          "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+        },
+        "wavelength": {
+          "unit": "nm",
+          "frame": "vacuum",
+          "grid": {
+            "start_nm": 1082.89656881419,
+            "stop_nm": 1083.696785847713,
+            "n_points": 41,
+            "frame": "vacuum"
+          }
+        },
+        "stokes_summary": {
+          "n_points": 41,
+          "wavelength_nm": {
+            "min": 1082.89656881419,
+            "max": 1083.696785847713,
+            "step": 0.020005425838121482
+          },
+          "I": {
+            "min": 6.181695301508345e-10,
+            "max": 9.99999729590261e-10,
+            "max_abs": 9.99999729590261e-10,
+            "mean": 9.54077349025702e-10,
+            "rms": 9.591553422930515e-10
+          },
+          "Q": {
+            "min": -1.413751950811505e-11,
+            "max": 1.5145404125682524e-11,
+            "max_abs": 1.5145404125682524e-11,
+            "mean": 1.6341211317414233e-14,
+            "rms": 5.5637464115621e-12
+          },
+          "U": {
+            "min": -3.089769321154553e-15,
+            "max": 1.1874233256039898e-14,
+            "max_abs": 1.1874233256039898e-14,
+            "mean": 8.98155184850673e-16,
+            "rms": 3.25135688685455e-15
+          },
+          "V": {
+            "min": -8.356582852785483e-13,
+            "max": 1.2163511280057688e-12,
+            "max_abs": 1.2163511280057688e-12,
+            "mean": -9.285694388616185e-15,
+            "rms": 3.506320895955345e-13
+          }
+        },
+        "stokes_units": "W m^-2 Hz^-1 sr^-1",
+        "stokes_normalization_mode": "physical",
+        "input_highlights": {
+          "magnetic_field": {
+            "vector_input_frame_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "input_frame_name": "world",
+            "input_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "vector_world_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "magnitude_T": 0.005,
+            "magnitude_G": 50.0,
+            "inclination_rad": 0.0,
+            "inclination_deg": 0.0,
+            "azimuth_rad": 0.0,
+            "azimuth_deg": 0.0,
+            "unit_vector_input_frame": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+            "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+            "magnetic_quantization_frame_name": "magnetic",
+            "magnetic_quantization_frame_axes_columns_world": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "slab": {
+            "mode": "optical_depth_tau",
+            "number_density_m3": 1e+16,
+            "length_m": null,
+            "optical_depth_tau": 0.5,
+            "optical_depth_reference": "max_eta_I",
+            "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+          },
+          "derived_slab_length_m": 0.8138867607662416,
+          "line_profile": {
+            "profile_type": "voigt",
+            "doppler_width_velocity_m_s": 12000.0,
+            "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+            "temperature_K": null,
+            "atomic_mass_kg": null,
+            "microturbulent_velocity_m_s": 0.0,
+            "doppler_width_from_thermal_plus_microturbulent": false,
+            "bulk_velocity_m_s": 0.0,
+            "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+            "relativistic_doppler": false,
+            "include_natural_broadening": true,
+            "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+            "lower_natural_rate_s_inv": 0.0,
+            "extra_lorentz_hwhm_hz": 0.0,
+            "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+            "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+          },
+          "radiation_field_label": "synthetic_collimated_beam",
+          "output_normalization": "physical"
+        },
+        "line_coefficient_summary": {
+          "max_abs_emission": [
+            1.8040871032072327e-11,
+            5.5157481612689904e-12,
+            3.0814879110195774e-33,
+            7.435543304693122e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6143938111655773,
+            0.021260198936064234,
+            0.0,
+            0.0021399094579215225
+          ],
+          "max_abs_eta_net": [
+            0.6143360773300578,
+            0.021277540490071363,
+            0.0,
+            0.0021396715281260187
+          ],
+          "max_abs_rho_net": [
+            0.022626574672332086,
+            0.0,
+            0.00216507376495488
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4343287544423981,
+          "max_abs_emission_over_eta_net_I": 2.9366452171389734e-11
+        },
+        "convergence": {
+          "see_linear_solve": true,
+          "see_physical_checks_ok": true,
+          "matrix_exponential_converged": true,
+          "stokes_finite": true,
+          "stokes_dimensions_valid": [
+            41,
+            4
+          ]
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+          "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+          "Synthetic fixture note: Synthetic polarized-synthesis stage homogeneous-slab fixture; no planetary transit or inversion"
+        ],
+        "validation_ok": true,
+        "max_abs": {
+          "I": 9.99999729590261e-10,
+          "Q": 1.5145404125682524e-11,
+          "U": 1.1874233256039898e-14,
+          "V": 1.2163511280057688e-12
+        }
+      },
+      "max_abs_delta_stokes": {
+        "I": 0.0,
+        "Q": 0.0,
+        "U": 0.0,
+        "V": 0.0
+      },
+      "passed": true
+    }
+  },
+  "pipeline_checks": {
+    "all_example_results_validation_ok": true,
+    "hdf5_roundtrip": {
+      "roundtrip_ok": true,
+      "arrays_bitwise_equal": {
+        "wavelength": true,
+        "I": true,
+        "Q": true,
+        "U": true,
+        "V": true
+      },
+      "metadata_canonical_json_equal": true
+    }
+  },
+  "hazel_comparison_summary": {
+    "comparison_status": "performed_matched_and_transfer_validation",
+    "artifact_file": "reports/hazel_comparison_synthesis.json",
+    "artifact_sha256": "ff1de615d7f0d0d0c89c4c8263e8abf61d5239761ec30a087b13b160522393df",
+    "hazel_reference": {
+      "software_version": "1.1.0",
+      "source_commit": "1638c35f2844ae26e95d51c3a18aeab7bc1c65d8",
+      "source_modified": false
+    },
+    "transfer_validation_all_passed": true,
+    "matched_synthesis_all_passed": true,
+    "transfer_max_diff_over_peak_I": {
+      "I": 2.7655817747908524e-15,
+      "Q": 7.239337702257964e-16,
+      "U": 1.371333192354151e-15,
+      "V": 2.359736026378314e-15
+    },
+    "matched_max_diff_over_peak_I": {
+      "I": 0.0005400150840868,
+      "Q": 1.6026155899592574e-06,
+      "U": 3.0378568884855185e-06,
+      "V": 4.9128916667300374e-06
+    },
+    "matched_correlation": {
+      "I": 0.999999387221271,
+      "Q": 0.9999992366449657,
+      "U": 0.9999995529008806,
+      "V": 0.9999987605223634
+    }
+  },
+  "limitations": [
+    "Homogeneous single slab only; no exoplanet transit geometry, escape, 3D atmosphere, stellar-disk integration, planetary LOS integration or transit covering fractions.",
+    "No magnetic inversion or observational fitting; synthetic fixtures are not observations.",
+    "Collision example uses explicit sensitivity-assumed partial rates, not established helium collision data.",
+    "HAZEL comparison reduced HAZEL's five-term atom to an effective two-term line-1 benchmark with read-only low-level scaling; full public HAZEL default output is not physically equivalent."
+  ],
+  "no_modifications": [
+    "ExoData original/frozen snapshot",
+    "HAZEL source",
+    "Windows .venv packages"
+  ]
+}

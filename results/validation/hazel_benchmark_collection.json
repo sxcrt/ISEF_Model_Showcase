@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "collection_id": "hazel2_benchmark_collection",
+  "hazel_reference": {
+    "name": "HAZEL 2.0 (aasensio/hazel2)",
+    "software_version": "1.1.0",
+    "source_commit": "1638c35f2844ae26e95d51c3a18aeab7bc1c65d8",
+    "environment": "isolated WSL2 Ubuntu venv <hazel2_env>",
+    "source_modified": false,
+    "windows_venv_modified": false
+  },
+  "benchmarks": [
+    {
+      "benchmark_id": "hazel_exact_magnetic_hamiltonian",
+      "what_is_compared": "Exact within-term LS magnetic Hamiltonian H_B = mu_B B (L_z + 2 S_z) eigenvalues/eigenvectors for 2^3S and 2^3P across B=0..3000 G, using HAZEL fine-structure energies override for an equivalent subproblem.",
+      "matched_assumptions": [
+        "Same LS terms/J quantum numbers and field-dressed Hamiltonian",
+        "Same HAZEL fine-structure energies supplied explicitly",
+        "Same field magnitudes converted G -> T",
+        "Same g_L=1, g_S=2 coupling baseline"
+      ],
+      "reproducible_driver": "scripts/run_hazel_magnetic_comparison.py",
+      "probe": "scripts/hazel_paschen_probe.py",
+      "artifact": "reports/hazel_comparison_magnetic.json",
+      "comparison_scope": "equivalent magnetic subproblem",
+      "tolerances": "Documented in artifact; maximum eigenvalue difference around 0.00982 MHz at highest field.",
+      "limitations": "Does not compare full radiative transfer or official public HAZEL default synthesis."
+    },
+    {
+      "benchmark_id": "hazel_transfer_validation",
+      "what_is_compared": "Our EQ-065 propagation assembly and exact augmented-matrix-exponential homogeneous-slab transfer using HAZEL's own returned net eta, eps, rho and boundary on the same 301-point air grid and tau=1.",
+      "matched_assumptions": [
+        "Same HAZEL returned coefficients eps/eta/rho",
+        "Same boundary array and tau",
+        "Same wavelength grid",
+        "HAZEL returned eta treated as net absorption (stimulated emission already included)"
+      ],
+      "reproducible_driver": "scripts/run_hazel_synthesis_comparison.py",
+      "probe": "scripts/hazel_synthesis_probe.py",
+      "artifact": "reports/hazel_comparison_synthesis.json",
+      "comparison_scope": "transfer/formal-solution validation isolated from atomic-data differences",
+      "tolerances": {
+        "I_max_abs_difference_over_peak_I": 1e-10,
+        "Q_U_V_max_abs_difference_over_peak_I": 1e-8
+      },
+      "limitations": "Does not validate our atomic coefficients; only propagation/formal-solution convention and numerics."
+    },
+    {
+      "benchmark_id": "matched_effective_two_term_full_pipeline",
+      "what_is_compared": "Full polarized synthesis comparison between our M2-A engine and HAZEL reduced to an effective two-term line-1 benchmark by read-only low-level explicit nbar/omega suppression of HAZEL lines 2-4 to 1e-12; B=(20,15,40) G, LOS theta=60 chi=0 gamma=90, tau=1, Doppler 8 km/s, zero damping/collisions.",
+      "matched_assumptions": [
+        "Same HAZEL Allen line-1 radiation moments nbar=0.05076890592536393 and omega=0.09653664509069884",
+        "Same field, LOS, slab tau, Doppler width, zero damping/collisions, zero bulk velocity",
+        "Exact 1e-3 cgs-like intensity -> SI conversion applied to HAZEL",
+        "Explicit 90-degree sky-basis mapping Q->-Q, U->-U, V unchanged applied to our output before comparison"
+      ],
+      "not_equivalent": [
+        "NIST M2-A A/energies vs HAZEL hardcoded values",
+        "CODATA vs HAZEL legacy constants",
+        "Frequency-domain exact Voigt profile vs HAZEL wavelength/wavenumber representation",
+        "Residual 1e-12 other-line pumping in HAZEL",
+        "Our off-diagonal field-dressed coherence-pair mean-frequency approximation"
+      ],
+      "reproducible_driver": "scripts/run_hazel_synthesis_comparison.py",
+      "integrated_reexecution_driver": "scripts/run_hazel_integrated_benchmark.py",
+      "probe": "scripts/hazel_synthesis_probe.py",
+      "artifact": "reports/hazel_integrated_benchmark.json",
+      "supporting_artifact": "reports/hazel_comparison_synthesis.json",
+      "tolerances": {
+        "I_max_abs_difference_over_peak_I": 0.002,
+        "Q_U_V_max_abs_difference_over_peak_I": 2e-5,
+        "polarization_correlation_floor": 0.999
+      },
+      "limitations": "Matched effective two-term benchmark, not HAZEL's public default five-term/Allen-solar model; no tolerance was tuned to force a pass."
+    },
+    {
+      "benchmark_id": "hazel_reference_synthesis",
+      "what_is_compared": "HAZEL public five-term/four-line solar-chromosphere reference synthesis with Allen solar radiation and CLV, stored as a diagnostic reference output.",
+      "matched_assumptions": [
+        "Not physically equivalent to our configurable two-term M2-A homogeneous slab engine"
+      ],
+      "reproducible_driver": "scripts/run_hazel_reference_synthesis.py",
+      "config": "configurations/hazel_he_i_10830_reference.json",
+      "artifact": "data/reference_outputs/hazel2_he_i_10830_reference.json",
+      "comparison_scope": "public HAZEL reference diagnostic only; no equivalence claimed with our full public default engine",
+      "limitations": "Different atom (five-term), solar Allen radiation/CLV and wavelength/profile treatment; cannot be used as an exact match benchmark without building an equivalent configuration."
+    },
+    {
+      "benchmark_id": "hazel_radiation_alignment_attempt",
+      "what_is_compared": "Attempted comparison of radiation/alignment quantities; no accessible equivalent HAZEL public output was found at that stage.",
+      "reproducible_driver": null,
+      "artifact": "reports/hazel_comparison_radiation.json",
+      "comparison_scope": "not performed; documented reasons and prerequisites",
+      "limitations": "No comparison claimed."
+    }
+  ],
+  "interpretation_rules": [
+    "Agreement with HAZEL is reported separately from independent analytical validation and unvalidated new functionality.",
+    "Solar HAZEL/chromosphere benchmarking is not exoplanet validation.",
+    "No planetary transit geometry, 3D atmosphere, escape, LOS integration or magnetic inversion is validated or claimed."
+  ]
+}

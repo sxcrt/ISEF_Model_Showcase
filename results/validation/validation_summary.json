@@ -1,0 +1,1616 @@
+{
+  "schema_version": "1.0",
+  "benchmark_stage": "INTEGRATED_WORKFLOW_BENCHMARK",
+  "generated_date": "2026-12-24",
+  "engine_version": "1.0.0",
+  "completion_status": "COMPLETE_WITH_DOCUMENTED_SCIENTIFIC_LIMITATIONS_AND_PARTIAL_VERDICTS",
+  "completion_statement": "All integrated workflow required integration, validation campaign, HAZEL benchmark collection, solar data assessment, synthetic forward recovery tests, local performance benchmarks, documentation, reproducible examples and this machine-readable summary/report exist. Several scientific categories are explicitly PARTIAL due missing atomic/collision data, coherence approximation and incompatible solar/planetary atmosphere scope; success is not overstated.",
+  "automated_tests": {
+    "command": "& \"python\" -m pytest \"tests\" -q",
+    "returncode": 0,
+    "summary_line": "129 passed in 17.20s",
+    "passed_count": 129,
+    "failed_count": 0,
+    "duration_seconds": 17.2,
+    "output_tail": [
+      "........................................................................ [ 55%]",
+      ".........................................................                [100%]",
+      "129 passed in 17.20s"
+    ],
+    "integration_test_file": "tests/test_engine_workflow.py",
+    "integration_test_count": 12,
+    "status": "passed"
+  },
+  "physical_validation": {
+    "status": "all_tests_passed",
+    "test_count": 35,
+    "passed_count": 35,
+    "failed_count": 0,
+    "category_counts": {
+      "atomic_model": {
+        "total": 6,
+        "passed": 6
+      },
+      "atomic_state": {
+        "total": 4,
+        "passed": 4
+      },
+      "collisions": {
+        "total": 4,
+        "passed": 4
+      },
+      "hanle": {
+        "total": 5,
+        "passed": 5
+      },
+      "polarized_synthesis": {
+        "total": 7,
+        "passed": 7
+      },
+      "radiation": {
+        "total": 5,
+        "passed": 5
+      },
+      "zeeman": {
+        "total": 4,
+        "passed": 4
+      }
+    },
+    "tests": [
+      {
+        "test_id": "A01",
+        "category": "atomic_model",
+        "name": "model/registry validation report",
+        "expected_behavior": "ValidationReport ok with zero errors",
+        "actual_behavior": {
+          "ok": true,
+          "issues": []
+        },
+        "numerical_tolerance": "zero errors",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "NIST M2-A atomic model/registry validation (atomic_data_report.md)",
+        "explanation_of_discrepancies": "No discrepancy; model registry validates against its own documented schemas."
+      },
+      {
+        "test_id": "A02",
+        "category": "atomic_model",
+        "name": "transition photon energy vs level-energy difference",
+        "expected_behavior": "E_transition = E_upper - E_lower for all three fine-structure components",
+        "actual_behavior": {
+          "differences_cm-1": {
+            "HeI_10830_J1_J0": 0.0,
+            "HeI_10830_J1_J1": 0.0,
+            "HeI_10830_J1_J2": 0.0
+          },
+          "max_abs_cm-1": 0.0
+        },
+        "numerical_tolerance": "max_abs < 1e-6 cm^-1",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "NIST ASD Ritz wavenumbers / atomic model levels and transitions",
+        "explanation_of_discrepancies": "Consistent to rounding of stored Ritz/photon wavenumber; residual is numerical rounding only."
+      },
+      {
+        "test_id": "A03",
+        "category": "atomic_model",
+        "name": "quantum-number validity and magnetic sublevel completeness",
+        "expected_behavior": "For every level |L-S|<=J<=L+S, g_stat=2J+1, valid parity, M=-J..+J complete",
+        "actual_behavior": {
+          "violations": [],
+          "magnetic_sublevel_counts": {
+            "HeI_1s2s_23S_J1": 3,
+            "HeI_1s2p_23P_J2": 5,
+            "HeI_1s2p_23P_J1": 3,
+            "HeI_1s2p_23P_J0": 1
+          }
+        },
+        "numerical_tolerance": "zero violations",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Angular-momentum coupling rules; NIST level assignments",
+        "explanation_of_discrepancies": "All four levels satisfy LS angular-momentum constraints and complete M sublevels."
+      },
+      {
+        "test_id": "A04",
+        "category": "atomic_model",
+        "name": "electric-dipole selection rules",
+        "expected_behavior": "All three 2^3S -> 2^3P fine-structure transitions E1 allowed with parity change",
+        "actual_behavior": {
+          "HeI_10830_J1_J0": true,
+          "HeI_10830_J1_J1": true,
+          "HeI_10830_J1_J2": true
+        },
+        "numerical_tolerance": "all true",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "E1 LS selection rules: parity change, ΔS=0, ΔL=0,±1 (not 0↔0), ΔJ=0,±1 (not 0↔0)",
+        "explanation_of_discrepancies": "All three baseline transitions satisfy E1 LS selection rules."
+      },
+      {
+        "test_id": "A05",
+        "category": "atomic_model",
+        "name": "radiative parameter consistency (A_ul vs f_lu)",
+        "expected_behavior": "A_ul and f_lu satisfy EQ-022 within NIST rounding; derived dipole/Einstein B positive",
+        "actual_behavior": {
+          "derived_A_from_f_relative_differences": {
+            "HeI_10830_J1_J0": 4.623128294313185e-06,
+            "HeI_10830_J1_J1": 2.0231154885328284e-05,
+            "HeI_10830_J1_J2": 7.717557565236906e-06
+          },
+          "einstein_A_from_f_relative_differences": {
+            "HeI_10830_J1_J0": 4.623128294313185e-06,
+            "HeI_10830_J1_J1": 2.0231154885328284e-05,
+            "HeI_10830_J1_J2": 7.717557565236906e-06
+          },
+          "all_radiative_parameters_positive": true
+        },
+        "numerical_tolerance": "max relative difference < 1e-3; all positive",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-022 A_ul-f_lu relation; NIST ASD Aki and fik values with AAA accuracy code",
+        "explanation_of_discrepancies": "Differences are within NIST value rounding (~5e-6–5e-5); quantitative A/f uncertainties remain MISSING and are not inferred here."
+      },
+      {
+        "test_id": "A06",
+        "category": "atomic_model",
+        "name": "M2-A model completeness and documented gaps",
+        "expected_behavior": "Baseline model ready with no missing required baseline fields; gaps explicitly listed, not fabricated",
+        "actual_behavior": {
+          "baseline_ready": true,
+          "missing_required_baseline_fields": [],
+          "status_counts": {
+            "VERIFIED": 38,
+            "APPROXIMATED": 4,
+            "DERIVED": 43,
+            "MISSING": 23
+          },
+          "documented_missing_parameters": [
+            "AT_HeI_10830_A_uncertainty",
+            "AT_HeI_10830_f_uncertainty",
+            "AT_HeI_10830_observed_wavelength",
+            "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+            "AT_measured_lande_g_HeI_2S3_2P3",
+            "COL_He2S3_H_spin_exchange_rate",
+            "COL_collisional_alignment_transfer_matrix",
+            "COL_electron_impact_state_to_state_M_rates",
+            "COL_neutral_pressure_broadening_damping",
+            "COL_other_ionization_excitation_cascade_rates",
+            "COL_photoionization_He2S3_2P3_cross_section_table",
+            "COL_radiative_recombination_He_to_2S3_2P3_table",
+            "COL_rank_dependent_depolarization_2S3_2P3"
+          ]
+        },
+        "numerical_tolerance": "baseline_ready=true and missing_required_baseline_fields=[]",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "requirements and atomic model requirements and GAP-AT-01..04, GAP-COL-01..04",
+        "explanation_of_discrepancies": "Complete for the documented M2-A two-term collision-free baseline, but measured Landé g, A/f uncertainties, extended NIST transitions and collision/photoionization data are explicitly missing."
+      },
+      {
+        "test_id": "B01",
+        "category": "radiation",
+        "name": "isotropic illumination gives scalar/zero quadrupole tensors",
+        "expected_behavior": "J00 = mean intensity, K>0 components vanish, anisotropy=0, isotropic Cartesian C",
+        "actual_behavior": {
+          "J00": 3.123719988811382e-11,
+          "max_abs_K_gt_0_over_J00": 0.0,
+          "anisotropy_ratio": 0.0,
+          "cartesian_isotropy_residual": 0.0
+        },
+        "numerical_tolerance": "relative < 1e-12",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-024..EQ-027 isotropic/multipole radiation tensor definitions",
+        "explanation_of_discrepancies": "Isotropic field yields scalar occupation tensor and zero quadrupole to roundoff."
+      },
+      {
+        "test_id": "B02",
+        "category": "radiation",
+        "name": "anisotropic beam tensors match closed-form EQ-026/EQ-027",
+        "expected_behavior": "J00=I*dilution, anisotropy=(3cos²θ−1)/2 for beams along z, x and 60°",
+        "actual_behavior": {
+          "beam_z": {
+            "anisotropy_ratio": 1.0,
+            "analytic_expected": 1.0,
+            "abs_difference": 0.0
+          },
+          "beam_x": {
+            "anisotropy_ratio": -0.5,
+            "analytic_expected": -0.5,
+            "abs_difference": 0.0
+          },
+          "beam_60deg": {
+            "anisotropy_ratio": -0.12499999999999976,
+            "analytic_expected": -0.12499999999999983,
+            "abs_difference": 6.938893903907228e-17
+          }
+        },
+        "numerical_tolerance": "abs anisotropy difference < 1e-12",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-026/EQ-027 beam radiation tensors",
+        "explanation_of_discrepancies": "Beam tensor calculations match the analytic formula to numerical precision."
+      },
+      {
+        "test_id": "B03",
+        "category": "radiation",
+        "name": "different illumination directions give physically distinct alignment signs",
+        "expected_behavior": "Beam along quantization z overpopulates |M|=1 → rho20>0; beam perpendicular x → rho20<0",
+        "actual_behavior": {
+          "rho20_beam_z": 0.18551166667886068,
+          "rho20_beam_x": -0.09275583333943016
+        },
+        "numerical_tolerance": "opposite signs and |rho20_z-rho20_x| > 1e-4",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Atomic alignment EQ-050/O20; radiation direction tests",
+        "explanation_of_discrepancies": "Sign reversal is the expected quadrupole geometric response to perpendicular pumping."
+      },
+      {
+        "test_id": "B04",
+        "category": "radiation",
+        "name": "symmetry conditions cancel quadrupole moments",
+        "expected_behavior": "Uniform hemisphere and six cubic beams have zero quadrupole relative to J00",
+        "actual_behavior": {
+          "hemisphere_quadrupole_over_J00": 2.4647799618834444e-16,
+          "cubic_quadrupole_over_J00": 0.0,
+          "hemisphere_J00_expected_half_intensity": 0.5000000000000003
+        },
+        "numerical_tolerance": "relative quadrupole < 1e-12; hemisphere J00/I=0.5 within 1e-12",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-027 radiation tensor symmetry integrals",
+        "explanation_of_discrepancies": "Symmetric angular quadratures cancel all K=2 multipoles as required."
+      },
+      {
+        "test_id": "B05",
+        "category": "radiation",
+        "name": "radiation tensor Hermiticity and Cartesian coherency reconstruction consistency",
+        "expected_behavior": "J tensor Hermitian and reconstructed Cartesian coherency equals direct C",
+        "actual_behavior": {
+          "hermiticity_error": 0.0,
+          "cartesian_reconstruction_relative_max_error": 3.2925957419444776e-16
+        },
+        "numerical_tolerance": "both relative errors < 1e-12",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "RadiationTensors/Cartesian coherency definitions EQ-024..EQ-027",
+        "explanation_of_discrepancies": "Reconstruction from stored J^K_Q moments agrees with direct C within roundoff."
+      },
+      {
+        "test_id": "C01",
+        "category": "atomic_state",
+        "name": "population normalization and trace conservation",
+        "expected_behavior": "trace_lower + trace_upper = 1 with trace error below tolerance",
+        "actual_behavior": {
+          "trace_lower": 0.9997001200410349,
+          "trace_upper": 0.0002998799589650367,
+          "trace_total": 1.0,
+          "trace_lower_plus_upper": 1.0,
+          "trace_error": 0.0
+        },
+        "numerical_tolerance": "|trace_total-1| < 1e-10 and trace_error < 1e-10",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "density-matrix SEE trace constraint and normalization",
+        "explanation_of_discrepancies": "Trace is conserved in the closed two-term steady-state system."
+      },
+      {
+        "test_id": "C02",
+        "category": "atomic_state",
+        "name": "density-matrix Hermiticity and physical positivity",
+        "expected_behavior": "Both density blocks Hermitian with non-negative eigenvalues (tolerance for roundoff)",
+        "actual_behavior": {
+          "hermiticity_error_lower": 0.0,
+          "hermiticity_error_upper": 0.0,
+          "min_eigenvalue_lower": 0.32502349864746294,
+          "min_eigenvalue_upper": 3.045853565611701e-05,
+          "positivity_ok": true,
+          "solver_min_eigenvalue_global": 3.045853565611701e-05
+        },
+        "numerical_tolerance": "Hermiticity error < 1e-12; min eigenvalue >= -1e-10; positivity_ok=true",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Density-matrix physical positivity (radiation/SEE solver checks)",
+        "explanation_of_discrepancies": "No negative populations/coherences beyond numerical roundoff."
+      },
+      {
+        "test_id": "C03",
+        "category": "atomic_state",
+        "name": "statistical-equilibrium convergence and conditioning",
+        "expected_behavior": "Linear solve converged, residual below 1e-8, condition number below configured 1e12, full rank",
+        "actual_behavior": {
+          "relative_linear_residual": 1.464718464337306e-23,
+          "condition_number": 1382496204.2594066,
+          "rank_estimate": 90,
+          "nullity_estimate": 0,
+          "convergence": {
+            "iterative": false,
+            "linear_solve": true,
+            "tolerance_basis": "direct solve; residual/condition/trace/positivity checks"
+          },
+          "physical_checks_ok": true,
+          "linear_system_dimension": 90
+        },
+        "numerical_tolerance": "residual < 1e-8; condition_number < 1e12; physical_checks_ok=true",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "radiation/SEE stage dense 90×90 real-packed Hermitian SEE linear solve diagnostics",
+        "explanation_of_discrepancies": "Dense LU solve reaches machine-level residual with full rank; trace row replacement documented by solver."
+      },
+      {
+        "test_id": "C04",
+        "category": "atomic_state",
+        "name": "atomic alignment response: anisotropic pumping vs isotropic cancellation",
+        "expected_behavior": "Isotropic unpolarized radiation gives zero lower K=2 alignment; anisotropic beam gives nonzero alignment",
+        "actual_behavior": {
+          "isotropic_lower_K2_norm": 0.0,
+          "anisotropic_lower_K2_norm": 0.019216028481300287,
+          "isotropic_upper_alignment_norm": 0.0
+        },
+        "numerical_tolerance": "isotropic norm < 1e-12; anisotropic norm > 1e-2",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Atomic alignment tensor definitions (radiation/SEE stage; O20 comparison in radiation/SEE stage)",
+        "explanation_of_discrepancies": "Isotropic field cancels alignment tensors; anisotropic beam drives significant alignment."
+      },
+      {
+        "test_id": "D01",
+        "category": "hanle",
+        "name": "zero-field limit",
+        "expected_behavior": "Zero field: alignment depolarization ratio = 1, no rotation, regime zero_field",
+        "actual_behavior": {
+          "depolarization_ratio": 1.0,
+          "half_phase_rotation_rad": 0.0,
+          "regime": "zero_field"
+        },
+        "numerical_tolerance": "|ratio-1| < 1e-12; |rotation| < 1e-12; regime=zero_field",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Hanle EQ-043 zero-field limit",
+        "explanation_of_discrepancies": "Zero-field response reproduces the unmixed reference state."
+      },
+      {
+        "test_id": "D02",
+        "category": "hanle",
+        "name": "weak-field behaviour",
+        "expected_behavior": "At B=1e-11 T: weak regime, alignment magnitude unchanged, small first-order rotation",
+        "actual_behavior": {
+          "field_T": 1e-11,
+          "critical_field_T": 8.712659944205916e-09,
+          "regime": "weak",
+          "depolarization_ratio": 0.9999990144893647,
+          "norm_ratio_vs_zero": 0.9999990144893647,
+          "half_phase_rotation_rad": -0.0008610391609922274
+        },
+        "numerical_tolerance": "regime=weak; |ratio-1| < 1e-4; 0 < |rotation| < 1e-3",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Hanle weak-field EQ-043 expansion",
+        "explanation_of_discrepancies": "Rotation is first order while depolarization is negligible at B<<B_H."
+      },
+      {
+        "test_id": "D03",
+        "category": "hanle",
+        "name": "intermediate-regime sensitivity at the critical field",
+        "expected_behavior": "At B=B_H(K=2,Q=2): intermediate regime, analytic |H|=1/√2, 0<depolarization<1, nonzero rotation, converged SEE",
+        "actual_behavior": {
+          "B_T": 8.712659944205916e-09,
+          "B_over_BH": 1.0,
+          "regime": "intermediate",
+          "analytic_EQ043_modulus": 0.7071067811865475,
+          "expected_1_over_sqrt2": 0.7071067811865475,
+          "full_SEE_depolarization_ratio": 0.6729531407490243,
+          "half_phase_rotation_rad": -0.5037427053732513,
+          "relative_linear_residual": 4.536479236381699e-24,
+          "physical_checks_ok": true
+        },
+        "numerical_tolerance": "ratio_B/BH=1±1e-6; analytic modulus=1/√2±1e-12; 0<depol<1; |rotation|>0.05 rad; residual<1e-8",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Hanle EQ-043 analytical depolarization/rotation; full density-matrix SEE",
+        "explanation_of_discrepancies": "Full M2-A SEE retains upper/lower coupling so its alignment ratio is not expected to equal the isolated single-coherence analytic factor; both are reported quantitatively."
+      },
+      {
+        "test_id": "D04",
+        "category": "hanle",
+        "name": "saturated regime plateau and non-uniqueness warning",
+        "expected_behavior": "Strong field reaches plateau (small relative change), analytic modulus <0.01, saturated warning emitted",
+        "actual_behavior": {
+          "B_T": 0.0008712659944205915,
+          "regime": "saturated",
+          "analytic_EQ043_modulus": 9.9999999995e-06,
+          "alignment_norm_ratio_1e5_vs_1e4_BH": 5.9417256169339095e-05,
+          "rotation_available": false,
+          "saturated_warning": true
+        },
+        "numerical_tolerance": "plateau relative change < 0.02; analytic modulus < 0.01; saturated warning present",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Hanle saturation EQ-043; magnetic/collision stage saturated-regime diagnostics",
+        "explanation_of_discrepancies": "At B>>B_H the alignment magnitude plateaus and rotation phase becomes ill-defined due to vanishing coherence amplitude; the solver reports non-uniqueness."
+      },
+      {
+        "test_id": "D05",
+        "category": "hanle",
+        "name": "field-orientation dependence and axisymmetric azimuth invariance",
+        "expected_behavior": "Tilting field relative to axisymmetric radiation changes alignment norm; azimuth about symmetry axis leaves norm unchanged",
+        "actual_behavior": {
+          "norm_inclination_0deg": 0.18550093536313894,
+          "norm_inclination_60deg": 0.019247890973773604,
+          "relative_change_with_inclination": 0.8962383077147633,
+          "norm_azimuth_0_vs_90deg_relative_diff": 7.210030349155535e-15
+        },
+        "numerical_tolerance": "inclination relative change > 1e-4; azimuth relative diff < 1e-8",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Hanle geometry: alignment/rotation depends on field relative to radiation and LOS symmetry",
+        "explanation_of_discrepancies": "Axisymmetric radiation along z makes field azimuth unobservable; inclination changes Hanle response as expected."
+      },
+      {
+        "test_id": "E01",
+        "category": "zeeman",
+        "name": "zero-field components, selection rules and strength sum",
+        "expected_behavior": "18 nonzero E1 components at B=0 (J1->J1 M0->M0 forbidden), frequencies match NIST transitions, strengths sum to 1",
+        "actual_behavior": {
+          "component_count": 18,
+          "max_frequency_diff_from_NIST_Hz": 0.15625,
+          "max_abs_strength_sum_minus_one": 2.220446049250313e-16,
+          "weak_field_valid": true
+        },
+        "numerical_tolerance": "component count 18; frequency diff < 1 Hz; strength sum error < 1e-10",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "E1 Zeeman component strengths; NIST transition frequencies",
+        "explanation_of_discrepancies": "Zero-field limit reproduces selection-rule-allowed components and unit upper-sublevel strength sums."
+      },
+      {
+        "test_id": "E02",
+        "category": "zeeman",
+        "name": "weak-field magnetic splitting and Landé g slope",
+        "expected_behavior": "Stretched component (+2→+1) shifts by mu_B B/h, exact within weak-field tolerance",
+        "actual_behavior": {
+          "B_G": 0.5,
+          "weak_field_hz": 699812.2458528455,
+          "reported_weak_shift_hz": 699812.2458528455,
+          "exact_shift_hz": 699812.03125,
+          "weak_vs_formula_relative_error": 0.0,
+          "exact_vs_weak_relative_error": 3.0665774535937776e-07,
+          "weak_field_valid": true
+        },
+        "numerical_tolerance": "weak formula rel error < 1e-12; exact-vs-weak < 1e-2; weak_field_valid=true",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Weak-field Zeeman Δν=(μ_B/h)(g_u M_u - g_l M_l)B; exact LS Hamiltonian eigenproblem",
+        "explanation_of_discrepancies": "Zero-field stretched slope matches LS g factors; tiny finite-field deviation from J-mixing is physical and within documented tolerance."
+      },
+      {
+        "test_id": "E03",
+        "category": "zeeman",
+        "name": "Zeeman pi/sigma polarization geometry (transverse and longitudinal)",
+        "expected_behavior": "Transverse pi linear Q/I=1, sigma Q/I=-1; longitudinal pi vanishes, sigma are opposite-sign circular V/I=±1",
+        "actual_behavior": {
+          "transverse_pi_q_over_i": 1.0,
+          "transverse_pi_linear_fraction": 1.0,
+          "transverse_sigma_q_over_i": [
+            -1.0,
+            -1.0
+          ],
+          "longitudinal_pi_I_directional": 0.0,
+          "longitudinal_sigma_abs_v_over_i": [
+            1.0,
+            1.0
+          ],
+          "longitudinal_sigma_v_product": -1.0
+        },
+        "numerical_tolerance": "abs errors < 1e-8; sigma V signs opposite; pi longitudinal I < 1e-20",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-063a d-vector Stokes projection for magnetic components; Zeeman geometry",
+        "explanation_of_discrepancies": "Dipole projections produce expected linear π/σ and circular longitudinal σ polarizations."
+      },
+      {
+        "test_id": "E04",
+        "category": "zeeman",
+        "name": "weak-field approximation validity boundary and strong-field exact fallback",
+        "expected_behavior": "0.5 G weak-field valid; 1000 G invalid (Paschen-Back mixing) with explicit warning; exact components remain finite and strength-conserving",
+        "actual_behavior": {
+          "valid_at_0.5G": true,
+          "valid_at_1000G": false,
+          "mixing_valid_at_1000G": false,
+          "max_mixing_fraction_at_1000G": 0.09534082697626933,
+          "fine_structure_paschen_back_boundary_G": 818.4976984059817,
+          "strong_field_strength_sum_error": 6.661338147750939e-16,
+          "strong_field_warning_present": true
+        },
+        "numerical_tolerance": "0.5 G valid=true; 1000 G valid=false and warning present; strength sum error < 1e-9",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Paschen-Back boundary B_III≈818 G for He I 2^3P fine structure; exact within-term H_B",
+        "explanation_of_discrepancies": "At 1000 G J is not a good quantum number; exact field-dressed eigenstates remain valid within the two-term model while weak-field labels/formula are rejected."
+      },
+      {
+        "test_id": "F01",
+        "category": "collisions",
+        "name": "collision-free baseline policy and missing-rate flagging",
+        "expected_behavior": "collision_model='none', omitted collisional processes documented, no invented rates",
+        "actual_behavior": {
+          "collision_model": "none",
+          "active_process_count": 0,
+          "missing_required_processes": [
+            "rank_resolved_depolarization_lower_K1",
+            "rank_resolved_depolarization_lower_K2",
+            "rank_resolved_depolarization_upper_K1",
+            "rank_resolved_depolarization_upper_K2",
+            "inelastic_excitation_deexcitation_lower_upper",
+            "collisional_alignment_transfer_matrix",
+            "elastic_neutral_pressure_broadening",
+            "He2S3_H_spin_exchange_rate",
+            "photoionization_He2S3_2P3_table",
+            "radiative_recombination_table"
+          ],
+          "warning_present": true
+        },
+        "numerical_tolerance": "model none; missing list non-empty; omission warning present",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "density-matrix/magnetic solver collision policy: missing rates recorded, never silently zeroed",
+        "explanation_of_discrepancies": "Collision-free mode explicitly identifies omitted processes rather than fabricating rates."
+      },
+      {
+        "test_id": "F02",
+        "category": "collisions",
+        "name": "increasing depolarization rate monotonically suppresses alignment",
+        "expected_behavior": "Explicit lower-state K=2 depolarization progressively destroys alignment; rates flagged sensitivity_assumed",
+        "actual_behavior": {
+          "collision_free_lower_K2_norm": 0.18551166667886065,
+          "scan": [
+            {
+              "rate_s_inv": 100000.0,
+              "lower_K2_alignment_norm": 0.0034103785319704815,
+              "physical_checks_ok": true
+            },
+            {
+              "rate_s_inv": 1000000.0,
+              "lower_K2_alignment_norm": 0.00034677534503222313,
+              "physical_checks_ok": true
+            },
+            {
+              "rate_s_inv": 10000000.0,
+              "lower_K2_alignment_norm": 3.473597299018484e-05,
+              "physical_checks_ok": true
+            },
+            {
+              "rate_s_inv": 100000000.0,
+              "lower_K2_alignment_norm": 3.474182767361643e-06,
+              "physical_checks_ok": true
+            },
+            {
+              "rate_s_inv": 1000000000.0,
+              "lower_K2_alignment_norm": 3.4742413252640046e-07,
+              "physical_checks_ok": true
+            }
+          ],
+          "strictly_monotonic": true,
+          "suppression_factor_at_1e9_s-1": 1.8727885892364201e-06
+        },
+        "numerical_tolerance": "strictly monotonic decrease and suppression_factor < 1e-5",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Collisional alignment destruction superoperator in density-matrix/magnetic solver SEE; rate values are sensitivity inputs only",
+        "explanation_of_discrepancies": "Alignment collapses monotonically with rate as expected; these are assumed test rates, not established He collision data and do not constitute quantitative collisional validation."
+      },
+      {
+        "test_id": "F03",
+        "category": "collisions",
+        "name": "collision depolarization propagates through polarized Stokes synthesis",
+        "expected_behavior": "Explicit partial depolarization model changes polarized spectrum relative to collision-free while keeping standardized validation",
+        "actual_behavior": {
+          "max_abs_delta_stokes": {
+            "I": 1.919772996365339e-13,
+            "Q": 1.5850548261604467e-12,
+            "U": 1.626403188039776e-15,
+            "V": 1.5083522394720988e-14
+          },
+          "collision_free_validation_ok": true,
+          "collision_enabled_validation_ok": true,
+          "collision_enabled_warnings_count": 5,
+          "explicit_assumed_rate_s_inv": 200000000.0
+        },
+        "numerical_tolerance": "max |ΔQ| > 1e-13 W m^-2 Hz^-1 sr^-1 and both outputs validation_ok",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "polarized-synthesis/integrated workflow field-dressed polarized coefficients with collisional SEE input",
+        "explanation_of_discrepancies": "Collision rate enters the density matrix before emission/absorption coefficients; output change confirms end-to-end collision path. Rate remains a flagged sensitivity assumption."
+      },
+      {
+        "test_id": "F04",
+        "category": "collisions",
+        "name": "missing-rate handling: explicit failures, partial flags and catalogue gaps",
+        "expected_behavior": "Full model incomplete raises MissingCollisionDataError; unknown explicit mode without model raises; partial model lists missing processes; acquired catalogue keeps gaps",
+        "actual_behavior": {
+          "partial_model_refused": true,
+          "explicit_mode_without_model_refused": true,
+          "partial_model_missing_process_count": 9,
+          "partial_model_quality_flags": {
+            "order_of_magnitude_processes": [],
+            "sensitivity_assumed_processes": [
+              "depol_lower_J1_K2_0"
+            ],
+            "rank_independent_depolarization_processes": [],
+            "all_process_qualities": {
+              "depol_lower_J1_K2_0": "sensitivity_assumed"
+            }
+          },
+          "catalog_missing_record_ids": [
+            "R_He2S3_H_spin_exchange",
+            "sigma_photoionization_He2S3_table",
+            "alpha_radiative_recombination_table"
+          ],
+          "catalog_available_record_count": 9
+        },
+        "numerical_tolerance": "all refusal booleans true; missing process/catalog gap lists non-empty",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "requirements/atomic-model/collision modules collision policy and ExoData acquired collision catalogue (sparse; explicit gaps)",
+        "explanation_of_discrepancies": "Missing rates are never silently zero-filled; partial/sensitivity rates require explicit flags and remain incomplete."
+      },
+      {
+        "test_id": "G01",
+        "category": "polarized_synthesis",
+        "name": "Stokes I line absorption and optical-depth monotonicity",
+        "expected_behavior": "Physical Stokes I positive, drops below boundary I in line core; larger tau deepens absorption",
+        "actual_behavior": {
+          "boundary_I": 1e-09,
+          "max_I_tau0.5": 9.999999121863559e-10,
+          "min_I_tau0.5": 6.188682200570866e-10,
+          "min_I_tau0.1": 9.078210700711908e-10,
+          "I_depth_tau0.5_over_boundary": 0.3811317799429134,
+          "tau0.5_min_deeper_than_tau0.1": true
+        },
+        "numerical_tolerance": "I>0; min(I)<boundary I; min(I,tau=0.5)<min(I,tau=0.1)",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-064 homogeneous-slab line transfer; optical depth τ=∫η_I ds",
+        "explanation_of_discrepancies": "Line opacity absorbs the incident continuum; increasing optical depth deepens the line as expected."
+      },
+      {
+        "test_id": "G02",
+        "category": "polarized_synthesis",
+        "name": "Stokes Q: zero-field isotropic suppression and anisotropic pumping signal",
+        "expected_behavior": "Isotropic unpolarized B=0 gives Q/U/V ~0 relative to I span; anisotropic B=0 beam produces nonzero linear Q",
+        "actual_behavior": {
+          "isotropic_I_span": 3.811739632005046e-10,
+          "isotropic_max_polarized_over_I_span": 1.4059817779432463e-16,
+          "isotropic_max_abs_Q": 5.35923646486319e-26,
+          "anisotropic_beam_x_B0_max_abs_Q": 2.0263188036164402e-11,
+          "anisotropic_beam_x_B0_max_abs_U": 1.3700263286738377e-27,
+          "anisotropic_beam_x_B0_max_abs_V": 3.8111139833407096e-26
+        },
+        "numerical_tolerance": "isotropic max polarised / I_span < 1e-8; anisotropic |Q| > 1e-12 W m^-2 Hz^-1 sr^-1; U,V small at B=0 beam x/LOS z",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-063a polarized emission/absorption; atomic alignment Q sign; unpolarized isotropic symmetry",
+        "explanation_of_discrepancies": "Isotropic unpolarized B=0 cancels all polarization; anisotropic pumping creates linear Q, while U/V vanish in this symmetric beam_x/LOS_z plane at B=0."
+      },
+      {
+        "test_id": "G03",
+        "category": "polarized_synthesis",
+        "name": "Stokes U nonzero under tilted anisotropic illumination and field",
+        "expected_behavior": "Tilted (non-meridional) anisotropic beam + B_z/LOS_z generates nonzero Stokes U as well as Q/V",
+        "actual_behavior": {
+          "max_abs_U": 1.1381827379396952e-14,
+          "max_abs_Q": 2.0168091787067e-14,
+          "max_abs_V": 2.3006840369175766e-12,
+          "max_U_over_boundary_I": 1.1381827379396952e-05
+        },
+        "numerical_tolerance": "max |U| > 1e-16 W m^-2 Hz^-1 sr^-1",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-063a Stokes U=2Re(Ex Ey*); sky-basis rotation covariance",
+        "explanation_of_discrepancies": "Tilted illumination breaks the mirror plane so U is nonzero but small (~1e-5 of boundary I) in this weak-field slab; U sign would reverse under orthogonal sky-basis rotation (tested in G07)."
+      },
+      {
+        "test_id": "G04",
+        "category": "polarized_synthesis",
+        "name": "Stokes V Zeeman circular polarization and field-reversal antisymmetry",
+        "expected_behavior": "Isotropic unpolarized radiation + longitudinal B gives nonzero V; reversing B reverses V sign while I remains unchanged",
+        "actual_behavior": {
+          "max_abs_V_Bpos": 2.115405844133403e-12,
+          "max_abs_V_Bneg": 2.115405844133403e-12,
+          "max_abs_Vplus_plus_Vminus_over_peak_V": 0.0,
+          "max_abs_I_difference": 0.0,
+          "max_abs_Q": 0.0,
+          "max_abs_U": 0.0
+        },
+        "numerical_tolerance": "max |V| > 1e-13; V antisymmetry relative residual < 1e-10; I difference < 1e-21",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-063a circular polarization; longitudinal Zeeman σ± opposite circular signs (magnetic/polarized-synthesis modules)",
+        "explanation_of_discrepancies": "V changes sign under B->−B as expected for longitudinal σ± components; I is field-sign even."
+      },
+      {
+        "test_id": "G05",
+        "category": "polarized_synthesis",
+        "name": "spectral sampling convergence at common wavelengths",
+        "expected_behavior": "Coarse and fine grids agree at shared wavelength points for a per-frequency homogeneous slab",
+        "actual_behavior": {
+          "coarse_points": 11,
+          "fine_points": 21,
+          "max_abs_differences_at_shared_points": {
+            "I": 0.0,
+            "Q": 0.0,
+            "U": 0.0,
+            "V": 0.0
+          },
+          "max_relative_to_boundary_I": 0.0
+        },
+        "numerical_tolerance": "max_abs difference < 1e-18 W m^-2 Hz^-1 sr^-1 (1e-9 of boundary I)",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Spectral-grid consistency; frequency-local EQ-066a slab transfer",
+        "explanation_of_discrepancies": "No spectral convolution is inserted in the homogeneous slab; shared-frequency values agree to floating-point/matrix-exponential roundoff."
+      },
+      {
+        "test_id": "G06",
+        "category": "polarized_synthesis",
+        "name": "numerical stability, determinism and JSON/HDF5 roundtrip",
+        "expected_behavior": "All Stokes finite/nonnegative I, deterministic repeat, bitwise JSON/HDF5 arrays, converged transfer and SEE",
+        "actual_behavior": {
+          "validation_ok": true,
+          "repeat_bitwise_equal": {
+            "wavelength": true,
+            "I": true,
+            "Q": true,
+            "U": true,
+            "V": true
+          },
+          "hdf5_roundtrip_arrays_bitwise_equal": {
+            "wavelength": true,
+            "I": true,
+            "Q": true,
+            "U": true,
+            "V": true
+          },
+          "json_roundtrip_arrays_bitwise_equal": {
+            "wavelength": true,
+            "I": true,
+            "Q": true,
+            "U": true,
+            "V": true
+          },
+          "all_finite": true,
+          "I_nonnegative": true,
+          "see_condition_number": 1382496204.2594066,
+          "see_relative_residual": 1.464718464337306e-23,
+          "matrix_exponential_converged": true
+        },
+        "numerical_tolerance": "all booleans true; SEE residual<1e-8; condition number<1e12",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "Standardized SynthesisResult output schema and matrix-exponential transfer convergence",
+        "explanation_of_discrepancies": "No numerical instability or serialization loss observed on the validation slab."
+      },
+      {
+        "test_id": "G07",
+        "category": "polarized_synthesis",
+        "name": "coordinate/basis consistency: 90° sky rotation and air/vacuum frame equivalence",
+        "expected_behavior": "Rotating north hint by 90° around LOS flips Q,U signs and keeps I,V; Edlén air-to-vacuum grid mapping reproduces vacuum run",
+        "actual_behavior": {
+          "sky_basis_rotation_residuals": {
+            "I": 0.0,
+            "Q_vs_minus": 0.0,
+            "U_vs_minus": 6.310887241768095e-30,
+            "V": 4.0389678347315804e-28
+          },
+          "max_abs_Q": 2.270942414829385e-16,
+          "max_abs_U": 2.315699352315908e-14,
+          "air_vs_mapped_vacuum_max_abs_difference": {
+            "I": 0.0,
+            "Q": 0.0,
+            "U": 0.0,
+            "V": 0.0
+          }
+        },
+        "numerical_tolerance": "basis/rotation and air-frame max abs differences < 1e-18 W m^-2 Hz^-1 sr^-1",
+        "status": "PASS",
+        "passed": true,
+        "scientific_reference": "EQ-063a observer sky basis; Edlén air-to-vacuum conversion in units.py",
+        "explanation_of_discrepancies": "Synthesis is explicitly covariant under sky-basis rotation and uses the same vacuum physical frequencies after air-frame conversion; no silent convention swap occurs."
+      }
+    ],
+    "scope_note": "All tests are for the implemented He I 10830 homogeneous-slab atomic engine. They do not validate a planetary transit, 3D atmosphere, escape, stellar-disk integration or inversion.",
+    "artifact": {
+      "path": "reports/validation_campaign.json",
+      "size_bytes": 37817,
+      "sha256": "eb42ba8ab4eca58cb2d41ff535ad5278a504661e1505db0ffe4c66b60500a0de"
+    }
+  },
+  "hazel_comparison": {
+    "comparison_status": "performed_integrated_matched_and_collection_catalogued",
+    "benchmarks": [
+      {
+        "benchmark_id": "hazel_reference",
+        "artifact": "data/reference_outputs/hazel2_he_i_10830_reference.json",
+        "comparison_status": null
+      },
+      {
+        "benchmark_id": "hazel_radiation_attempt",
+        "artifact": "reports/hazel_comparison_radiation.json",
+        "comparison_status": "not_performed_no_accessible_equivalent_atomic_outputs"
+      },
+      {
+        "benchmark_id": "hazel_hamiltonian",
+        "artifact": "reports/hazel_comparison_magnetic.json",
+        "comparison_status": "performed_for_equivalent_magnetic_subproblem"
+      },
+      {
+        "benchmark_id": "hazel_synthesis",
+        "artifact": "reports/hazel_comparison_synthesis.json",
+        "comparison_status": "performed_matched_and_transfer_validation"
+      }
+    ],
+    "integrated_matched_metrics": {
+      "reference_peak_I": 3.430297775217875e-08,
+      "components": {
+        "I": {
+          "reference_max_abs": 3.430297775217875e-08,
+          "ours_max_abs": 3.430297781536306e-08,
+          "max_abs_difference": 1.852412541527044e-11,
+          "rms_abs_difference": 4.22216743478418e-12,
+          "max_abs_difference_over_peak_I": 0.0005400150840868,
+          "max_abs_difference_over_component_peak": 0.0005400150840868,
+          "correlation": 0.999999387221271,
+          "tolerance_over_peak_I": 0.002,
+          "passed": true
+        },
+        "Q": {
+          "reference_max_abs": 3.822942206201539e-11,
+          "ours_max_abs": 3.825193265327123e-11,
+          "max_abs_difference": 5.4974486927667234e-14,
+          "rms_abs_difference": 1.2586016240990622e-14,
+          "max_abs_difference_over_peak_I": 1.6026155899592574e-06,
+          "max_abs_difference_over_component_peak": 0.0014380151193101524,
+          "correlation": 0.9999992366449657,
+          "tolerance_over_peak_I": 2e-05,
+          "passed": true
+        },
+        "U": {
+          "reference_max_abs": 7.251144235074425e-11,
+          "ours_max_abs": 7.243204453666645e-11,
+          "max_abs_difference": 1.0420753726002171e-13,
+          "rms_abs_difference": 2.5151431540426468e-14,
+          "max_abs_difference_over_peak_I": 3.0378568884855185e-06,
+          "max_abs_difference_over_component_peak": 0.001437118527527844,
+          "correlation": 0.9999995529008806,
+          "tolerance_over_peak_I": 2e-05,
+          "passed": true
+        },
+        "V": {
+          "reference_max_abs": 7.66525663222067e-11,
+          "ours_max_abs": 7.675995186141156e-11,
+          "max_abs_difference": 1.6852681354270485e-13,
+          "rms_abs_difference": 4.387590440232169e-14,
+          "max_abs_difference_over_peak_I": 4.9128916667300374e-06,
+          "max_abs_difference_over_component_peak": 0.0021985801862694013,
+          "correlation": 0.9999987605223634,
+          "tolerance_over_peak_I": 2e-05,
+          "passed": true
+        }
+      },
+      "all_components_passed": true
+    },
+    "max_abs_difference_vs_reference_engine_SI": {
+      "I": 0.0,
+      "Q": 0.0,
+      "U": 0.0,
+      "V": 0.0
+    },
+    "basis_and_unit_mappings": {
+      "applied_to_ours": "Q -> -Q, U -> -U, V unchanged (90° sky-basis rotation)",
+      "unit_conversion_of_hazel": "1e-3 cgs-like intensity to SI",
+      "not_silent": true
+    },
+    "mismatch_causes": [
+      "NIST M2-A atomic A_ul=1.0216e7 s^-1 vs HAZEL hardcoded A=1.022e7 s^-1 (+0.039%)",
+      "NIST fine-structure energies (-0.9879152, -1.0643407 cm^-1) vs HAZEL (-0.987913, -1.064340 cm^-1)",
+      "NIST vacuum line frequencies + Edlen air conversion vs HAZEL hardcoded air 10829.0911 A and linearized wavenumber grid map",
+      "CODATA 2022 constants vs HAZEL legacy cgs constants (PE/PME/PC/PH)",
+      "Our exact Voigt profile in frequency vs HAZEL profile in wavenumber with central-line normalization",
+      "HAZEL five-term atom has residual 1e-12-scaled other-line pumping (negligible but nonzero) vs exact two-term M2-A"
+    ],
+    "artifact": {
+      "path": "reports/hazel_integrated_benchmark.json",
+      "size_bytes": 24314,
+      "sha256": "cbeaf9f05e451c7a5e3ffb724729369f79d221d134222a3dbfd80bdf97f21cbc"
+    }
+  },
+  "solar_benchmarking": {
+    "overall_verdict": "PARTIAL",
+    "firs_2023_09_20": {
+      "level_1_5_shape": [
+        503,
+        300,
+        1019
+      ],
+      "level_1_5_bunit": "Corrected DN",
+      "uncertainty_cube_present": false,
+      "level_2_shape": [
+        251,
+        299,
+        195
+      ],
+      "level_2_selected_pixel": [
+        130,
+        145
+      ],
+      "level_2_chisq": 0.22597610949297423,
+      "level_2_atmospheric_parameter_errors_present": true,
+      "level_2_note": "L2 observed/synthetic consistency is HAZEL product consistency, not our engine validation."
+    },
+    "gregor_gris": {
+      "quiet_sun_20140508": {
+        "fits_file_count": 44,
+        "shape_numpy_first_file": [
+          4,
+          1010,
+          470,
+          1
+        ],
+        "bunit": "phot.flux",
+        "error_arrays_present": false,
+        "inversion_products_acquired": false
+      },
+      "sunspot_20140507": {
+        "fits_file_count": 160,
+        "shape_numpy_first_file": [
+          4,
+          1010,
+          468,
+          1
+        ],
+        "bunit": "phot.flux",
+        "error_arrays_present": false,
+        "inversion_products_acquired": false
+      }
+    },
+    "direct_engine_profile_comparison_attempted": {
+      "firs_level_1_5": false,
+      "firs_level_2_hazel": false,
+      "gris": false
+    },
+    "verdict_explanation": "Acquired FIRS (L1.5 + L2 HAZEL) and GRIS data were inspected and integrity/calibration/compatibility assessed. No direct observation-to-engine profile reproduction was performed because the engine lacks multi-layer solar chromosphere/photosphere, continuum/Si I/CLV radiation and five-term solar RT capabilities; only solar-compatible HAZEL subproblems (Hamiltonian and matched effective two-term slab) were benchmarked. Solar data are not planetary observations and cannot validate an exoplanet atmosphere/transit model.",
+    "artifact": {
+      "path": "reports/solar_benchmark_assessment.json",
+      "size_bytes": 24482,
+      "sha256": "5e764d424f9d12b7de0e4af9a162e8f1e329d4848821e764317f35ab855b5bb2"
+    }
+  },
+  "synthetic_injection_recovery": {
+    "test_type": "forward_model_parameter_recovery_not_full_inversion",
+    "inversion_algorithm_implemented": false,
+    "field_magnitude": {
+      "injected_T": 0.003,
+      "interpolated_estimate_T": 0.0030724449719273083,
+      "relative_error": 0.024148323975769413,
+      "replicate_std_T": 0.00020701610086274654
+    },
+    "field_orientation": {
+      "cases": [
+        {
+          "case": "moderate_inclination_20deg",
+          "angular_error_deg": 4.999999999999919,
+          "recovery_success": true
+        },
+        {
+          "case": "oblique_inclination_75deg",
+          "angular_error_deg": 0.0,
+          "recovery_success": true
+        },
+        {
+          "case": "near_magic_angle_50deg",
+          "angular_error_deg": 70.0,
+          "recovery_success": false
+        }
+      ],
+      "failed_cases": [
+        "near_magic_angle_50deg"
+      ]
+    },
+    "radiation_anisotropy_error_deg": -5.0,
+    "collision_condition": {
+      "injected_rate_s_inv": 100000.0,
+      "best_template_rate_s_inv": 100000.0,
+      "exact_grid_match": true,
+      "degenerate_high_rate_probe": {
+        "injected_rate_s_inv": 10000000.0,
+        "best_template_rate_s_inv": 1000000.0,
+        "exact_grid_match": false,
+        "template_rms_scores": [
+          0.004639041240376694,
+          8.849383804101105e-05,
+          6.433544539727909e-05,
+          6.65576698920803e-05,
+          6.682709249547928e-05,
+          6.685448921976876e-05
+        ],
+        "best_rms_over_noise_sigma": 0.6433544539727909,
+        "explanation": "For rates >=1e6 s^-1 the collision-dominated alignment has nearly saturated; template differences are below the 1e-4 noise floor, so rate recovery is non-unique/fails in this regime."
+      }
+    },
+    "noise_failure_conditions": [
+      0.001,
+      0.01,
+      0.05
+    ],
+    "spectral_resolution_results": [
+      {
+        "gaussian_fwhm_nm": 0.0,
+        "approx_resolving_power": null,
+        "best_grid_B_T": 0.003,
+        "relative_error": 0.0,
+        "best_rms": 0.00010915258712466265
+      },
+      {
+        "gaussian_fwhm_nm": 0.01,
+        "approx_resolving_power": 108290.0,
+        "best_grid_B_T": 0.003,
+        "relative_error": 0.0,
+        "best_rms": 0.00010915258712466265
+      },
+      {
+        "gaussian_fwhm_nm": 0.03,
+        "approx_resolving_power": 36096.66666666667,
+        "best_grid_B_T": 0.003,
+        "relative_error": 0.0,
+        "best_rms": 0.00010915258712466266
+      },
+      {
+        "gaussian_fwhm_nm": 0.07,
+        "approx_resolving_power": 15470.0,
+        "best_grid_B_T": 0.003,
+        "relative_error": 0.0,
+        "best_rms": 0.00010915258712466266
+      },
+      {
+        "gaussian_fwhm_nm": 0.15,
+        "approx_resolving_power": 7219.333333333334,
+        "best_grid_B_T": 0.002,
+        "relative_error": -0.3333333333333333,
+        "best_rms": 0.00010844486292956395
+      }
+    ],
+    "artifact": {
+      "path": "reports/injection_recovery.json",
+      "size_bytes": 17593,
+      "sha256": "4813d7c04619b2e59ed2da93cb357da9b569a9840463001d26a54f80ef94ce9b"
+    }
+  },
+  "performance_benchmarks": {
+    "hardware_and_environment": {
+      "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700",
+      "physical_cores": 16,
+      "logical_cores_os_cpu_count": 24,
+      "ram_total_gb": 15.696025848388672,
+      "operating_system": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+      "python_executable": "python",
+      "python_implementation": "CPython",
+      "numeric_library_versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "h5py": "3.16.0"
+      },
+      "execution_environment": "local Windows project .venv; no cloud/GPU configured"
+    },
+    "see_solve_median_wall_seconds": 0.03249420004431158,
+    "full_synthesis_41pt_median_wall_seconds": 0.09198280004784465,
+    "wavelength_resolution_scaling": [
+      {
+        "n_wavelength_points": 11,
+        "median_wall_seconds": 0.0863426000578329,
+        "per_point_wall_seconds_median": 0.007849327277984808,
+        "cpu_over_wall_median": 0.9048256590335629
+      },
+      {
+        "n_wavelength_points": 21,
+        "median_wall_seconds": 0.08887419989332557,
+        "per_point_wall_seconds_median": 0.004232104756825027,
+        "cpu_over_wall_median": 0.8790515143176796
+      },
+      {
+        "n_wavelength_points": 41,
+        "median_wall_seconds": 0.08874110004398972,
+        "per_point_wall_seconds_median": 0.0021644170742436517,
+        "cpu_over_wall_median": 1.0564439696321921
+      },
+      {
+        "n_wavelength_points": 81,
+        "median_wall_seconds": 0.09964994998881593,
+        "per_point_wall_seconds_median": 0.0012302462961582214,
+        "cpu_over_wall_median": 0.8623938096270501
+      },
+      {
+        "n_wavelength_points": 161,
+        "median_wall_seconds": 0.11012279998976737,
+        "per_point_wall_seconds_median": 0.0006839925465202942,
+        "cpu_over_wall_median": 0.851322342046436
+      }
+    ],
+    "linear_fit_r2": 0.9725417962859692,
+    "batch_sequential_total_seconds": 0.7035714000230655,
+    "pool_speedups": {
+      "2_workers": 0.48375012067934553,
+      "4_workers": 0.6111700647502695
+    },
+    "memory_tracemalloc_peak_mb": 0.7427444458007812,
+    "workload_classification": "CPU-bound single-threaded Python/NumPy/SciPy for this small dense problem",
+    "gpu_suitability": "No cloud GPU configured and no GPU code added. The current 90x90 dense SEE and tiny per-frequency 2x2/5x5 linear algebra are CPU-oriented; GPU acceleration is not expected to help automatically and would require batched/vectorized reformulation for large grids. Do not assume GPU benefit.",
+    "artifact": {
+      "path": "reports/performance_benchmarks.json",
+      "size_bytes": 18906,
+      "sha256": "f1b0f39efaf418737197a24016a910ba9287a3a9271018ac89a67b0aa2fa269d"
+    }
+  },
+  "end_to_end_integration": {
+    "status": "success",
+    "calculation_id": "end_to_end_he_i_10830",
+    "engine_version": "1.0.0",
+    "configuration_sha256": "2ce1ee3b499106d459015d5207c306fc61fed711c1e02a91d7542656764af9ac",
+    "checks": {
+      "preflight_complete": true,
+      "single_see_reused": true,
+      "standardized_validation_ok": true,
+      "hdf5_roundtrip": {
+        "validation_ok": true,
+        "arrays_bitwise_equal": {
+          "wavelength": true,
+          "I": true,
+          "Q": true,
+          "U": true,
+          "V": true
+        }
+      },
+      "deterministic_repeat": true,
+      "all_stages_connected": [
+        "atomic_data_registry",
+        "atomic_model_and_magnetic_hamiltonian",
+        "radiation_field_tensors",
+        "statistical_equilibrium_density_matrix",
+        "hanle_diagnostics",
+        "zeeman_diagnostics",
+        "collision_summary",
+        "polarized_line_coefficients",
+        "propagation_and_stokes_transfer",
+        "hazel_reference_backend",
+        "validation_and_diagnostics"
+      ],
+      "missing_inputs": [],
+      "affected_calculations": []
+    },
+    "warnings": [
+      "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+      "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+      "Weak-field linear Zeeman approximation is NOT valid at this field (B=50 G, mixing=3.144e-04, shift deviation fraction=5.064e-03); only the exact field-dressed components are normative.",
+      "Exact H_B is within each LS term only; inter-term/configurations mixing is neglected in M2-A (higher-term/inter-term boundary not quantifiable from the two-term atomic model) and 3He hyperfine structure is omitted.",
+      "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+      "Synthetic fixture note: integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+    ],
+    "outputs": {
+      "result_json": "data/reference_outputs/end_to_end_result.json",
+      "result_json_sha256": "89387967a8c0baba55d8f820b1ba951c57f2389ad3ca14c968a966e2c666ac9a",
+      "stokes_hdf5": "data/reference_outputs/end_to_end_result.h5",
+      "stokes_hdf5_sha256": "acdcf5c28470820f6883c8c73e93f057ac79b95601b9d79075d6e9593b344acb"
+    },
+    "synthetic_fixture": true,
+    "is_observation": false
+  },
+  "batch_execution": {
+    "job_count": 3,
+    "success_count": 2,
+    "failed_count": 1,
+    "jobs": [
+      {
+        "calculation_id": "collision_free_slab",
+        "status": "success",
+        "validation_ok": true,
+        "affected_calculations": [],
+        "output_paths": {
+          "result_json": "data\\reference_outputs\\batch_output\\collision_free_slab\\result.json",
+          "stokes_hdf5": "data\\reference_outputs\\batch_output\\collision_free_slab\\result.h5"
+        }
+      },
+      {
+        "calculation_id": "collision_enabled_slab",
+        "status": "success",
+        "validation_ok": true,
+        "affected_calculations": [],
+        "output_paths": {
+          "result_json": "data\\reference_outputs\\batch_output\\collision_enabled_slab\\result.json",
+          "stokes_hdf5": "data\\reference_outputs\\batch_output\\collision_enabled_slab\\result.h5"
+        }
+      },
+      {
+        "calculation_id": "incomplete_missing_radiation",
+        "status": "missing_inputs",
+        "validation_ok": null,
+        "affected_calculations": [
+          "radiation tensors",
+          "statistical-equilibrium radiative pumping",
+          "atomic alignment",
+          "Hanle diagnostics",
+          "polarized emission/absorption coefficients",
+          "Stokes synthesis"
+        ],
+        "output_paths": {}
+      }
+    ],
+    "remote_execution_notes": {
+      "deterministic_reproduction": "config ordering fixed; no timestamps in outputs",
+      "no_cloud_dependency": true,
+      "no_github_dependency": true,
+      "remote_execution_requirement": "same installed atomic_physics_engine package and input files"
+    },
+    "artifact": {
+      "path": "data/reference_outputs/batch_example_summary.json",
+      "size_bytes": 2290,
+      "sha256": "79d79ece06b625bfcbec7fe3c030d9c8c79edf972dc8dbc07eba96522127d6f1"
+    }
+  },
+  "readiness_verdicts": {
+    "Atomic data infrastructure": {
+      "verdict": "PARTIAL",
+      "explanation": "Registry, provenance, read-only ExoData guards and NIST-sourced M2-A quantities validate, but measured Lande g factors, quantitative A/f uncertainties, NIST extended 3^3 transition data, and complete collision/photoionization/recombination/pressure-broadening datasets are missing.",
+      "evidence": [
+        "A01-A06",
+        "F04",
+        "missing_parameters.json"
+      ]
+    },
+    "He I atomic model": {
+      "verdict": "PARTIAL",
+      "explanation": "Baseline two-term M2-A model passes energy consistency, quantum-number, E1 selection, A/f consistency and baseline-completeness checks, but Lande g are LS-derived not measured, A/f uncertainties are absent, extended terms are not NIST-verified, and only M2-A is supported.",
+      "evidence": [
+        "A01-A06",
+        "E01-E04",
+        "validation_campaign.json"
+      ]
+    },
+    "Radiation-field calculations": {
+      "verdict": "PASS",
+      "explanation": "Isotropic/anisotropic tensor moments match analytic formulas; direction dependence, hemisphere/cubic symmetry cancellation and Cartesian coherency reconstruction all pass to <1e-12 relative. Scope is explicitly unpolarized user-supplied radiation (no K=1 polarized pumping).",
+      "evidence": [
+        "B01-B05",
+        "radiation tensor unit tests"
+      ]
+    },
+    "Atomic alignment": {
+      "verdict": "PASS",
+      "explanation": "Isotropic unpolarized pumping gives zero orientation/alignment; anisotropic beam directions produce the expected rho20 signs; O20 lower-population comparison from radiation/SEE stage and integrated workflow state tests pass within the unpolarized-radiation scope. Polarized radiation pumping is not implemented.",
+      "evidence": [
+        "B01-B05",
+        "C04",
+        "radiation/SEE stage alignment examples/tests"
+      ]
+    },
+    "Density-matrix solver": {
+      "verdict": "PASS",
+      "explanation": "Full 90x90 Hermitian SEE is trace-normalized, Hermitian, positive (to roundoff), full-rank and converged with residual <1e-8 and condition number <1e12. Closed two-term solver does not determine absolute metastable abundance/ionization balance.",
+      "evidence": [
+        "C01-C04"
+      ]
+    },
+    "Hanle physics": {
+      "verdict": "PASS",
+      "explanation": "Zero-field limit, weak-field rotation, intermediate critical-field EQ-043 modulus, saturated plateau/non-uniqueness warning and orientation invariance/dependence all pass with exact field-dressed SEE. Quantitative collisional Hanle limitation is governed by missing collision data (see Collision handling).",
+      "evidence": [
+        "D01-D05",
+        "magnetic/collision stage HAZEL magnetic Hamiltonian comparison"
+      ]
+    },
+    "Zeeman physics": {
+      "verdict": "PASS",
+      "explanation": "Zero-field selection rules/strength sums, weak-field stretched-component shift, transverse pi/sigma and longitudinal circular geometry, weak-field validity boundary and documented strong-field Paschen-Back limitation all pass. Exact H_B is within-term only.",
+      "evidence": [
+        "E01-E04",
+        "magnetic/collision stage HAZEL Hamiltonian comparison"
+      ]
+    },
+    "Collision handling": {
+      "verdict": "PARTIAL",
+      "explanation": "Explicit collision model interface, missing-rate exceptions/flags, monotonic alignment destruction and Stokes propagation pass, but acquired rate catalogue is sparse; rank-resolved/upper/neutral depolarization, state-to-state transfer, He(2^3S)+H spin exchange, photoionization/recombination and pressure broadening are missing or only sensitivity-assumed. No quantitative real-atmosphere collisional validation.",
+      "evidence": [
+        "F01-F04",
+        "collision_catalog_summary",
+        "atomic model missing parameters"
+      ]
+    },
+    "Polarized emission": {
+      "verdict": "PARTIAL",
+      "explanation": "Field-dressed emission coherency, LTE Kirchhoff detailed balance, isotropic suppression and field/slab scaling are validated, but off-diagonal field-dressed coherence pairs use the documented mean-frequency/mean-upper-decay CRD-like approximation rather than full multi-frequency partial redistribution; only line-only emission (no continuum/scattering/other species) is implemented.",
+      "evidence": [
+        "G01-G07",
+        "polarized-synthesis stage Kirchhoff/isotropic tests",
+        "coherence_profile_approximation diagnostics"
+      ]
+    },
+    "Polarized absorption": {
+      "verdict": "PARTIAL",
+      "explanation": "EQ-065 propagation structure, homogeneous-slab absorption/Stokes transfer and sky-basis covariance are validated; with HAZEL's own coefficients our formal solver matches HAZEL to ~1e-15 relative. However our own absorption coefficients share the same documented off-diagonal coherence approximation and line-only scope, and full HAZEL five-term coefficients are not physically equivalent.",
+      "evidence": [
+        "G01-G07",
+        "polarized-synthesis stage transfer validation",
+        "integrated workflow HAZEL integrated benchmark"
+      ]
+    },
+    "Stokes synthesis": {
+      "verdict": "PASS",
+      "explanation": "Standardized Stokes I/Q/U/V synthesis works deterministically for the implemented homogeneous line-only slab; spectral sampling, coordinate/basis covariance, numerical stability, JSON/HDF5 roundtrip and matched effective two-term HAZEL benchmark pass within documented tolerances. NOT a planetary transit/3D atmosphere or inversion model.",
+      "evidence": [
+        "G01-G07",
+        "integrated workflow end-to-end example",
+        "HAZEL integrated matched benchmark"
+      ]
+    },
+    "HAZEL integration": {
+      "verdict": "PASS",
+      "explanation": "HAZEL 2.0 remains an isolated, unmodified, replaceable reference backend. Reproducible benchmark collection covers exact magnetic Hamiltonian, transfer validation (near machine precision) and matched effective two-term synthesis (re-executed through integrated engine with zero array difference vs polarized-synthesis stage). Full HAZEL public five-term/Allen-solar default is not equivalent and is not claimed as a match; radiation comparison was not performed.",
+      "evidence": [
+        "hazel_integrated_benchmark.json",
+        "hazel_benchmark_collection.json"
+      ]
+    },
+    "Physical validation": {
+      "verdict": "PARTIAL",
+      "explanation": "35/35 systematic campaign tests pass for the implemented local homogeneous-slab scope (atomic/radiation/state/Hanle/Zeeman/collision/synthesis). Nevertheless, quantitative collisional physics lacks measured rates, the coherence-pair approximation is unvalidated against full PRD, and no direct solar observation-to-engine profile validation was possible; therefore physical validation is not complete beyond the local scope.",
+      "evidence": [
+        "35 validation campaign tests A-G"
+      ]
+    },
+    "Solar benchmarking": {
+      "verdict": "PARTIAL",
+      "explanation": "FIRS 2023-09-20 L1.5/L2 HAZEL and GRIS quiet/sunspot full-Stokes data were inspected (dimensions, wavelength, calibration, noise/uncertainty availability, atmospheric maps, HAZEL L2 product consistency). No direct engine profile reproduction was attempted because the engine lacks solar multi-layer chromosphere/photosphere, continuum/CLV, Si I and five-term solar RT; forcing a homogeneous-slab fit would be invalid. Solar data are not exoplanet validation.",
+      "evidence": [
+        "solar_benchmark_assessment.json"
+      ]
+    },
+    "Performance": {
+      "verdict": "PASS",
+      "explanation": "Benchmarked on local Intel i7-13700 / 24 logical cores / ~15.7 GB RAM: SEE median ~0.032 s, full 41-point synthesis median ~0.092 s, linear wavelength scaling R²~0.97, tracemalloc peak <1 MB. Workload is CPU-bound; multiprocess batch is possible but small-batch Windows spawn overhead made 2/4-worker pools slower; no GPU configured and GPU benefit is not assumed.",
+      "evidence": [
+        "performance_benchmarks.json"
+      ]
+    },
+    "Reproducibility": {
+      "verdict": "PASS",
+      "explanation": "All reference configs/outputs use fixed inputs/static build date, documented SHA-256 hashes, deterministic end-to-end repeat, bitwise JSON/HDF5 arrays, environment/library versions, input provenance, warnings and file-based remote-compatible batch interface without timestamps/cloud/GitHub. ExoData/frozen snapshot/HAZEL source/Windows .venv untouched.",
+      "evidence": [
+        "end_to_end_manifest.json",
+        "batch_example_summary.json",
+        "environment/provenance records"
+      ]
+    }
+  },
+  "readiness_verdict_legend": [
+    "PASS",
+    "PARTIAL",
+    "FAIL",
+    "NOT TESTED"
+  ],
+  "phase_two_readiness": {
+    "overall_readiness": "CONDITIONALLY_READY_AS_ATOMIC_FORWARD_COMPONENT_NOT_READY_FOR_PLANETARY_INFERENCE",
+    "can_already_be_used": [
+      "He I 10830 M2-A atomic registry/model loader with provenance and explicit missing-parameter flags",
+      "Unpolarized radiation-field tensor calculations (isotropic, beam, finite disk/hemisphere/multi-component, precomputed tensors)",
+      "Full 90x90 density-matrix SEE, atomic alignment and exact within-term Hanle+Zeeman field-dressed physics",
+      "Explicit collision superoperator with missing-rate policy for user-supplied rate models",
+      "Field-dressed polarized emission/absorption/propagation coefficients and exact homogeneous-slab Stokes I/Q/U/V synthesis",
+      "Deterministic standardized HDF5/JSON output, provenance, validation diagnostics and local/future-remote batch interface",
+      "HAZEL benchmark artifacts and magnetic-Hamiltonian/transfer validations for regression checks"
+    ],
+    "requires_further_work": [
+      "Planet-specific radiation field from external atmosphere/stellar model (including geometry, stellar disk/CLV, occultation, escape if applicable) — not supplied by this engine",
+      "Atmospheric density/temperature/ionization/velocity stratification and absolute metastable number density (photoionization/recombination/state-to-state rates missing)",
+      "Multi-layer/3D radiative transfer, line-of-sight ray integration, transit geometry/covering fractions and continuum/scattering phase matrix — separate Phase Two model",
+      "Collision rates (electron/neutral/upper-level/alignment transfer) and measured Lande g/A/f uncertainties with quantitative uncertainty propagation",
+      "Full multi-frequency partial-redistribution treatment for off-diagonal coherences and possible inter-term/hyperfine extensions",
+      "Inversion/retrieval algorithm and validation against planetary observations; none implemented here"
+    ],
+    "planetary_assumptions_to_revisit": [
+      "Homogeneous single slab -> stratified/3D escaping or hydrostatic atmosphere with external boundary and transit chord",
+      "Unpolarized local radiation field -> geometry-dependent stellar/planetary radiation tensors including occulted stellar disk",
+      "Line-only opacity/emission -> continuum, other species, scattering and potential non-LTE coupling",
+      "Closed two-term fractional populations -> absolute He(2^3S)/He(2^3P) abundance from external ionization/recombination balance",
+      "LS-coupling derived g and collision-free or sensitivity-assumed rates -> measured/validated data with uncertainties"
+    ],
+    "radiation_inputs_needed_from_planetary_model": [
+      "Frequency-resolved unpolarized radiation tensor moments J^K_Q (or directional spectra and angular quadrature weights) at the local layer in the quantization frame",
+      "Incident stellar disk geometry/limb darkening/occultation state for each atmospheric layer/ray",
+      "Any line-of-sight/transit geometry and layer velocity/Doppler shifts supplied by the separate Phase Two atmosphere model"
+    ],
+    "atmospheric_parameters_still_required": [
+      "Layer number densities and temperature/Doppler widths",
+      "Electron/neutral perturber densities and temperatures for collisional rates",
+      "Ionization fraction / photoionization-recombination environment for absolute metastable populations",
+      "Velocity/bulk-flow field, layer geometry/length or column density and optical depth",
+      "Magnetic field vector and orientation (for forward sensitivity only; not inference-ready)"
+    ],
+    "validated_only_in_solar_configurations": [
+      "HAZEL comparisons (HAZEL is solar/Allen-solar oriented) and solar FIRS/GRIS data inspection are solar benchmarks only",
+      "No solar observation was directly reproduced by our homogeneous-slab engine; solar benchmarking is PARTIAL",
+      "Current engine has NO exoplanet observational validation; all synthetic examples are explicitly labelled synthetic"
+    ],
+    "supports_physically_meaningful_forward_calculations": "Yes, for local homogeneous-slab He I 10830 polarized line synthesis with explicit unpolarized radiation, magnetic field and optional flagged collision inputs, within documented scope and approximations. No complete planetary transit/atmosphere forward model or magnetic-field inference is available.",
+    "planetary_magnetic_inference_ready": false,
+    "planetary_magnetic_detection_achieved": false,
+    "explicit_warning": "Do not claim planetary magnetic-field inference readiness, a planetary magnetic-field detection, or that solar/HAZEL benchmarks validate an exoplanet atmosphere. Phase Two must supply the atmosphere/geometry/radiation and build its own validated forward/inference layer."
+  },
+  "unresolved_issues": [
+    {
+      "id": "GAP-AT-01",
+      "issue": "Measured He I 2^3S/2^3P Lande g-factors and uncertainties missing; LS-coupling estimates (g_L=1,g_S=2) are DERIVED approximations.",
+      "impact": "Magnetic sensitivities, Hanle critical fields and Zeeman shifts inherit ~0.1% or larger systematic uncertainty."
+    },
+    {
+      "id": "GAP-AT-02",
+      "issue": "Quantitative NIST Einstein A_ul / oscillator strength uncertainties missing (qualitative AAA only).",
+      "impact": "No rigorous propagation of radiative uncertainty into line strengths/lifetimes/synthetic spectra."
+    },
+    {
+      "id": "GAP-AT-03",
+      "issue": "NIST-verified A/f and lines for extended 3^3S/3^3P/3^3D transitions not acquired; model only M2-A two-term.",
+      "impact": "Cannot run NIST-verified five-term/extended solar/planetary He I model; HAZEL five-term not equivalent."
+    },
+    {
+      "id": "GAP-COL-01..04",
+      "issue": "Complete rank-resolved collisional depolarization/alignment transfer, He(2^3S)+H spin-exchange, electron-impact M-resolved rates, upper-level rates, neutral pressure broadening, photoionization and radiative recombination tables missing.",
+      "impact": "Collision-enabled calculations use explicitly flagged partial sensitivity-assumed rates; absolute metastable populations and quantitative dense-atmosphere Hanle depolarization not determined."
+    },
+    {
+      "id": "APPROX-COHERENCE-01",
+      "issue": "Off-diagonal field-dressed coherence pairs use documented mean-frequency/mean-upper-decay CRD-like profile approximation, not full multi-frequency partial redistribution.",
+      "impact": "Known residual source in matched HAZEL comparison (~5.4e-4 of peak I; ~0.14-0.22% of Q/U/V component peaks); emission/absorption verdict PARTIAL."
+    },
+    {
+      "id": "HAZEL-EQUIV-01",
+      "issue": "Full public HAZEL five-term/Allen-solar model is not physically equivalent to our two-term configurable M2-A engine; matched comparison required read-only low-level line suppression and explicit cgs->SI and 90-degree sky-basis mappings.",
+      "impact": "No full public HAZEL equivalence claimed; HAZEL remains a replaceable solar/reference benchmark only."
+    },
+    {
+      "id": "SCOPE-TRANSIT-01",
+      "issue": "No planetary transit geometry, occultation/contact, transit covering fractions, atmospheric escape, 3D atmosphere, stellar-disk spatial integration, planetary LOS integration, continuum/scattering phase matrix, other species or inhomogeneous/time-dependent layers.",
+      "impact": "Current engine is a homogeneous local slab atomic synthesis, not a complete exoplanet transit/atmosphere model."
+    },
+    {
+      "id": "INVERSION-01",
+      "issue": "No magnetic-field inversion/retrieval implemented; synthetic injection/recovery tests are forward-model grid sensitivity tests only.",
+      "impact": "Planetary magnetic-field inference is NOT ready and no planetary magnetic-field detection has been achieved or claimed."
+    },
+    {
+      "id": "SOLAR-COMPAT-01",
+      "issue": "Solar FIRS/GRIS data are not directly reproduced by current engine due missing multi-layer solar chromosphere/photosphere, continuum/CLV, Si I, five-term solar RT and in some files per-wavelength uncertainties; FIRS L2 FITS product has non-standard axis/header ordering noted during inspection.",
+      "impact": "Solar benchmarking assessed as PARTIAL; solar data are not exoplanet observations and do not validate a planetary model."
+    },
+    {
+      "id": "UNCERTAINTY-01",
+      "issue": "No quantitative uncertainty propagation or MCMC posterior; forward noise tests identify recovery degradation (magic-angle orientation, high collision rates, high noise, strong spectral smoothing) but are not confidence intervals.",
+      "impact": "Phase Two must add uncertainty propagation and degeneracy-aware inference separately."
+    },
+    {
+      "id": "RADIATION-01",
+      "issue": "Radiation field is unpolarized only; K=1 orientation pumping and polarized radiation tensor moments are absent; no built-in solar Allen/CLV reconstruction.",
+      "impact": "Planetary/external models must supply appropriate unpolarized radiation tensors; polarized pumping requires future extension."
+    },
+    {
+      "id": "PERF-01",
+      "issue": "Engine is single-threaded within a synthesis; small-batch Windows process pools showed <1x speedup due spawn/import overhead in the tested 8-job batch.",
+      "impact": "Large batches need worker-count/batch-size tuning; GPU acceleration is not implemented or assumed beneficial."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "reports/validation_campaign.json",
+      "size_bytes": 37817,
+      "sha256": "eb42ba8ab4eca58cb2d41ff535ad5278a504661e1505db0ffe4c66b60500a0de"
+    },
+    {
+      "path": "reports/hazel_integrated_benchmark.json",
+      "size_bytes": 24314,
+      "sha256": "cbeaf9f05e451c7a5e3ffb724729369f79d221d134222a3dbfd80bdf97f21cbc"
+    },
+    {
+      "path": "reports/solar_benchmark_assessment.json",
+      "size_bytes": 24482,
+      "sha256": "5e764d424f9d12b7de0e4af9a162e8f1e329d4848821e764317f35ab855b5bb2"
+    },
+    {
+      "path": "reports/injection_recovery.json",
+      "size_bytes": 17593,
+      "sha256": "4813d7c04619b2e59ed2da93cb357da9b569a9840463001d26a54f80ef94ce9b"
+    },
+    {
+      "path": "reports/performance_benchmarks.json",
+      "size_bytes": 18906,
+      "sha256": "f1b0f39efaf418737197a24016a910ba9287a3a9271018ac89a67b0aa2fa269d"
+    },
+    {
+      "path": "configurations/end_to_end.json",
+      "size_bytes": 2507,
+      "sha256": "2ce1ee3b499106d459015d5207c306fc61fed711c1e02a91d7542656764af9ac"
+    },
+    {
+      "path": "configurations/batch_example.json",
+      "size_bytes": 4094,
+      "sha256": "0d34ee60bd8666d8b40aeb0a40fb917f9983f41d3987e923244fae82625f07eb"
+    },
+    {
+      "path": "configurations/hazel_benchmark_collection.json",
+      "size_bytes": 6245,
+      "sha256": "3b534411bb024ff5b919ce136f1e579c92d10936b5e302d6b5bc05eae3a5d76f"
+    },
+    {
+      "path": "data/reference_outputs/end_to_end_result.json",
+      "size_bytes": 188408,
+      "sha256": "89387967a8c0baba55d8f820b1ba951c57f2389ad3ca14c968a966e2c666ac9a"
+    },
+    {
+      "path": "data/reference_outputs/end_to_end_result.h5",
+      "size_bytes": 82176,
+      "sha256": "acdcf5c28470820f6883c8c73e93f057ac79b95601b9d79075d6e9593b344acb"
+    },
+    {
+      "path": "data/reference_outputs/end_to_end_manifest.json",
+      "size_bytes": 4006,
+      "sha256": "200ebb30082011c19dc8a1e7c70236913a947bff9014923391ca67fc75f2baf4"
+    },
+    {
+      "path": "data/reference_outputs/batch_example_summary.json",
+      "size_bytes": 2290,
+      "sha256": "79d79ece06b625bfcbec7fe3c030d9c8c79edf972dc8dbc07eba96522127d6f1"
+    },
+    {
+      "path": "data/reference_outputs/batch_output/batch_result.json",
+      "size_bytes": 8540,
+      "sha256": "4c08e8de1e0341067206413fe50dab5462974359b3d59a707cf9a69578e7bd91"
+    },
+    {
+      "path": "reports/hazel_comparison_synthesis.json",
+      "size_bytes": 139196,
+      "sha256": "ff1de615d7f0d0d0c89c4c8263e8abf61d5239761ec30a087b13b160522393df"
+    },
+    {
+      "path": "reports/hazel_comparison_magnetic.json",
+      "size_bytes": 34874,
+      "sha256": "395a7dfc3cb36fff9b3b7d6a94dcfe279102beb02cb80cd09351d3e6c86cf4b8"
+    },
+    {
+      "path": "reports/hazel_comparison_radiation.json",
+      "size_bytes": 3524,
+      "sha256": "1a0ac6bb649e125d3d6f8e4b74da5499ccff664e945a167d3d4a4df5c2c65798"
+    },
+    {
+      "path": "data/reference_outputs/hazel2_he_i_10830_reference.json",
+      "size_bytes": 70026,
+      "sha256": "59365f548c0a03c607df73050eb98306a775fda4c1049e4dcd89c7408d79d91f"
+    },
+    {
+      "path": "reports/engine_completion_report.md",
+      "size_bytes": 35282,
+      "sha256": "26ee5761e04888716030552d5782671e1a8d5d72b4ec92432f66419cb7f43ac2"
+    },
+    {
+      "path": "docs/engine_engine_documentation.md",
+      "size_bytes": 23317,
+      "sha256": "9557630f71c0f3ec0e044bf65b14f65814b1d40ab1c85fa306db1bec0a7f083b"
+    }
+  ],
+  "no_modifications": [
+    "ExoData original/frozen snapshot",
+    "HAZEL source",
+    "Windows .venv packages"
+  ],
+  "cloud_gpu_configuration": "none; all benchmarks executed on local development hardware"
+}

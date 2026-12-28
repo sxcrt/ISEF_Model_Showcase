@@ -1,0 +1,4855 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "1.0.0",
+  "engine_build_date": "2026-12-24",
+  "calculation_id": "end_to_end_he_i_10830",
+  "status": "success",
+  "result_origin": "generated_computational_result",
+  "is_observation": false,
+  "input_configuration": {
+    "schema_version": "1.0",
+    "calculation_id": "end_to_end_he_i_10830",
+    "engine_version_target": "1.0.0",
+    "description": "Complete integrated engine example: He I 10830 synthetic homogeneous slab through model loader, radiation field, full SEE/Hanle/Zeeman with explicit collision-free input, polarized coefficients, EQ-065/EQ-066a transfer and standardized output.",
+    "scientific_disclaimer": "Synthetic homogeneous-slab atomic-polarization calculation. Not an observation, not a complete exoplanet transit, not a 3D atmosphere and not a magnetic-field inversion.",
+    "atomic_model_file": "data/he_i_10830_atomic_model.json",
+    "radiation_field": {
+      "type": "collimated_beam",
+      "direction": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "dilution": 0.01,
+      "spectrum": {
+        "type": "constant_occupation",
+        "occupation": 0.01,
+        "provenance": "integrated workflow synthetic anisotropic radiation fixture; not a measured or reconstructed stellar field"
+      },
+      "label": "synthetic_collimated_beam",
+      "provenance": {
+        "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+      }
+    },
+    "magnetic_field_T": [
+      0.0,
+      0.0,
+      0.005
+    ],
+    "wavelength_grid_nm": {
+      "start_nm": 1082.6,
+      "stop_nm": 1083.4,
+      "n_points": 41,
+      "frame": "vacuum"
+    },
+    "line_of_sight_world": [
+      0.8660254037844386,
+      0.0,
+      0.5
+    ],
+    "north_hint_world": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "line_profile": {
+      "profile_type": "voigt",
+      "doppler_width_velocity_m_s": 12000.0,
+      "include_natural_broadening": true,
+      "lower_natural_rate_s_inv": 0.0,
+      "extra_lorentz_hwhm_hz": 0.0,
+      "bulk_velocity_m_s": 0.0,
+      "relativistic_doppler": false
+    },
+    "slab": {
+      "number_density_m3": 1e+16,
+      "optical_depth_tau": 0.5,
+      "optical_depth_reference": "max_eta_I"
+    },
+    "boundary_stokes": [
+      1e-09,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "output_normalization": "physical",
+    "collisions": {
+      "mode": "none",
+      "note": "Explicit collision-free baseline. Missing collisional rates remain flagged; no rates fabricated."
+    },
+    "see_settings": {
+      "radiation_coupling_mode": "flat_multiplet",
+      "include_stimulated_emission": true,
+      "collision_model": "none",
+      "method": "lu",
+      "condition_number_limit": 1000000000000.0,
+      "residual_tolerance": 1e-08,
+      "trace_tolerance": 1e-09,
+      "positivity_tolerance": 1e-10
+    },
+    "synthetic_fixture_note": "integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+  },
+  "configuration_preflight": {
+    "schema_version": "1.0",
+    "complete": true,
+    "missing_required_inputs": [],
+    "invalid_inputs": [],
+    "affected_calculations": []
+  },
+  "configuration_sha256": "c215db237054f3c389752540627e637060e36da7f57614ce0d30cb7d4b556dcd",
+  "atomic_model": {
+    "identifier": "he_i_10830_m2a_nist",
+    "mode": "M2-A",
+    "system_id": "HeI_10830_M2A_full_multiterm",
+    "model_file": "data/he_i_10830_atomic_model.json",
+    "model_sha256": "9d9072790677213d33d3d4af298d07f9cfcfad897fdcef85afe53398991bfdf0",
+    "summary": {
+      "system_id": "HeI_10830_M2A_full_multiterm",
+      "model_id": "he_i_10830_m2a_nist",
+      "mode": "M2-A",
+      "model_source_path": "data/he_i_10830_atomic_model.json",
+      "terms": {
+        "lower": {
+          "label": "2^3S",
+          "L": 0.0,
+          "S": 1.0,
+          "J_values": [
+            1.0
+          ]
+        },
+        "upper": {
+          "label": "2^3P",
+          "L": 1.0,
+          "S": 1.0,
+          "J_values": [
+            0.0,
+            1.0,
+            2.0
+          ]
+        }
+      },
+      "n_lower_states": 3,
+      "n_upper_states": 9,
+      "transitions": [
+        {
+          "transition_id": "HeI_10830_J1_J0",
+          "lower_level_id": "HeI_1s2s_23S_J1",
+          "upper_level_id": "HeI_1s2p_23P_J0",
+          "lower_J": 1.0,
+          "upper_J": 0.0,
+          "wavelength_vac_nm": 1083.205748169953,
+          "wavelength_air_nm": 1082.9090955008473,
+          "frequency_Hz": 276764094454646.94,
+          "A_ul_s": 10216000.0,
+          "f_lu": 0.059902,
+          "reduced_dipole_C_m": 2.14627359650146e-29,
+          "g_lower": 3.0,
+          "g_upper": 1.0,
+          "lande_g_lower_LS_estimate": 2.0,
+          "lande_g_upper_LS_estimate": 0.0
+        },
+        {
+          "transition_id": "HeI_10830_J1_J1",
+          "lower_level_id": "HeI_1s2s_23S_J1",
+          "upper_level_id": "HeI_1s2p_23P_J1",
+          "lower_J": 1.0,
+          "upper_J": 1.0,
+          "wavelength_vac_nm": 1083.3216760698845,
+          "wavelength_air_nm": 1083.0249919590178,
+          "frequency_Hz": 276734477502036.38,
+          "A_ul_s": 10216000.0,
+          "f_lu": 0.17974,
+          "reduced_dipole_C_m": 3.718051711789633e-29,
+          "g_lower": 3.0,
+          "g_upper": 3.0,
+          "lande_g_lower_LS_estimate": 2.0,
+          "lande_g_upper_LS_estimate": 1.5
+        },
+        {
+          "transition_id": "HeI_10830_J1_J2",
+          "lower_level_id": "HeI_1s2s_23S_J1",
+          "upper_level_id": "HeI_1s2p_23P_J2",
+          "lower_J": 1.0,
+          "upper_J": 2.0,
+          "wavelength_vac_nm": 1083.3306453913915,
+          "wavelength_air_nm": 1083.0339588478796,
+          "frequency_Hz": 276732186323186.2,
+          "A_ul_s": 10216000.0,
+          "f_lu": 0.29958,
+          "reduced_dipole_C_m": 4.800043731701346e-29,
+          "g_lower": 3.0,
+          "g_upper": 5.0,
+          "lande_g_lower_LS_estimate": 2.0,
+          "lande_g_upper_LS_estimate": 1.5
+        }
+      ],
+      "upper_fine_structure_relative_cm": {
+        "0.0": 0.0,
+        "1.0": -0.9879152000066824,
+        "2.0": -1.0643407000170555
+      },
+      "collision_model": "none",
+      "missing_parameter_count": 13,
+      "missing_parameter_names": [
+        "AT_HeI_10830_A_uncertainty",
+        "AT_HeI_10830_f_uncertainty",
+        "AT_HeI_10830_observed_wavelength",
+        "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+        "AT_measured_lande_g_HeI_2S3_2P3",
+        "COL_He2S3_H_spin_exchange_rate",
+        "COL_collisional_alignment_transfer_matrix",
+        "COL_electron_impact_state_to_state_M_rates",
+        "COL_neutral_pressure_broadening_damping",
+        "COL_other_ionization_excitation_cascade_rates",
+        "COL_photoionization_He2S3_2P3_cross_section_table",
+        "COL_radiative_recombination_He_to_2S3_2P3_table",
+        "COL_rank_dependent_depolarization_2S3_2P3"
+      ],
+      "g_L": 1.0,
+      "g_S": 2.0,
+      "lande_g_origin": "DERIVED LS-coupling estimates (g_L=1,g_S=2); not measured",
+      "model_validation_ok": true,
+      "model_baseline_ready": true
+    },
+    "completeness": {
+      "baseline_ready": true,
+      "baseline_scope": "M2-A two-term NIST He I 10830 atomic data model (collision-free baseline)",
+      "required_levels": [
+        "HeI_1s2p_23P_J0",
+        "HeI_1s2p_23P_J1",
+        "HeI_1s2p_23P_J2",
+        "HeI_1s2s_23S_J1"
+      ],
+      "required_transitions": [
+        "HeI_10830_J1_J0",
+        "HeI_10830_J1_J1",
+        "HeI_10830_J1_J2"
+      ],
+      "missing_required_baseline_fields": [],
+      "documented_missing_parameters": [
+        "AT_HeI_10830_A_uncertainty",
+        "AT_HeI_10830_f_uncertainty",
+        "AT_HeI_10830_observed_wavelength",
+        "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+        "AT_measured_lande_g_HeI_2S3_2P3",
+        "COL_He2S3_H_spin_exchange_rate",
+        "COL_collisional_alignment_transfer_matrix",
+        "COL_electron_impact_state_to_state_M_rates",
+        "COL_neutral_pressure_broadening_damping",
+        "COL_other_ionization_excitation_cascade_rates",
+        "COL_photoionization_He2S3_2P3_cross_section_table",
+        "COL_radiative_recombination_He_to_2S3_2P3_table",
+        "COL_rank_dependent_depolarization_2S3_2P3"
+      ],
+      "conflicting_parameters": [],
+      "status_counts": {
+        "VERIFIED": 38,
+        "APPROXIMATED": 4,
+        "DERIVED": 43,
+        "MISSING": 23
+      },
+      "collision_model": "none",
+      "limitations": [
+        "Landé g are LS-coupling DERIVED estimates, not measured (GAP-AT-01).",
+        "A/f quantitative uncertainties are MISSING; qualitative accuracy AAA retained (GAP-AT-02).",
+        "Collision/depolarization/photoionization/recombination rates are sparse or MISSING (GAP-COL-01..04); baseline collision-free only.",
+        "Extended five-term model is benchmark-only; NIST A/f for 3^3 transitions not acquired (GAP-AT-03).",
+        "Atomic model is not an emergent planetary spectrum; radiation field/3D transit RT are separate modules (scientific requirements)."
+      ]
+    },
+    "missing_parameter_names": [
+      "AT_HeI_10830_A_uncertainty",
+      "AT_HeI_10830_f_uncertainty",
+      "AT_HeI_10830_observed_wavelength",
+      "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+      "AT_measured_lande_g_HeI_2S3_2P3",
+      "COL_He2S3_H_spin_exchange_rate",
+      "COL_collisional_alignment_transfer_matrix",
+      "COL_electron_impact_state_to_state_M_rates",
+      "COL_neutral_pressure_broadening_damping",
+      "COL_other_ionization_excitation_cascade_rates",
+      "COL_photoionization_He2S3_2P3_cross_section_table",
+      "COL_radiative_recombination_He_to_2S3_2P3_table",
+      "COL_rank_dependent_depolarization_2S3_2P3"
+    ]
+  },
+  "radiation_summary": {
+    "label": "synthetic_collimated_beam",
+    "description": {
+      "label": "synthetic_collimated_beam",
+      "frame": "world",
+      "n_directional_components": 1,
+      "n_isotropic_backgrounds": 0,
+      "total_directional_solid_angle_sr": 0.12566370614359174,
+      "directional_dilution_sum": 0.01,
+      "has_precomputed_tensor_table": false,
+      "provenance": {
+        "model": "single_unpolarized_beam",
+        "beam_solid_angle_sr": 0.12566370614359174,
+        "beam_dilution": 0.01,
+        "radiation_input_explicit": true,
+        "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+      },
+      "quadrature_metadata": {}
+    },
+    "provenance": {
+      "model": "single_unpolarized_beam",
+      "beam_solid_angle_sr": 0.12566370614359174,
+      "beam_dilution": 0.01,
+      "radiation_input_explicit": true,
+      "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+    },
+    "reference_frequency_hz": 276736495397409.66,
+    "nbar": 9.999999999999998e-05,
+    "mean_intensity_J00": 3.124956162710389e-11,
+    "anisotropy_ratio": 1.0,
+    "is_axisymmetric_about_z": true,
+    "hermiticity_error": 0.0,
+    "tensor_components": {
+      "K0_Q0": {
+        "real": 3.124956162710389e-11,
+        "imag": 0.0
+      },
+      "K2_Q-2": {
+        "real": 0.0,
+        "imag": 0.0
+      },
+      "K2_Q-1": {
+        "real": 0.0,
+        "imag": 0.0
+      },
+      "K2_Q0": {
+        "real": 3.124956162710389e-11,
+        "imag": 0.0
+      },
+      "K2_Q1": {
+        "real": 0.0,
+        "imag": 0.0
+      },
+      "K2_Q2": {
+        "real": 0.0,
+        "imag": 0.0
+      }
+    }
+  },
+  "component_results": {
+    "atomic_data_registry": {
+      "loader": "atomic_physics_engine.he_i.load_model",
+      "model_id": "he_i_10830_m2a_nist",
+      "mode": "M2-A",
+      "model_source_path": "data/he_i_10830_atomic_model.json",
+      "model_sha256": "9d9072790677213d33d3d4af298d07f9cfcfad897fdcef85afe53398991bfdf0",
+      "registered_parameters_status": {
+        "VERIFIED": 38,
+        "APPROXIMATED": 4,
+        "DERIVED": 43,
+        "MISSING": 23
+      },
+      "missing_parameter_names": [
+        "AT_HeI_10830_A_uncertainty",
+        "AT_HeI_10830_f_uncertainty",
+        "AT_HeI_10830_observed_wavelength",
+        "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+        "AT_measured_lande_g_HeI_2S3_2P3",
+        "COL_He2S3_H_spin_exchange_rate",
+        "COL_collisional_alignment_transfer_matrix",
+        "COL_electron_impact_state_to_state_M_rates",
+        "COL_neutral_pressure_broadening_damping",
+        "COL_other_ionization_excitation_cascade_rates",
+        "COL_photoionization_He2S3_2P3_cross_section_table",
+        "COL_radiative_recombination_He_to_2S3_2P3_table",
+        "COL_rank_dependent_depolarization_2S3_2P3"
+      ]
+    },
+    "atomic_model_and_magnetic_hamiltonian": {
+      "field_dressed_eigenvalues": {
+        "lower": [
+          {
+            "term": "2^3S",
+            "M": -1.0,
+            "J_basis": [
+              1.0
+            ],
+            "eigenvalues_J": [
+              -9.274010065699997e-26
+            ],
+            "eigenvalues_cm": [
+              -0.004668644771929821
+            ],
+            "eigenvectors_real": [
+              [
+                1.0
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0
+              ]
+            ]
+          },
+          {
+            "term": "2^3S",
+            "M": 0.0,
+            "J_basis": [
+              1.0
+            ],
+            "eigenvalues_J": [
+              0.0
+            ],
+            "eigenvalues_cm": [
+              0.0
+            ],
+            "eigenvectors_real": [
+              [
+                1.0
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0
+              ]
+            ]
+          },
+          {
+            "term": "2^3S",
+            "M": 1.0,
+            "J_basis": [
+              1.0
+            ],
+            "eigenvalues_J": [
+              9.274010065699997e-26
+            ],
+            "eigenvalues_cm": [
+              0.004668644771929821
+            ],
+            "eigenvectors_real": [
+              [
+                1.0
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0
+              ]
+            ]
+          }
+        ],
+        "upper": [
+          {
+            "term": "2^3P",
+            "M": -2.0,
+            "J_basis": [
+              2.0
+            ],
+            "eigenvalues_J": [
+              -2.994332959300197e-24
+            ],
+            "eigenvalues_cm": [
+              -0.15073821159152312
+            ],
+            "eigenvectors_real": [
+              [
+                1.0
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0
+              ]
+            ]
+          },
+          {
+            "term": "2^3P",
+            "M": -1.0,
+            "J_basis": [
+              1.0,
+              2.0
+            ],
+            "eigenvalues_J": [
+              -2.92513188022488e-24,
+              -1.4062727086286042e-24
+            ],
+            "eigenvalues_cm": [
+              -0.14725454860487425,
+              -0.07079340740990418
+            ],
+            "eigenvectors_real": [
+              [
+                0.0152665420902372,
+                -0.9998834595554659
+              ],
+              [
+                0.9998834595554659,
+                0.0152665420902372
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "term": "2^3P",
+            "M": 0.0,
+            "J_basis": [
+              0.0,
+              1.0,
+              2.0
+            ],
+            "eigenvalues_J": [
+              -2.8556947879394412e-24,
+              -1.3366726942752703e-24,
+              1.8287401977470734e-23
+            ],
+            "eigenvalues_cm": [
+              -0.14375900443811307,
+              -0.0672896615563309,
+              0.9206091327209873
+            ],
+            "eigenvectors_real": [
+              [
+                3.156484568903051e-05,
+                0.0019290170992483278,
+                -0.9999981389466138
+              ],
+              [
+                0.017627017263133312,
+                0.9998427707220093,
+                0.0019292737858439615
+              ],
+              [
+                0.9998446315633575,
+                -0.01762704535554249,
+                -2.4429349381966788e-06
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "term": "2^3P",
+            "M": 1.0,
+            "J_basis": [
+              1.0,
+              2.0
+            ],
+            "eigenvalues_J": [
+              -2.7860217292393802e-24,
+              -1.2671625576431042e-24
+            ],
+            "eigenvalues_cm": [
+              -0.14025158144697952,
+              -0.06379044025200944
+            ],
+            "eigenvectors_real": [
+              [
+                0.015266542090237199,
+                -0.9998834595554659
+              ],
+              [
+                0.9998834595554659,
+                0.015266542090237199
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "term": "2^3P",
+            "M": 2.0,
+            "J_basis": [
+              2.0
+            ],
+            "eigenvalues_J": [
+              -2.7161126573291973e-24
+            ],
+            "eigenvalues_cm": [
+              -0.13673227727573367
+            ],
+            "eigenvectors_real": [
+              [
+                1.0
+              ]
+            ],
+            "eigenvectors_imag": [
+              [
+                0.0
+              ]
+            ]
+          }
+        ]
+      },
+      "g_factor_consistency_check": {
+        "lower": [
+          {
+            "term": "lower",
+            "J": 1.0,
+            "M": -1.0,
+            "exact_diagonal_slope_over_muB_B": -1.9999999999999993,
+            "gLS_times_M": -2.0,
+            "difference": 6.661338147750939e-16
+          },
+          {
+            "term": "lower",
+            "J": 1.0,
+            "M": 0.0,
+            "exact_diagonal_slope_over_muB_B": 0.0,
+            "gLS_times_M": 0.0,
+            "difference": 0.0
+          },
+          {
+            "term": "lower",
+            "J": 1.0,
+            "M": 1.0,
+            "exact_diagonal_slope_over_muB_B": 1.9999999999999993,
+            "gLS_times_M": 2.0,
+            "difference": -6.661338147750939e-16
+          }
+        ],
+        "upper": [
+          {
+            "term": "upper",
+            "J": 0.0,
+            "M": 0.0,
+            "exact_diagonal_slope_over_muB_B": 0.0,
+            "gLS_times_M": 0.0,
+            "difference": 0.0
+          },
+          {
+            "term": "upper",
+            "J": 1.0,
+            "M": -1.0,
+            "exact_diagonal_slope_over_muB_B": -1.499999999999998,
+            "gLS_times_M": -1.5,
+            "difference": 1.9984014443252818e-15
+          },
+          {
+            "term": "upper",
+            "J": 1.0,
+            "M": 0.0,
+            "exact_diagonal_slope_over_muB_B": 0.0,
+            "gLS_times_M": 0.0,
+            "difference": 0.0
+          },
+          {
+            "term": "upper",
+            "J": 1.0,
+            "M": 1.0,
+            "exact_diagonal_slope_over_muB_B": 1.499999999999998,
+            "gLS_times_M": 1.5,
+            "difference": -1.9984014443252818e-15
+          },
+          {
+            "term": "upper",
+            "J": 2.0,
+            "M": -2.0,
+            "exact_diagonal_slope_over_muB_B": -2.999999999999996,
+            "gLS_times_M": -3.0,
+            "difference": 3.9968028886505635e-15
+          },
+          {
+            "term": "upper",
+            "J": 2.0,
+            "M": -1.0,
+            "exact_diagonal_slope_over_muB_B": -1.499999999999998,
+            "gLS_times_M": -1.5,
+            "difference": 1.9984014443252818e-15
+          },
+          {
+            "term": "upper",
+            "J": 2.0,
+            "M": 0.0,
+            "exact_diagonal_slope_over_muB_B": 0.0,
+            "gLS_times_M": 0.0,
+            "difference": 0.0
+          },
+          {
+            "term": "upper",
+            "J": 2.0,
+            "M": 1.0,
+            "exact_diagonal_slope_over_muB_B": 1.499999999999998,
+            "gLS_times_M": 1.5,
+            "difference": -1.9984014443252818e-15
+          },
+          {
+            "term": "upper",
+            "J": 2.0,
+            "M": 2.0,
+            "exact_diagonal_slope_over_muB_B": 2.999999999999996,
+            "gLS_times_M": 3.0,
+            "difference": -3.9968028886505635e-15
+          }
+        ]
+      },
+      "double_counting_guard": {
+        "single_magnetic_hamiltonian_used": true,
+        "single_field_vector_used": true,
+        "hanle_contribution": "H_B enters the density-matrix SEE commutator -i/hbar[H_atom+H_B,rho] once; magnetic sublevel mixing and coherence precession act on the full density matrix and its response is reported in hanle_diagnostics.",
+        "zeeman_contribution": "Transition frequencies and dipole strengths use eigenvalues and eigenvectors of the same H_atom+H_B and the same CG dipole blocks; no additional Zeeman term is added to the SEE.",
+        "weak_field_formula_role": "Weak-field linear Zeeman frequencies are retained only as labelled diagnostic comparisons and never added to or substituted into the exact combined result.",
+        "no_isolated_hanle_factor_substitution": "The single-coherence EQ-043/EQ-044 formula is a diagnostic only; the normative Hanle response is the full SEE result."
+      },
+      "single_field_used_once": true,
+      "precomputed_magnetic_result_reused_by_synthesis": true
+    },
+    "radiation_field_tensors": {
+      "label": "synthetic_collimated_beam",
+      "description": {
+        "label": "synthetic_collimated_beam",
+        "frame": "world",
+        "n_directional_components": 1,
+        "n_isotropic_backgrounds": 0,
+        "total_directional_solid_angle_sr": 0.12566370614359174,
+        "directional_dilution_sum": 0.01,
+        "has_precomputed_tensor_table": false,
+        "provenance": {
+          "model": "single_unpolarized_beam",
+          "beam_solid_angle_sr": 0.12566370614359174,
+          "beam_dilution": 0.01,
+          "radiation_input_explicit": true,
+          "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+        },
+        "quadrature_metadata": {}
+      },
+      "provenance": {
+        "model": "single_unpolarized_beam",
+        "beam_solid_angle_sr": 0.12566370614359174,
+        "beam_dilution": 0.01,
+        "radiation_input_explicit": true,
+        "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+      },
+      "reference_frequency_hz": 276736495397409.66,
+      "nbar": 9.999999999999998e-05,
+      "mean_intensity_J00": 3.124956162710389e-11,
+      "anisotropy_ratio": 1.0,
+      "is_axisymmetric_about_z": true,
+      "hermiticity_error": 0.0,
+      "tensor_components": {
+        "K0_Q0": {
+          "real": 3.124956162710389e-11,
+          "imag": 0.0
+        },
+        "K2_Q-2": {
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "K2_Q-1": {
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "K2_Q0": {
+          "real": 3.124956162710389e-11,
+          "imag": 0.0
+        },
+        "K2_Q1": {
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "K2_Q2": {
+          "real": 0.0,
+          "imag": 0.0
+        }
+      }
+    },
+    "statistical_equilibrium_density_matrix": {
+      "solver_diagnostics": {
+        "method": "direct dense LU (numpy.linalg.solve) on real Hermitian coordinates",
+        "linear_system_dimension": 90,
+        "lower_block_dimension": 3,
+        "upper_block_dimension": 9,
+        "condition_number": 1410315216.7908795,
+        "rank_estimate": 90,
+        "nullity_estimate": 0,
+        "relative_linear_residual": 5.633532555143485e-24,
+        "residual_scaled_inf": 1.3234889800848443e-23,
+        "trace_error": 1.1102230246251565e-16,
+        "hermiticity_error_lower": 0.0,
+        "hermiticity_error_upper": 0.0,
+        "min_eigenvalue_lower": 0.1819827386634664,
+        "min_eigenvalue_upper": 1.3230942515493486e-05,
+        "min_eigenvalue_global": 1.3230942515493486e-05,
+        "positivity_ok": true,
+        "physical_checks_ok": true,
+        "convergence": {
+          "iterative": false,
+          "linear_solve": true,
+          "tolerance_basis": "direct solve; residual/condition/trace/positivity checks"
+        },
+        "settings": {
+          "radiation_coupling_mode": "flat_multiplet",
+          "reference_frequency_hz": null,
+          "include_stimulated_emission": true,
+          "collision_model": "none",
+          "condition_number_limit": 1000000000000.0,
+          "residual_tolerance": 1e-08,
+          "trace_tolerance": 1e-09,
+          "positivity_tolerance": 1e-10
+        }
+      },
+      "trace_lower": 0.9997001267619843,
+      "trace_upper": 0.0002998732380156614,
+      "trace_total": 0.9999999999999999,
+      "lower_normalized_populations": {
+        "M=-1": 0.4064226269025316,
+        "M=+0": 0.18203732678608947,
+        "M=+1": 0.41154004631137886
+      },
+      "atomic_alignment": {
+        "lower_rank_norms": {
+          "K=0": 0.5771771372949346,
+          "K=1": 0.0036174768562777793,
+          "K=2": 0.1852434418672109
+        },
+        "lower_diagonal_rank_norms": {
+          "K=0": 0.5771771372949346,
+          "K=1": 0.0036174768562777793,
+          "K=2": 0.1852434418672109
+        },
+        "lower_alignment_K2_norm": 0.1852434418672109,
+        "lower_orientation_K1_norm": 0.0036174768562777793,
+        "lower_rho20": {
+          "real": 0.1852434418672109,
+          "imag": 0.0
+        },
+        "lower_rho21": {
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "lower_rho22": {
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "lower_alignment_norm_over_lower_trace_scale": 0.32094729658800125,
+        "upper_rank_norms": {
+          "K=0": 0.00010047237229354958,
+          "K=1": 1.1512235940619796e-06,
+          "K=2": 6.126222560687664e-05,
+          "K=3": 8.385164658397336e-07,
+          "K=4": 1.6282089353244978e-05
+        },
+        "upper_diagonal_rank_norms": {
+          "K=0": 0.00010047237229354958,
+          "K=1": 9.525167148517247e-07,
+          "K=2": 6.126221719824562e-05,
+          "K=3": 2.841176014131583e-07,
+          "K=4": 1.6282089353244978e-05
+        },
+        "upper_alignment_K2_K3_K4_norm": 6.339455678430435e-05,
+        "upper_orientation_K1_norm": 1.1512235940619796e-06,
+        "note": "Tensor norms are unweighted Frobenius norms over stored components; the alignment fraction diagnostic divides by lower trace times sqrt(1/3) (the rho^2 norm of a pure J=1 aligned unit-trace state scale) and is not an observable degree of polarization."
+      }
+    },
+    "hanle_diagnostics": {
+      "field": {
+        "vector_input_frame_T": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "input_frame_name": "world",
+        "input_frame_axes_columns_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "vector_world_T": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "magnitude_T": 0.005,
+        "magnitude_G": 50.0,
+        "inclination_rad": 0.0,
+        "inclination_deg": 0.0,
+        "azimuth_rad": 0.0,
+        "azimuth_deg": 0.0,
+        "unit_vector_input_frame": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+        "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+        "magnetic_quantization_frame_name": "magnetic",
+        "magnetic_quantization_frame_axes_columns_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "relaxation_and_critical_fields": {
+        "lifetimes": {
+          "upper": {
+            "J=0": {
+              "term": "2^3P",
+              "J": 0.0,
+              "A_ul_s-1": 10216000.0,
+              "lifetime_s": 9.788566953797963e-08,
+              "source": "NIST A_ul in packaged atomic model"
+            },
+            "J=1": {
+              "term": "2^3P",
+              "J": 1.0,
+              "A_ul_s-1": 10216000.0,
+              "lifetime_s": 9.788566953797963e-08,
+              "source": "NIST A_ul in packaged atomic model"
+            },
+            "J=2": {
+              "term": "2^3P",
+              "J": 2.0,
+              "A_ul_s-1": 10216000.0,
+              "lifetime_s": 9.788566953797963e-08,
+              "source": "NIST A_ul in packaged atomic model"
+            }
+          },
+          "lower": {
+            "term": "2^3S",
+            "J": 1.0,
+            "A_M1_s-1": 0.0001272,
+            "metastable_lifetime_s": 7861.635220125786,
+            "source": "Oklopcic & Hirata 2018 arXiv:1711.05269 Sec. 3.3, citing Drake 1971",
+            "quality": "published",
+            "provenance_status": "published value",
+            "note": "M1 decay rate quoted by OH18 from Drake (1971); not a collision rate."
+          },
+          "note": "Upper 2^3P lifetimes are radiative lifetimes 1/A_ul. The lower 2^3S_1 level is metastable; its M1 radiative lifetime is not the Hanle coherence time, which is set by radiative pumping and depopulation/collision channels (EQ-046)."
+        },
+        "radiative_pumping_lower": {
+          "rate_s_inv": 3064.7999999999993,
+          "formula": "sum_J (g_u/g_l) A_ul nbar(nu_J) = 3 A_ul nbar for common A/nbar",
+          "mode": "flat_multiplet",
+          "terms": [
+            {
+              "J": 0.0,
+              "frequency_hz": 276736495397409.66,
+              "nbar": 9.999999999999998e-05,
+              "A_ul_s-1": 10216000.0,
+              "g_u_over_g_l": 0.3333333333333333,
+              "rate_s-1": 340.53333333333325
+            },
+            {
+              "J": 1.0,
+              "frequency_hz": 276736495397409.66,
+              "nbar": 9.999999999999998e-05,
+              "A_ul_s-1": 10216000.0,
+              "g_u_over_g_l": 1.0,
+              "rate_s-1": 1021.5999999999998
+            },
+            {
+              "J": 2.0,
+              "frequency_hz": 276736495397409.66,
+              "nbar": 9.999999999999998e-05,
+              "A_ul_s-1": 10216000.0,
+              "g_u_over_g_l": 1.6666666666666667,
+              "rate_s-1": 1702.6666666666665
+            }
+          ],
+          "note": "Radiative pumping/depopulation of lower 2^3S; not its M1 decay rate."
+        },
+        "effective_relaxation_rates_s_inv": {
+          "lower_2S3_J1": {
+            "K=1": 3064.800127199999,
+            "K=2": 3064.800127199999
+          },
+          "upper_2P3": {
+            "J=1": {
+              "K=1": 10216000.0,
+              "K=2": 10216000.0
+            },
+            "J=2": {
+              "K=1": 10216000.0,
+              "K=2": 10216000.0,
+              "K=3": 10216000.0,
+              "K=4": 10216000.0
+            }
+          }
+        },
+        "collision_alignment_destruction_rates_s_inv": {
+          "lower_J1": {
+            "K=1": 0.0,
+            "K=2": 0.0
+          },
+          "upper_J1": {
+            "K=1": 0.0,
+            "K=2": 0.0
+          },
+          "upper_J2": {
+            "K=1": 0.0,
+            "K=2": 0.0,
+            "K=3": 0.0,
+            "K=4": 0.0
+          }
+        },
+        "collision_model": "none",
+        "critical_hanle_fields": [
+          {
+            "K": 1,
+            "Q_abs": 1,
+            "g_J": 2.0,
+            "Gamma_eff_s_inv": 3064.800127199999,
+            "B_H_T": 1.742531988841183e-08,
+            "B_H_G": 0.00017425319888411832,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3S",
+            "term_key": "lower",
+            "J": 1.0,
+            "level_J": 1.0,
+            "Gamma_components_s_inv": {
+              "radiative_pumping": 3064.7999999999993,
+              "metastable_M1": 0.0001272,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "photoionization",
+              "other radiative pumping (3888/7065/5876 etc.; not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 2,
+            "Q_abs": 1,
+            "g_J": 2.0,
+            "Gamma_eff_s_inv": 3064.800127199999,
+            "B_H_T": 1.742531988841183e-08,
+            "B_H_G": 0.00017425319888411832,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3S",
+            "term_key": "lower",
+            "J": 1.0,
+            "level_J": 1.0,
+            "Gamma_components_s_inv": {
+              "radiative_pumping": 3064.7999999999993,
+              "metastable_M1": 0.0001272,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "photoionization",
+              "other radiative pumping (3888/7065/5876 etc.; not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 2,
+            "Q_abs": 2,
+            "g_J": 2.0,
+            "Gamma_eff_s_inv": 3064.800127199999,
+            "B_H_T": 8.712659944205916e-09,
+            "B_H_G": 8.712659944205916e-05,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3S",
+            "term_key": "lower",
+            "J": 1.0,
+            "level_J": 1.0,
+            "Gamma_components_s_inv": {
+              "radiative_pumping": 3064.7999999999993,
+              "metastable_M1": 0.0001272,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "photoionization",
+              "other radiative pumping (3888/7065/5876 etc.; not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 1,
+            "Q_abs": 1,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 7.744586295644305e-05,
+            "B_H_G": 0.7744586295644306,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 1.0,
+            "level_J": 1.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 2,
+            "Q_abs": 1,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 7.744586295644305e-05,
+            "B_H_G": 0.7744586295644306,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 1.0,
+            "level_J": 1.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 2,
+            "Q_abs": 2,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 3.872293147822153e-05,
+            "B_H_G": 0.3872293147822153,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 1.0,
+            "level_J": 1.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 1,
+            "Q_abs": 1,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 7.744586295644305e-05,
+            "B_H_G": 0.7744586295644306,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 2,
+            "Q_abs": 1,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 7.744586295644305e-05,
+            "B_H_G": 0.7744586295644306,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 2,
+            "Q_abs": 2,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 3.872293147822153e-05,
+            "B_H_G": 0.3872293147822153,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 3,
+            "Q_abs": 1,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 7.744586295644305e-05,
+            "B_H_G": 0.7744586295644306,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 3,
+            "Q_abs": 2,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 3.872293147822153e-05,
+            "B_H_G": 0.3872293147822153,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 3,
+            "Q_abs": 3,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 2.5815287652147682e-05,
+            "B_H_G": 0.25815287652147684,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 4,
+            "Q_abs": 1,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 7.744586295644305e-05,
+            "B_H_G": 0.7744586295644306,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 4,
+            "Q_abs": 2,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 3.872293147822153e-05,
+            "B_H_G": 0.3872293147822153,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 4,
+            "Q_abs": 3,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 2.5815287652147682e-05,
+            "B_H_G": 0.25815287652147684,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "K": 4,
+            "Q_abs": 4,
+            "g_J": 1.5,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": 1.9361465739110763e-05,
+            "B_H_G": 0.19361465739110764,
+            "applicable": true,
+            "formula": "EQ-045: B_H = Gamma_eff / (|Q| |g_J| mu_B/hbar)",
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 2.0,
+            "level_J": 2.0,
+            "Gamma_components_s_inv": {
+              "radiative_spontaneous_A_ul": 10216000.0,
+              "collision_alignment_destruction_K": 0.0
+            },
+            "missing_or_omitted_channels": [
+              "other radiative pumping/cascade (not in M2-A)",
+              "unsupplied collision channels"
+            ]
+          },
+          {
+            "term": "2^3P",
+            "term_key": "upper",
+            "J": 0.0,
+            "K": 1,
+            "Q_abs": 1,
+            "g_J": 0.0,
+            "Gamma_eff_s_inv": 10216000.0,
+            "B_H_T": null,
+            "B_H_G": null,
+            "applicable": false,
+            "reason": "J=0 has only M=0 and no orientation/alignment; g_J=0, no linear Hanle precession"
+          }
+        ],
+        "assumptions": [
+          "Critical fields use weak-field EQ-045 and explicit effective relaxation components; the full SEE Hamiltonian remains exact within the LS term.",
+          "Lower-level effective rate follows EQ-046 including 10830 radiative pumping, acquired A_M1 when available and explicitly supplied collision alignment destruction.",
+          "Upper-level effective rate uses spontaneous A_ul plus explicit collisional destruction if supplied; other term/line pumping is not in the two-term model.",
+          "Missing channels are recorded, never inserted as arbitrary rates."
+        ]
+      },
+      "response": {
+        "field_T": 0.005,
+        "field_G": 50.0,
+        "lower_alignment_K2_norm": 0.1852434418672109,
+        "lower_alignment_K2_norm_zero_field": 0.18551166667886068,
+        "lower_alignment_K2_depolarization_ratio": 0.9985541350770455,
+        "lower_orientation_K1_norm": 0.0036174768562777793,
+        "upper_alignment_K2_K3_K4_norm": 6.339455678430435e-05,
+        "upper_alignment_K2_K3_K4_norm_zero_field": 6.344364643705876e-05,
+        "upper_alignment_depolarization_ratio": 0.9992262479300728,
+        "lower_rho20": {
+          "real": 0.1852434418672109,
+          "imag": 0.0
+        },
+        "lower_rho22": {
+          "real": 0.0,
+          "imag": 0.0
+        },
+        "lower_alignment_plane_rotation_Q2": {
+          "available": false,
+          "reason": "Q component vanishes at B or at zero-field reference",
+          "abs_B": 0.0,
+          "abs_zero": 0.0
+        },
+        "upper_J2_alignment_plane_rotation_Q2": {
+          "available": false,
+          "reason": "Q component vanishes at B or at zero-field reference",
+          "abs_B": 0.0,
+          "abs_zero": 0.0
+        },
+        "rotation_convention": "Atomic alignment-plane diagnostic: 0.5*arg(rho^2_2) relative to the zero-field solution in the same quantization frame; not an emergent Stokes polarization angle.",
+        "regimes": {
+          "lower_K2_Q2": {
+            "regime": "saturated",
+            "field_T": 0.005,
+            "field_G": 50.0,
+            "critical_field_T": 8.712659944205916e-09,
+            "critical_field_G": 8.712659944205916e-05,
+            "ratio_B_over_BH": 573877.556569288,
+            "analytic_EQ043_modulus": 1.7425319888385377e-06,
+            "analytic_EQ043_phase_rad": -1.5707945842629079,
+            "analytic_EQ044_linear_rotation_rad": -0.7853972921314539,
+            "thresholds": {
+              "weak_ratio": 0.1,
+              "saturated_ratio": 10.0,
+              "note": "explicit reporting convention, not a sharp physical boundary"
+            }
+          },
+          "upper_K2_Q2": {
+            "J=1": {
+              "regime": "saturated",
+              "field_T": 0.005,
+              "field_G": 50.0,
+              "critical_field_T": 3.872293147822153e-05,
+              "critical_field_G": 0.3872293147822153,
+              "ratio_B_over_BH": 129.12245558712647,
+              "analytic_EQ043_modulus": 0.007744354051304322,
+              "analytic_EQ043_phase_rad": -1.5630518953302053,
+              "analytic_EQ044_linear_rotation_rad": -0.7815259476651026,
+              "thresholds": {
+                "weak_ratio": 0.1,
+                "saturated_ratio": 10.0,
+                "note": "explicit reporting convention, not a sharp physical boundary"
+              }
+            },
+            "J=2": {
+              "regime": "saturated",
+              "field_T": 0.005,
+              "field_G": 50.0,
+              "critical_field_T": 3.872293147822153e-05,
+              "critical_field_G": 0.3872293147822153,
+              "ratio_B_over_BH": 129.12245558712647,
+              "analytic_EQ043_modulus": 0.007744354051304322,
+              "analytic_EQ043_phase_rad": -1.5630518953302053,
+              "analytic_EQ044_linear_rotation_rad": -0.7815259476651026,
+              "thresholds": {
+                "weak_ratio": 0.1,
+                "saturated_ratio": 10.0,
+                "note": "explicit reporting convention, not a sharp physical boundary"
+              }
+            }
+          }
+        },
+        "lower_analytic_EQ043_factor_at_Q2": {
+          "real": 3.0364177321255895e-12,
+          "imag": -1.7425319888358922e-06,
+          "modulus": 1.7425319888385377e-06,
+          "phase_rad": -1.5707945842629079,
+          "linear_rotation_rad": -0.7853972921314539,
+          "note": "single-coherence EQ-043/Q=2 diagnostic; full SEE is normative"
+        },
+        "warnings": [
+          "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+          "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it."
+        ]
+      },
+      "o20_regime_boundaries": {
+        "B_I_G": 0.00019999999999999996,
+        "B_I_formula": "O20 order-of-magnitude: 0.2 mG * (nbar_1083 / 1e-4); not a sharp critical field",
+        "nbar_used": 9.999999999999998e-05,
+        "B_II_G": 0.580843972173323,
+        "B_II_formula": "omega_B = eB/m_e = 2 omega_L > A_ul => B_II = A_ul/(2 mu_B/hbar)",
+        "B_III_G": 818.4976984059817,
+        "B_III_formula": "2 omega_L > 2 pi (nu_J1 - nu_J2) => upper J-mixing/Paschen-Back boundary",
+        "upper_fine_structure_splitting_Hz": 2291178850.1875,
+        "B_IV_G": 3600.0,
+        "B_IV_formula": "O20 order-of-magnitude: 3 kG * (Delta_v / 10 km/s), Delta_v = O20 Gaussian width parameter",
+        "doppler_width_used_km_s": 12.0,
+        "provenance": "Derived from NIST atomic model + CODATA 2022; formulas follow Oklopcic et al. (2020) Sec. 2/EQ-047/EQ-048."
+      }
+    },
+    "zeeman_diagnostics": {
+      "field_T": 0.005,
+      "field_G": 50.0,
+      "component_count": 19,
+      "components": [
+        {
+          "transition_index": 0,
+          "q": -1,
+          "component_label": "sigma_minus",
+          "M_lower": -1.0,
+          "M_upper": -2.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.0,
+          "frequency_exact_hz": 276732116341961.75,
+          "frequency_weak_field_reference_hz": 276732116341961.6,
+          "frequency_difference_exact_minus_weak_hz": 0.15625,
+          "wavelength_vacuum_exact_nm": 1.0833309193123875e-06,
+          "shift_exact_from_zero_field_transition_hz": -69981224.4375,
+          "shift_exact_from_zero_field_transition_MHz": -69.9812244375,
+          "shift_weak_field_hz": -69981224.58528453,
+          "shift_weak_field_MHz": -69.98122458528454,
+          "shift_exact_minus_shift_weak_hz": 0.15625,
+          "line_strength_upper_sublevel_normalized": 1.0,
+          "dipole_vector_quantization_frame_real": [
+            0.7071067811865475,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.7071067811865475,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.625,
+            "Q": -0.3749999999999998,
+            "U": -0.0,
+            "V": -0.5000000000000001,
+            "q_over_i": -0.5999999999999996,
+            "u_over_i": -0.0,
+            "v_over_i": -0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999996,
+            "circular_polarization_fraction": -0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              -0.3535533905932739,
+              0.0,
+              0.6123724356957945
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.7071067811865475,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 1,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": -1.0,
+          "M_upper": -1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276732220779550.88,
+          "frequency_weak_field_reference_hz": 276732221313798.47,
+          "frequency_difference_exact_minus_weak_hz": -534247.59375,
+          "wavelength_vacuum_exact_nm": 1.0833305104678044e-06,
+          "shift_exact_from_zero_field_transition_hz": 34456364.6875,
+          "shift_exact_from_zero_field_transition_MHz": 34.4563646875,
+          "shift_weak_field_hz": 34990612.292642266,
+          "shift_weak_field_MHz": 34.99061229264227,
+          "shift_exact_minus_shift_weak_hz": -534247.59375,
+          "line_strength_upper_sublevel_normalized": 0.5152647629206355,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            0.7178194500852115
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.38644857219047657,
+            "Q": 0.38644857219047657,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              0.621649879104369,
+              0.0,
+              0.3589097250426058
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 2,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": -1.0,
+          "M_upper": -1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276734513026896.53,
+          "frequency_weak_field_reference_hz": 276734512492648.66,
+          "frequency_difference_exact_minus_weak_hz": 534247.875,
+          "wavelength_vacuum_exact_nm": 1.083321537024413e-06,
+          "shift_exact_from_zero_field_transition_hz": 35524860.15625,
+          "shift_exact_from_zero_field_transition_MHz": 35.52486015625,
+          "shift_weak_field_hz": 34990612.292642266,
+          "shift_weak_field_MHz": 34.99061229264227,
+          "shift_exact_minus_shift_weak_hz": 534247.875,
+          "line_strength_upper_sublevel_normalized": 0.48473523707936444,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            -0.6962292992106583
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.36355142780952326,
+            "Q": 0.36355142780952326,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              -0.6029522599754671,
+              0.0,
+              -0.34811464960532923
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 3,
+          "q": 1,
+          "component_label": "sigma_plus",
+          "M_lower": -1.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00031071273393401544,
+          "frequency_exact_hz": 276732325573328.6,
+          "frequency_weak_field_reference_hz": 276732326285635.34,
+          "frequency_difference_exact_minus_weak_hz": -712306.75,
+          "wavelength_vacuum_exact_nm": 1.0833301002291506e-06,
+          "shift_exact_from_zero_field_transition_hz": 139250142.40625,
+          "shift_exact_from_zero_field_transition_MHz": 139.25014240625,
+          "shift_weak_field_hz": 139962449.17056906,
+          "shift_weak_field_MHz": 139.96244917056907,
+          "shift_exact_minus_shift_weak_hz": -712306.75,
+          "line_strength_upper_sublevel_normalized": 0.17696095118791233,
+          "dipole_vector_quantization_frame_real": [
+            -0.2974566785163113,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.2974566785163113,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.11060059449244523,
+            "Q": -0.06636035669546712,
+            "U": 0.0,
+            "V": 0.0884804755939562,
+            "q_over_i": -0.5999999999999999,
+            "u_over_i": 0.0,
+            "v_over_i": 0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999999,
+            "circular_polarization_fraction": 0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              0.1487283392581557,
+              0.0,
+              -0.2576050401204665
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.2974566785163113,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 4,
+          "q": 1,
+          "component_label": "sigma_plus",
+          "M_lower": -1.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00031443383493545696,
+          "frequency_exact_hz": 276734618066554.75,
+          "frequency_weak_field_reference_hz": 276734617464485.53,
+          "frequency_difference_exact_minus_weak_hz": 602069.21875,
+          "wavelength_vacuum_exact_nm": 1.0833211258300175e-06,
+          "shift_exact_from_zero_field_transition_hz": 140564518.375,
+          "shift_exact_from_zero_field_transition_MHz": 140.564518375,
+          "shift_weak_field_hz": 139962449.17056906,
+          "shift_weak_field_MHz": 139.96244917056907,
+          "shift_exact_minus_shift_weak_hz": 602069.21875,
+          "line_strength_upper_sublevel_normalized": 0.4912791887610649,
+          "dipole_vector_quantization_frame_real": [
+            -0.49562041360352815,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.49562041360352815,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.3070494929756655,
+            "Q": -0.1842296957853992,
+            "U": 0.0,
+            "V": 0.24563959438053243,
+            "q_over_i": -0.5999999999999996,
+            "u_over_i": 0.0,
+            "v_over_i": 0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999996,
+            "circular_polarization_fraction": 0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              0.2478102068017642,
+              0.0,
+              -0.429219868814806
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.49562041360352815,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 5,
+          "q": 1,
+          "component_label": "sigma_plus",
+          "M_lower": -1.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 2,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 0.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 0.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 3.722103308789748e-06,
+          "frequency_exact_hz": 276764234527333.97,
+          "frequency_weak_field_reference_hz": 276764234417096.1,
+          "frequency_difference_exact_minus_weak_hz": 110237.875,
+          "wavelength_vacuum_exact_nm": 1.0832051999493153e-06,
+          "shift_exact_from_zero_field_transition_hz": 140072687.03125,
+          "shift_exact_from_zero_field_transition_MHz": 140.07268703125,
+          "shift_weak_field_hz": 139962449.17056906,
+          "shift_weak_field_MHz": 139.96244917056907,
+          "shift_exact_minus_shift_weak_hz": 110237.875,
+          "line_strength_upper_sublevel_normalized": 0.33175986005102287,
+          "dipole_vector_quantization_frame_real": [
+            0.4072835990136497,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            -0.4072835990136497,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.20734991253188925,
+            "Q": -0.1244099475191335,
+            "U": 0.0,
+            "V": 0.16587993002551146,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": 0.0,
+            "v_over_i": 0.8000000000000003,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": 0.8000000000000003,
+            "dipole_vector_observer_frame_real": [
+              -0.20364179950682493,
+              0.0,
+              0.3527179432905754
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.4072835990136497,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 6,
+          "q": -1,
+          "component_label": "sigma_minus",
+          "M_lower": 0.0,
+          "M_upper": -1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276732080817101.5,
+          "frequency_weak_field_reference_hz": 276732081351349.3,
+          "frequency_difference_exact_minus_weak_hz": -534247.8125,
+          "wavelength_vacuum_exact_nm": 1.0833310583825646e-06,
+          "shift_exact_from_zero_field_transition_hz": -105506084.6875,
+          "shift_exact_from_zero_field_transition_MHz": -105.5060846875,
+          "shift_weak_field_hz": -104971836.8779268,
+          "shift_weak_field_MHz": -104.97183687792679,
+          "shift_exact_minus_shift_weak_hz": -534247.8125,
+          "line_strength_upper_sublevel_normalized": 0.48473523707936456,
+          "dipole_vector_quantization_frame_real": [
+            0.49230845873261436,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.49230845873261436,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.30295952317460284,
+            "Q": -0.18177571390476163,
+            "U": -0.0,
+            "V": -0.24236761853968236,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": -0.0,
+            "v_over_i": -0.8000000000000003,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": -0.8000000000000003,
+            "dipole_vector_observer_frame_real": [
+              -0.2461542293663073,
+              0.0,
+              0.426351631760407
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.49230845873261436,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 7,
+          "q": -1,
+          "component_label": "sigma_minus",
+          "M_lower": 0.0,
+          "M_upper": -1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276734373064447.16,
+          "frequency_weak_field_reference_hz": 276734372530199.5,
+          "frequency_difference_exact_minus_weak_hz": 534247.65625,
+          "wavelength_vacuum_exact_nm": 1.0833220849300963e-06,
+          "shift_exact_from_zero_field_transition_hz": -104437589.21875,
+          "shift_exact_from_zero_field_transition_MHz": -104.43758921875,
+          "shift_weak_field_hz": -104971836.8779268,
+          "shift_weak_field_MHz": -104.97183687792679,
+          "shift_exact_minus_shift_weak_hz": 534247.65625,
+          "line_strength_upper_sublevel_normalized": 0.5152647629206353,
+          "dipole_vector_quantization_frame_real": [
+            0.5075750008228515,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.5075750008228515,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.3220404768253971,
+            "Q": -0.19322428609523817,
+            "U": -0.0,
+            "V": -0.25763238146031775,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": -0.0,
+            "v_over_i": -0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": -0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              -0.25378750041142584,
+              0.0,
+              0.43957284503849675
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.5075750008228515,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 8,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": 0.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00031071273393401544,
+          "frequency_exact_hz": 276732185610879.22,
+          "frequency_weak_field_reference_hz": 276732186323186.2,
+          "frequency_difference_exact_minus_weak_hz": -712306.96875,
+          "wavelength_vacuum_exact_nm": 1.083330648143496e-06,
+          "shift_exact_from_zero_field_transition_hz": -712306.96875,
+          "shift_exact_from_zero_field_transition_MHz": -0.71230696875,
+          "shift_weak_field_hz": 0.0,
+          "shift_weak_field_MHz": 0.0,
+          "shift_exact_minus_shift_weak_hz": -712306.96875,
+          "line_strength_upper_sublevel_normalized": 0.6664297701779516,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            0.816351499158268
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.49982232763346357,
+            "Q": 0.49982232763346357,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              0.7069811366885708,
+              0.0,
+              0.4081757495791341
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 9,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": 0.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00031443383493545696,
+          "frequency_exact_hz": 276734478104105.38,
+          "frequency_weak_field_reference_hz": 276734477502036.38,
+          "frequency_difference_exact_minus_weak_hz": 602069.0,
+          "wavelength_vacuum_exact_nm": 1.083321673735285e-06,
+          "shift_exact_from_zero_field_transition_hz": 602069.0,
+          "shift_exact_from_zero_field_transition_MHz": 0.602069,
+          "shift_weak_field_hz": 0.0,
+          "shift_weak_field_MHz": 0.0,
+          "shift_exact_minus_shift_weak_hz": 602069.0,
+          "line_strength_upper_sublevel_normalized": 0.00024044040270110564,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            -0.01550614080618081
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.0001803303020258292,
+            "Q": 0.0001803303020258292,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              -0.013428711852811095,
+              0.0,
+              -0.0077530704030904065
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 10,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": 0.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 2,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 0.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 0.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 3.722103308789748e-06,
+          "frequency_exact_hz": 276764094564884.6,
+          "frequency_weak_field_reference_hz": 276764094454646.94,
+          "frequency_difference_exact_minus_weak_hz": 110237.65625,
+          "wavelength_vacuum_exact_nm": 1.0832057477373266e-06,
+          "shift_exact_from_zero_field_transition_hz": 110237.65625,
+          "shift_exact_from_zero_field_transition_MHz": 0.11023765625,
+          "shift_weak_field_hz": 0.0,
+          "shift_weak_field_MHz": 0.0,
+          "shift_exact_minus_shift_weak_hz": 110237.65625,
+          "line_strength_upper_sublevel_normalized": 0.33332978941934777,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            0.5773472000619279
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.24999734206451077,
+            "Q": 0.24999734206451077,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              0.4999973420574461,
+              0.0,
+              0.288673600030964
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 11,
+          "q": 1,
+          "component_label": "sigma_plus",
+          "M_lower": 0.0,
+          "M_upper": 1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276732290760775.25,
+          "frequency_weak_field_reference_hz": 276732291295023.06,
+          "frequency_difference_exact_minus_weak_hz": -534247.8125,
+          "wavelength_vacuum_exact_nm": 1.0833302365106332e-06,
+          "shift_exact_from_zero_field_transition_hz": 104437589.0625,
+          "shift_exact_from_zero_field_transition_MHz": 104.4375890625,
+          "shift_weak_field_hz": 104971836.8779268,
+          "shift_weak_field_MHz": 104.97183687792679,
+          "shift_exact_minus_shift_weak_hz": -534247.8125,
+          "line_strength_upper_sublevel_normalized": 0.5152647629206355,
+          "dipole_vector_quantization_frame_real": [
+            -0.5075750008228516,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.5075750008228516,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.32204047682539727,
+            "Q": -0.19322428609523826,
+            "U": 0.0,
+            "V": 0.25763238146031786,
+            "q_over_i": -0.5999999999999996,
+            "u_over_i": 0.0,
+            "v_over_i": 0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999996,
+            "circular_polarization_fraction": 0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              0.2537875004114259,
+              0.0,
+              -0.4395728450384968
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.5075750008228516,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 12,
+          "q": 1,
+          "component_label": "sigma_plus",
+          "M_lower": 0.0,
+          "M_upper": 1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276734583008120.94,
+          "frequency_weak_field_reference_hz": 276734582473873.25,
+          "frequency_difference_exact_minus_weak_hz": 534247.6875,
+          "wavelength_vacuum_exact_nm": 1.0833212630717803e-06,
+          "shift_exact_from_zero_field_transition_hz": 105506084.5625,
+          "shift_exact_from_zero_field_transition_MHz": 105.5060845625,
+          "shift_weak_field_hz": 104971836.8779268,
+          "shift_weak_field_MHz": 104.97183687792679,
+          "shift_exact_minus_shift_weak_hz": 534247.6875,
+          "line_strength_upper_sublevel_normalized": 0.48473523707936444,
+          "dipole_vector_quantization_frame_real": [
+            0.49230845873261425,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            -0.49230845873261425,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.30295952317460273,
+            "Q": -0.18177571390476155,
+            "U": 0.0,
+            "V": 0.24236761853968225,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": 0.0,
+            "v_over_i": 0.8000000000000003,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": 0.8000000000000003,
+            "dipole_vector_observer_frame_real": [
+              -0.24615422936630724,
+              0.0,
+              0.4263516317604069
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.49230845873261425,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 13,
+          "q": -1,
+          "component_label": "sigma_minus",
+          "M_lower": 1.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00031071273393401544,
+          "frequency_exact_hz": 276732045648429.84,
+          "frequency_weak_field_reference_hz": 276732046360737.03,
+          "frequency_difference_exact_minus_weak_hz": -712307.1875,
+          "wavelength_vacuum_exact_nm": 1.0833311960583955e-06,
+          "shift_exact_from_zero_field_transition_hz": -140674756.34375,
+          "shift_exact_from_zero_field_transition_MHz": -140.67475634375,
+          "shift_weak_field_hz": -139962449.17056906,
+          "shift_weak_field_MHz": -139.96244917056907,
+          "shift_exact_minus_shift_weak_hz": -712307.1875,
+          "line_strength_upper_sublevel_normalized": 0.1566092786341367,
+          "dipole_vector_quantization_frame_real": [
+            0.279829661253178,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.279829661253178,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.09788079914633543,
+            "Q": -0.05872847948780124,
+            "U": -0.0,
+            "V": -0.07830463931706837,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": -0.0,
+            "v_over_i": -0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": -0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              -0.13991483062658905,
+              0.0,
+              0.24233959537764616
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.279829661253178,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 14,
+          "q": -1,
+          "component_label": "sigma_minus",
+          "M_lower": 1.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00031443383493545696,
+          "frequency_exact_hz": 276734338141656.0,
+          "frequency_weak_field_reference_hz": 276734337539587.22,
+          "frequency_difference_exact_minus_weak_hz": 602068.78125,
+          "wavelength_vacuum_exact_nm": 1.0833222216411066e-06,
+          "shift_exact_from_zero_field_transition_hz": -139360380.375,
+          "shift_exact_from_zero_field_transition_MHz": -139.360380375,
+          "shift_weak_field_hz": -139962449.17056906,
+          "shift_weak_field_MHz": -139.96244917056907,
+          "shift_exact_minus_shift_weak_hz": 602068.78125,
+          "line_strength_upper_sublevel_normalized": 0.508480370836234,
+          "dipole_vector_quantization_frame_real": [
+            -0.504222357118481,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            -0.504222357118481,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.3178002317726462,
+            "Q": -0.19068013906358766,
+            "U": 0.0,
+            "V": -0.25424018541811705,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": 0.0,
+            "v_over_i": -0.8000000000000003,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": -0.8000000000000003,
+            "dipole_vector_observer_frame_real": [
+              0.2521111785592406,
+              0.0,
+              -0.43666937042067394
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.504222357118481,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 15,
+          "q": -1,
+          "component_label": "sigma_minus",
+          "M_lower": 1.0,
+          "M_upper": 0.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 2,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 0.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 0.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 3.722103308789748e-06,
+          "frequency_exact_hz": 276763954602435.22,
+          "frequency_weak_field_reference_hz": 276763954492197.78,
+          "frequency_difference_exact_minus_weak_hz": 110237.4375,
+          "wavelength_vacuum_exact_nm": 1.083206295525892e-06,
+          "shift_exact_from_zero_field_transition_hz": -139852211.71875,
+          "shift_exact_from_zero_field_transition_MHz": -139.85221171875,
+          "shift_weak_field_hz": -139962449.17056906,
+          "shift_weak_field_MHz": -139.96244917056907,
+          "shift_exact_minus_shift_weak_hz": 110237.4375,
+          "line_strength_upper_sublevel_normalized": 0.3349103505296293,
+          "dipole_vector_quantization_frame_real": [
+            -0.40921287279949364,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            -0.40921287279949364,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.20931896908101824,
+            "Q": -0.1255913814486109,
+            "U": 0.0,
+            "V": -0.16745517526481463,
+            "q_over_i": -0.5999999999999998,
+            "u_over_i": 0.0,
+            "v_over_i": -0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999998,
+            "circular_polarization_fraction": -0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              0.2046064363997469,
+              0.0,
+              -0.3543887433999716
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.40921287279949364,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 16,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": 1.0,
+          "M_upper": 1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276732150798325.88,
+          "frequency_weak_field_reference_hz": 276732151332573.9,
+          "frequency_difference_exact_minus_weak_hz": -534248.03125,
+          "wavelength_vacuum_exact_nm": 1.0833307844251165e-06,
+          "shift_exact_from_zero_field_transition_hz": -35524860.3125,
+          "shift_exact_from_zero_field_transition_MHz": -35.5248603125,
+          "shift_weak_field_hz": -34990612.292642266,
+          "shift_weak_field_MHz": -34.99061229264227,
+          "shift_exact_minus_shift_weak_hz": -534248.03125,
+          "line_strength_upper_sublevel_normalized": 0.48473523707936456,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            0.6962292992106585
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.3635514278095234,
+            "Q": 0.3635514278095234,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              0.6029522599754672,
+              0.0,
+              0.3481146496053293
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 17,
+          "q": 0,
+          "component_label": "pi",
+          "M_lower": 1.0,
+          "M_upper": 1.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 1,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 1.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 1.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.00023306730739303116,
+          "frequency_exact_hz": 276734443045671.56,
+          "frequency_weak_field_reference_hz": 276734442511424.1,
+          "frequency_difference_exact_minus_weak_hz": 534247.46875,
+          "wavelength_vacuum_exact_nm": 1.0833218109771865e-06,
+          "shift_exact_from_zero_field_transition_hz": -34456364.8125,
+          "shift_exact_from_zero_field_transition_MHz": -34.4563648125,
+          "shift_weak_field_hz": -34990612.292642266,
+          "shift_weak_field_MHz": -34.99061229264227,
+          "shift_exact_minus_shift_weak_hz": 534247.46875,
+          "line_strength_upper_sublevel_normalized": 0.5152647629206353,
+          "dipole_vector_quantization_frame_real": [
+            0.0,
+            0.0,
+            0.7178194500852114
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.3864485721904764,
+            "Q": 0.3864485721904764,
+            "U": 0.0,
+            "V": 0.0,
+            "q_over_i": 1.0,
+            "u_over_i": 0.0,
+            "v_over_i": 0.0,
+            "linear_polarization_fraction": 1.0,
+            "circular_polarization_fraction": 0.0,
+            "dipole_vector_observer_frame_real": [
+              0.6216498791043689,
+              0.0,
+              0.35890972504260577
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "transition_index": 18,
+          "q": 1,
+          "component_label": "sigma_plus",
+          "M_lower": 1.0,
+          "M_upper": 2.0,
+          "lower_branch_index": 0,
+          "upper_branch_index": 0,
+          "lower_zero_field_J": 1.0,
+          "upper_zero_field_J": 2.0,
+          "lower_current_dominant_J": 1.0,
+          "upper_current_dominant_J": 2.0,
+          "lower_mixing_fraction_non_dominant": 0.0,
+          "upper_mixing_fraction_non_dominant": 0.0,
+          "frequency_exact_hz": 276732256304410.56,
+          "frequency_weak_field_reference_hz": 276732256304410.78,
+          "frequency_difference_exact_minus_weak_hz": -0.21875,
+          "wavelength_vacuum_exact_nm": 1.08333037139777e-06,
+          "shift_exact_from_zero_field_transition_hz": 69981224.375,
+          "shift_exact_from_zero_field_transition_MHz": 69.981224375,
+          "shift_weak_field_hz": 69981224.58528453,
+          "shift_weak_field_MHz": 69.98122458528454,
+          "shift_exact_minus_shift_weak_hz": -0.21875,
+          "line_strength_upper_sublevel_normalized": 1.0,
+          "dipole_vector_quantization_frame_real": [
+            -0.7071067811865475,
+            0.0,
+            0.0
+          ],
+          "dipole_vector_quantization_frame_imag": [
+            0.0,
+            0.7071067811865475,
+            0.0
+          ],
+          "polarization": {
+            "I_directional": 0.625,
+            "Q": -0.3749999999999998,
+            "U": 0.0,
+            "V": 0.5000000000000001,
+            "q_over_i": -0.5999999999999996,
+            "u_over_i": 0.0,
+            "v_over_i": 0.8000000000000002,
+            "linear_polarization_fraction": 0.5999999999999996,
+            "circular_polarization_fraction": 0.8000000000000002,
+            "dipole_vector_observer_frame_real": [
+              0.3535533905932739,
+              0.0,
+              -0.6123724356957945
+            ],
+            "dipole_vector_observer_frame_imag": [
+              0.0,
+              -0.7071067811865475,
+              0.0
+            ]
+          }
+        }
+      ],
+      "diagnostics": {
+        "field_T": 0.005,
+        "field_G": 50.0,
+        "quantization_frame": "magnetic",
+        "observer_frame": "observer",
+        "weak_field_validity": {
+          "valid": false,
+          "mixing_valid": false,
+          "shift_valid": true,
+          "max_mixing_fraction_non_dominant": 0.00031443383493545696,
+          "mixing_tolerance": 0.0001,
+          "max_abs_weak_shift_hz": 140674756.34375,
+          "max_shift_deviation_hz": 712307.1875,
+          "shift_deviation_fraction": 0.005063503971952299,
+          "shift_tolerance_fraction": 0.01,
+          "fine_structure_paschen_back_boundary_G": 818.4976984059817,
+          "fine_structure_boundary_formula": "2 mu_B B = h |nu(J=1)-nu(J=2)| (weak-field J-mixing scale)"
+        },
+        "strength_sum_rule": {
+          "upper_states_checked": 9,
+          "max_abs_sum_minus_one": 6.661338147750939e-16
+        },
+        "component_count": 19,
+        "polarization_convention": {
+          "stokes": "EQ-063a: I=|Ex|^2+|Ey|^2, Q=|Ex|^2-|Ey|^2, U=2Re(Ex Ey*), V=2Im(Ex Ey*)",
+          "observer_basis": "observer frame z = propagation toward observer, x = projected north hint, y = k x x, x cross y = k",
+          "dipole_projection": "Ex,Ey are projections of the complex transition dipole vector onto the observer sky basis; diagnostic transition polarization only (no RT/Hazel sign calibration)",
+          "q_labels": "q=M_u-M_l=-1 sigma_minus, 0 pi, +1 sigma_plus; labels do not by themselves fix Stokes V sign"
+        },
+        "levels_lifetimes_s": {
+          "upper_radiative": {
+            "J=0": 9.788566953797963e-08,
+            "J=1": 9.788566953797963e-08,
+            "J=2": 9.788566953797963e-08
+          },
+          "lower_note": "metastable 2^3S; radiative lifetime is not the coherence time (see hanle.level_lifetimes)"
+        },
+        "missing_parameters": [
+          "AT_HeI_10830_A_uncertainty",
+          "AT_HeI_10830_f_uncertainty",
+          "AT_HeI_10830_observed_wavelength",
+          "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+          "AT_measured_lande_g_HeI_2S3_2P3",
+          "COL_He2S3_H_spin_exchange_rate",
+          "COL_collisional_alignment_transfer_matrix",
+          "COL_electron_impact_state_to_state_M_rates",
+          "COL_neutral_pressure_broadening_damping",
+          "COL_other_ionization_excitation_cascade_rates",
+          "COL_photoionization_He2S3_2P3_cross_section_table",
+          "COL_radiative_recombination_He_to_2S3_2P3_table",
+          "COL_rank_dependent_depolarization_2S3_2P3"
+        ],
+        "assumptions": [
+          "Exact within-term LS H_B = mu_B B (g_L L_z + g_S S_z) diagonalized per M (EQ-017/EQ-020).",
+          "Fine-structure energies from the NIST atomic model (or explicit HAZEL-comparison override).",
+          "Transition strengths from the same LS/CG dipole blocks as the density-matrix SEE, normalized per upper magnetic sublevel.",
+          "No inter-term/configuration mixing, no hyperfine structure, no 3He; baseline 4He I M2-A.",
+          "Only E1 transitions with q=M_u-M_l=0,+/-1 are included; no line profile, opacity or radiative transfer is synthesized."
+        ]
+      },
+      "warnings": [
+        "Weak-field linear Zeeman approximation is NOT valid at this field (B=50 G, mixing=3.144e-04, shift deviation fraction=5.064e-03); only the exact field-dressed components are normative.",
+        "Exact H_B is within each LS term only; inter-term/configurations mixing is neglected in M2-A (higher-term/inter-term boundary not quantifiable from the two-term atomic model) and 3He hyperfine structure is omitted."
+      ]
+    },
+    "collision_summary": {
+      "collision_model": "none",
+      "model_id": "none",
+      "active_process_count": 0,
+      "processes": [],
+      "elastic_records": [],
+      "missing_required_processes": [
+        "rank_resolved_depolarization_lower_K1",
+        "rank_resolved_depolarization_lower_K2",
+        "rank_resolved_depolarization_upper_K1",
+        "rank_resolved_depolarization_upper_K2",
+        "inelastic_excitation_deexcitation_lower_upper",
+        "collisional_alignment_transfer_matrix",
+        "elastic_neutral_pressure_broadening",
+        "He2S3_H_spin_exchange_rate",
+        "photoionization_He2S3_2P3_table",
+        "radiative_recombination_table"
+      ],
+      "policy": "No collisional operator is active. Missing collision rates are explicitly recorded and are not replaced by invented zeros as a physical claim.",
+      "scientific_limitation": "Collision-free two-term model; not validated for high-density atmospheres where depolarizing/inelastic collisions matter."
+    },
+    "polarized_line_coefficients": {
+      "coefficient_source": "field-dressed density matrices + SI NIST dipoles",
+      "summary": {
+        "max_abs_emission": [
+          1.8276559557687325e-11,
+          5.594018686604158e-12,
+          3.0814879110195774e-33,
+          7.35836532190859e-14
+        ],
+        "max_abs_eta_abs": [
+          0.6260671395131907,
+          0.02121964475456939,
+          0.0,
+          0.002150655477148433
+        ],
+        "max_abs_eta_net": [
+          0.626008651489326,
+          0.021237546540162668,
+          0.0,
+          0.0021504200193974803
+        ],
+        "max_abs_rho_net": [
+          0.02274738201389549,
+          6.462348535570529e-27,
+          0.002036340597610065
+        ],
+        "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+        "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+      },
+      "diagnostics": {
+        "method": "field-dressed eigenbasis transformation + direct density-matrix dipole response sums; line profiles from LineProfileSpec",
+        "density_matrix_trace_total": 0.9999999999999999,
+        "density_matrix_hermiticity_error_lower": 0.0,
+        "density_matrix_hermiticity_error_upper": 0.0,
+        "number_of_frequency_points": 41,
+        "number_of_field_dressed_lower_states": 3,
+        "number_of_field_dressed_upper_states": 9,
+        "number_of_emission_pair_terms": 45,
+        "number_of_absorption_pair_terms": 19,
+        "number_of_stimulated_emission_pair_terms": 45,
+        "upper_field_dressed_spontaneous_decay_rates_s-1": [
+          10215992.249604022,
+          10215996.243109506,
+          10215996.006526586,
+          10216000.157733578,
+          10215999.86668507,
+          10215999.975585239,
+          10216003.993507482,
+          10216003.756860308,
+          10216007.75039989
+        ],
+        "upper_decay_rate_range_s-1": [
+          10215992.249604022,
+          10216007.75039989
+        ],
+        "dipole_scales_C_m_by_J": {
+          "J=0": 2.1462735965014598e-29,
+          "J=1": 2.1466181566626935e-29,
+          "J=2": 2.1466448158111945e-29
+        },
+        "coherence_profile_approximation": "Off-diagonal field-dressed coherence pairs use a line profile centered at the mean of the two transition frequencies and the mean upper decay rate (explicit complete-redistribution multi-term approximation).",
+        "coherence_weight_threshold": 1e-18,
+        "max_pair_rest_frequency_split_hz": 31908954005.375,
+        "dipole_matrix_element_convention": "D_{alpha beta,i} = <upper alpha| d_i |lower beta> in observer sky basis; emission coherency uses D^* emitted-field amplitude; absorption response uses D.",
+        "emission_units": "W m^-3 Hz^-1 sr^-1",
+        "eta_units": "m^-1",
+        "rho_units": "m^-1",
+        "absorption_meets_stimulated_emission": "eta_net = eta_abs - eta_stim; rho_net = rho_abs - rho_stim",
+        "propagation_matrix_convention": "EQ-065 / radiative_transfer.build_propagation_matrix",
+        "profile_rest_frequency_spread_note": "Pair prefactors are evaluated at the pair mean rest frequency; off-diagonal coherence pairs use the mean-frequency profile approximation documented above."
+      },
+      "warnings": []
+    },
+    "propagation_and_stokes_transfer": {
+      "propagation_matrix_units": "m^-1",
+      "transfer_method": "exact augmented 5x5 matrix exponential (EQ-066a)",
+      "transfer_summary": {
+        "frequency_count": 41,
+        "method": "exact augmented 5x5 matrix exponential (scipy.linalg.expm) per frequency",
+        "matrix_exponential_converged": true,
+        "max_eta_I_optical_depth": 0.5,
+        "max_frobenius_K_L": 1.0002988693551225,
+        "note": "Homogeneous single layer only; no continuum, scattering phase matrix or planetary/transit geometry is included.",
+        "length_m_values_count": 41,
+        "length_m_first": 0.7987110063262847,
+        "length_m_last": 0.7987110063262847
+      },
+      "stokes_convention": {
+        "stokes_order": [
+          "I",
+          "Q",
+          "U",
+          "V"
+        ],
+        "stokes_definition": "EQ-063a: I=|Ex|^2+|Ey|^2, Q=|Ex|^2-|Ey|^2, U=2 Re(Ex Ey*), V=2 Im(Ex Ey*)",
+        "time_dependence": "exp(-i omega t)",
+        "observer_basis": "right-handed sky frame: z = propagation direction k toward observer, x = projected reference/north direction, y = k x x, so e_x x e_y = k",
+        "sign_notes": "Q>0 linear parallel e_x; U>0 at +45 deg from e_x toward e_y; V>0 pure state E_y=-i E_x. No RCP/LCP label is attached.",
+        "transfer_equation": "dS/ds = -K S + j, s increasing toward observer",
+        "propagation_matrix_pattern": [
+          [
+            "eta_I",
+            "eta_Q",
+            "eta_U",
+            "eta_V"
+          ],
+          [
+            "eta_Q",
+            "eta_I",
+            "rho_V",
+            "-rho_U"
+          ],
+          [
+            "eta_U",
+            "-rho_V",
+            "eta_I",
+            "rho_Q"
+          ],
+          [
+            "eta_V",
+            "rho_U",
+            "-rho_Q",
+            "eta_I"
+          ]
+        ],
+        "unit_note": "eta and rho have identical inverse-length units; j has intensity per length; boundary and emergent Stokes share intensity units.",
+        "same_convention_everywhere": "Internal atomic line coefficients, slab transfer and our synthesis output all use this convention. HAZEL outputs are not silently mapped; any comparison explicitly labels backend and frame/basis status."
+      },
+      "output_stokes_units": "W m^-2 Hz^-1 sr^-1",
+      "output_normalization": "physical"
+    },
+    "hazel_reference_backend": {
+      "used_in_this_calculation": false,
+      "reference_backend": {
+        "name": "HAZEL 2.0 (aasensio/hazel2)",
+        "software_version": "1.1.0",
+        "source_commit": "1638c35f2844ae26e95d51c3a18aeab7bc1c65d8",
+        "license": "MIT",
+        "integration_mode": "replaceable read-only reference backend in isolated WSL2 venv",
+        "source_modified": false
+      },
+      "role": "replaceable read-only independent solar/HAZEL benchmark, never required for our workflow"
+    },
+    "validation_and_diagnostics": {
+      "standardized_output_validation": {
+        "ok": true,
+        "checks": {
+          "execution_status_present": true,
+          "stokes_columns": true,
+          "wavelength_numeric": true,
+          "n_points_at_least_two": true,
+          "shapes_match": true,
+          "wavelength_monotonic": true,
+          "wavelength_finite": true,
+          "stokes_finite": true,
+          "units_recorded": true
+        },
+        "issues": []
+      },
+      "warnings": [
+        "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+        "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+        "Weak-field linear Zeeman approximation is NOT valid at this field (B=50 G, mixing=3.144e-04, shift deviation fraction=5.064e-03); only the exact field-dressed components are normative.",
+        "Exact H_B is within each LS term only; inter-term/configurations mixing is neglected in M2-A (higher-term/inter-term boundary not quantifiable from the two-term atomic model) and 3He hyperfine structure is omitted.",
+        "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+        "Synthetic fixture note: integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+      ]
+    }
+  },
+  "synthesis_result": {
+    "schema_version": "1.0",
+    "backend": {
+      "identifier": "atomic_physics_engine.polarized_synthesis",
+      "implementation": "native_implementation",
+      "framework": "atomic_physics_engine",
+      "software_version": "1.0.0",
+      "hazel_used": false,
+      "description": "Independent pure Python/NumPy/SciPy polarized synthesis: density-matrix/magnetic solver full Hermitian M2-A SEE + field-dressed polarized line coefficients + EQ-065 homogeneous slab matrix-exponential transfer"
+    },
+    "atomic_model": {
+      "identifier": "he_i_10830_m2a_nist",
+      "mode": "M2-A",
+      "system_id": "HeI_10830_M2A_full_multiterm",
+      "model_file": "data/he_i_10830_atomic_model.json",
+      "model_sha256": "9d9072790677213d33d3d4af298d07f9cfcfad897fdcef85afe53398991bfdf0",
+      "summary": {
+        "system_id": "HeI_10830_M2A_full_multiterm",
+        "model_id": "he_i_10830_m2a_nist",
+        "mode": "M2-A",
+        "model_source_path": "data/he_i_10830_atomic_model.json",
+        "terms": {
+          "lower": {
+            "label": "2^3S",
+            "L": 0.0,
+            "S": 1.0,
+            "J_values": [
+              1.0
+            ]
+          },
+          "upper": {
+            "label": "2^3P",
+            "L": 1.0,
+            "S": 1.0,
+            "J_values": [
+              0.0,
+              1.0,
+              2.0
+            ]
+          }
+        },
+        "n_lower_states": 3,
+        "n_upper_states": 9,
+        "transitions": [
+          {
+            "transition_id": "HeI_10830_J1_J0",
+            "lower_level_id": "HeI_1s2s_23S_J1",
+            "upper_level_id": "HeI_1s2p_23P_J0",
+            "lower_J": 1.0,
+            "upper_J": 0.0,
+            "wavelength_vac_nm": 1083.205748169953,
+            "wavelength_air_nm": 1082.9090955008473,
+            "frequency_Hz": 276764094454646.94,
+            "A_ul_s": 10216000.0,
+            "f_lu": 0.059902,
+            "reduced_dipole_C_m": 2.14627359650146e-29,
+            "g_lower": 3.0,
+            "g_upper": 1.0,
+            "lande_g_lower_LS_estimate": 2.0,
+            "lande_g_upper_LS_estimate": 0.0
+          },
+          {
+            "transition_id": "HeI_10830_J1_J1",
+            "lower_level_id": "HeI_1s2s_23S_J1",
+            "upper_level_id": "HeI_1s2p_23P_J1",
+            "lower_J": 1.0,
+            "upper_J": 1.0,
+            "wavelength_vac_nm": 1083.3216760698845,
+            "wavelength_air_nm": 1083.0249919590178,
+            "frequency_Hz": 276734477502036.38,
+            "A_ul_s": 10216000.0,
+            "f_lu": 0.17974,
+            "reduced_dipole_C_m": 3.718051711789633e-29,
+            "g_lower": 3.0,
+            "g_upper": 3.0,
+            "lande_g_lower_LS_estimate": 2.0,
+            "lande_g_upper_LS_estimate": 1.5
+          },
+          {
+            "transition_id": "HeI_10830_J1_J2",
+            "lower_level_id": "HeI_1s2s_23S_J1",
+            "upper_level_id": "HeI_1s2p_23P_J2",
+            "lower_J": 1.0,
+            "upper_J": 2.0,
+            "wavelength_vac_nm": 1083.3306453913915,
+            "wavelength_air_nm": 1083.0339588478796,
+            "frequency_Hz": 276732186323186.2,
+            "A_ul_s": 10216000.0,
+            "f_lu": 0.29958,
+            "reduced_dipole_C_m": 4.800043731701346e-29,
+            "g_lower": 3.0,
+            "g_upper": 5.0,
+            "lande_g_lower_LS_estimate": 2.0,
+            "lande_g_upper_LS_estimate": 1.5
+          }
+        ],
+        "upper_fine_structure_relative_cm": {
+          "0.0": 0.0,
+          "1.0": -0.9879152000066824,
+          "2.0": -1.0643407000170555
+        },
+        "collision_model": "none",
+        "missing_parameter_count": 13,
+        "missing_parameter_names": [
+          "AT_HeI_10830_A_uncertainty",
+          "AT_HeI_10830_f_uncertainty",
+          "AT_HeI_10830_observed_wavelength",
+          "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+          "AT_measured_lande_g_HeI_2S3_2P3",
+          "COL_He2S3_H_spin_exchange_rate",
+          "COL_collisional_alignment_transfer_matrix",
+          "COL_electron_impact_state_to_state_M_rates",
+          "COL_neutral_pressure_broadening_damping",
+          "COL_other_ionization_excitation_cascade_rates",
+          "COL_photoionization_He2S3_2P3_cross_section_table",
+          "COL_radiative_recombination_He_to_2S3_2P3_table",
+          "COL_rank_dependent_depolarization_2S3_2P3"
+        ],
+        "g_L": 1.0,
+        "g_S": 2.0,
+        "lande_g_origin": "DERIVED LS-coupling estimates (g_L=1,g_S=2); not measured",
+        "model_validation_ok": true,
+        "model_baseline_ready": true
+      }
+    },
+    "wavelength": {
+      "unit": "nm",
+      "frame": "vacuum",
+      "values": [
+        1082.6,
+        1082.62,
+        1082.6399999999999,
+        1082.6599999999999,
+        1082.6799999999998,
+        1082.6999999999998,
+        1082.72,
+        1082.74,
+        1082.76,
+        1082.78,
+        1082.8,
+        1082.82,
+        1082.84,
+        1082.86,
+        1082.8799999999999,
+        1082.9,
+        1082.92,
+        1082.94,
+        1082.96,
+        1082.98,
+        1083.0,
+        1083.02,
+        1083.04,
+        1083.06,
+        1083.08,
+        1083.1,
+        1083.1200000000001,
+        1083.14,
+        1083.16,
+        1083.18,
+        1083.2,
+        1083.22,
+        1083.24,
+        1083.26,
+        1083.28,
+        1083.3000000000002,
+        1083.3200000000002,
+        1083.3400000000001,
+        1083.3600000000001,
+        1083.38,
+        1083.4
+      ],
+      "vacuum_values_nm": [
+        1082.6,
+        1082.62,
+        1082.6399999999999,
+        1082.6599999999999,
+        1082.6799999999998,
+        1082.6999999999998,
+        1082.72,
+        1082.74,
+        1082.76,
+        1082.78,
+        1082.8,
+        1082.82,
+        1082.84,
+        1082.86,
+        1082.8799999999999,
+        1082.9,
+        1082.92,
+        1082.94,
+        1082.96,
+        1082.98,
+        1083.0,
+        1083.02,
+        1083.04,
+        1083.06,
+        1083.08,
+        1083.1,
+        1083.1200000000001,
+        1083.14,
+        1083.16,
+        1083.18,
+        1083.2,
+        1083.22,
+        1083.24,
+        1083.26,
+        1083.28,
+        1083.3000000000002,
+        1083.3200000000002,
+        1083.3400000000001,
+        1083.3600000000001,
+        1083.38,
+        1083.4
+      ],
+      "grid": {
+        "start_nm": 1082.6,
+        "stop_nm": 1083.4,
+        "n_points": 41,
+        "frame": "vacuum"
+      }
+    },
+    "stokes": {
+      "columns": [
+        "I",
+        "Q",
+        "U",
+        "V"
+      ],
+      "units": "W m^-2 Hz^-1 sr^-1",
+      "normalization": "physical specific intensity in W m^-2 Hz^-1 sr^-1; line-only homogeneous slab",
+      "normalization_mode": "physical",
+      "reference_convention": "EQ-063a in the observer frame built from line_of_sight_world and north_hint_world: z=propagation toward observer, x=projected north, y=k x x, x cross y = k; no RCP/LCP label ambiguity; V>0 pure state E_y=-i E_x.",
+      "eq_063a_sign_basis_mapped": true,
+      "values": {
+        "I": [
+          9.999999126197282e-10,
+          9.99999907416143e-10,
+          9.999999017298438e-10,
+          9.99999895498638e-10,
+          9.999998886498677e-10,
+          9.99999881098192e-10,
+          9.999998727427941e-10,
+          9.999998634638307e-10,
+          9.999998531178729e-10,
+          9.99999841531992e-10,
+          9.999998284959972e-10,
+          9.99999813752111e-10,
+          9.999997969810428e-10,
+          9.9999977778289e-10,
+          9.999997556504492e-10,
+          9.999997299311268e-10,
+          9.999996997711803e-10,
+          9.999996640316444e-10,
+          9.999996211568963e-10,
+          9.999995689596618e-10,
+          9.9999950423924e-10,
+          9.999994214883936e-10,
+          9.999992874206714e-10,
+          9.999984204574576e-10,
+          9.999855380535065e-10,
+          9.998411802921912e-10,
+          9.987913736388357e-10,
+          9.93966767872644e-10,
+          9.804013472539476e-10,
+          9.585877292982865e-10,
+          9.4254607631641e-10,
+          9.462715074895594e-10,
+          9.591246389912587e-10,
+          9.418811742999875e-10,
+          8.532540520387645e-10,
+          7.137307252580296e-10,
+          6.181334974111747e-10,
+          6.347248129510859e-10,
+          7.528561264411267e-10,
+          8.898365935493199e-10,
+          9.689490417520462e-10
+        ],
+        "Q": [
+          3.268962292660228e-19,
+          3.8722195536000727e-19,
+          4.576612040677776e-19,
+          5.402054218609597e-19,
+          6.373168792912334e-19,
+          7.520616011149911e-19,
+          8.882867031631389e-19,
+          1.050859539171987e-18,
+          1.2459940073117788e-18,
+          1.481701518259689e-18,
+          1.7684230556645663e-18,
+          2.1199288484820252e-18,
+          2.5546210888772685e-18,
+          3.097456668496655e-18,
+          3.782846723818592e-18,
+          4.6591373600837706e-18,
+          5.795730840356948e-18,
+          7.294779391721825e-18,
+          9.311147587610765e-18,
+          1.2088162999276395e-17,
+          1.6028079639861158e-17,
+          2.1995186949541785e-17,
+          3.8226081941459544e-17,
+          2.5035144786940956e-16,
+          3.748081188777988e-15,
+          4.323767442487075e-14,
+          3.303623675102927e-13,
+          1.645982288966594e-12,
+          5.312307269051128e-12,
+          1.1104834229830611e-11,
+          1.5251144833475454e-11,
+          1.3905790743967938e-11,
+          7.813460815349856e-12,
+          3.0200176174659773e-13,
+          -7.130178566349634e-12,
+          -1.2646717559720433e-11,
+          -1.3894402388241935e-11,
+          -1.1464860478276553e-11,
+          -6.890696508646059e-12,
+          -2.6271717568000614e-12,
+          -5.902822180388069e-13
+        ],
+        "U": [
+          -5.362353791868334e-25,
+          -5.896239398722495e-25,
+          -6.492400025419569e-25,
+          -7.158184310743538e-25,
+          -7.901416365441477e-25,
+          -8.730151127880718e-25,
+          -9.652223864729484e-25,
+          -1.0674471702028484e-24,
+          -1.180143758740671e-24,
+          -1.3033264150093861e-24,
+          -1.4362331032932891e-24,
+          -1.5767968298156158e-24,
+          -1.720828817463205e-24,
+          -1.8607879315780646e-24,
+          -1.984008657669531e-24,
+          -2.0703859410410205e-24,
+          -2.0900985086222375e-24,
+          -2.0040639483213286e-24,
+          -1.7770631137714993e-24,
+          -1.440757734517434e-24,
+          -1.5537301063133909e-24,
+          -1.897547300039658e-23,
+          -7.29358743067984e-22,
+          -2.1090025544411132e-20,
+          -4.0517967162902066e-19,
+          -5.113056986977554e-18,
+          -4.229765465704942e-17,
+          -2.296850811765409e-16,
+          -8.238509464797936e-16,
+          -1.9531057680329247e-15,
+          -3.0001917885927597e-15,
+          -2.8375729899445746e-15,
+          -1.0972377702910239e-15,
+          1.8308122613445198e-15,
+          5.424427212947341e-15,
+          9.216279628568768e-15,
+          1.1712696219019927e-14,
+          9.947560491057039e-15,
+          5.2424454345887746e-15,
+          1.826042759052284e-15,
+          4.584959759858612e-16
+        ],
+        "V": [
+          1.688519913932417e-20,
+          1.8381372211203157e-20,
+          2.0062936634789882e-20,
+          2.196022807729828e-20,
+          2.410992680022961e-20,
+          2.6556720365625646e-20,
+          2.935550506147836e-20,
+          3.2574339508828997e-20,
+          3.6298466278953234e-20,
+          4.0635878491707185e-20,
+          4.572516830032841e-20,
+          5.1746824896493083e-20,
+          5.89398850788681e-20,
+          6.762713764763185e-20,
+          7.82544621586375e-20,
+          9.145443230147927e-20,
+          1.0815344849821719e-19,
+          1.2976107407762132e-19,
+          1.5852443618073931e-19,
+          1.9824697706268014e-19,
+          2.565020338668937e-19,
+          3.848764442470894e-19,
+          1.971662553875665e-18,
+          3.581244489810277e-17,
+          5.313622614101063e-16,
+          5.05651570860411e-15,
+          2.9782562073428366e-14,
+          1.0387477756153136e-13,
+          1.91243143456635e-13,
+          9.869401136900909e-14,
+          -2.76058662600508e-13,
+          -6.131565204182583e-13,
+          -4.803897738183649e-13,
+          1.823547206047923e-13,
+          9.787798458739683e-13,
+          1.168365736500403e-12,
+          5.547176786311084e-13,
+          -3.1971280932677307e-13,
+          -8.708048226377875e-13,
+          -7.317458413801342e-13,
+          -3.0606316469798334e-13
+        ]
+      },
+      "summary": {
+        "n_points": 41,
+        "wavelength_nm": {
+          "min": 1082.6,
+          "max": 1083.4,
+          "step": 0.01999999999998181
+        },
+        "I": {
+          "min": 6.181334974111747e-10,
+          "max": 9.999999126197282e-10,
+          "max_abs": 9.999999126197282e-10,
+          "mean": 9.549481680706302e-10,
+          "rms": 9.59878495103991e-10
+        },
+        "Q": {
+          "min": -1.3894402388241935e-11,
+          "max": 1.5251144833475454e-11,
+          "max_abs": 1.5251144833475454e-11,
+          "mean": 1.1437742211577098e-14,
+          "rms": 5.480512171550328e-12
+        },
+        "U": {
+          "min": -3.0001917885927597e-15,
+          "max": 1.1712696219019927e-14,
+          "max_abs": 1.1712696219019927e-14,
+          "mean": 8.699823873216222e-16,
+          "rms": 3.1533567741067328e-15
+        },
+        "V": {
+          "min": -8.708048226377875e-13,
+          "max": 1.168365736500403e-12,
+          "max_abs": 1.168365736500403e-12,
+          "mean": -6.938818538989521e-15,
+          "rms": 3.4551687310062023e-13
+        }
+      }
+    },
+    "input_configuration": {
+      "radiation_field": {
+        "label": "synthetic_collimated_beam",
+        "description": {
+          "label": "synthetic_collimated_beam",
+          "frame": "world",
+          "n_directional_components": 1,
+          "n_isotropic_backgrounds": 0,
+          "total_directional_solid_angle_sr": 0.12566370614359174,
+          "directional_dilution_sum": 0.01,
+          "has_precomputed_tensor_table": false,
+          "provenance": {
+            "model": "single_unpolarized_beam",
+            "beam_solid_angle_sr": 0.12566370614359174,
+            "beam_dilution": 0.01,
+            "radiation_input_explicit": true,
+            "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+          },
+          "quadrature_metadata": {}
+        },
+        "provenance": {
+          "model": "single_unpolarized_beam",
+          "beam_solid_angle_sr": 0.12566370614359174,
+          "beam_dilution": 0.01,
+          "radiation_input_explicit": true,
+          "source": "integrated workflow synthetic fixture; explicit user-supplied unpolarized radiation field"
+        }
+      },
+      "magnetic_field": {
+        "vector_input_frame_T": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "input_frame_name": "world",
+        "input_frame_axes_columns_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "vector_world_T": [
+          0.0,
+          0.0,
+          0.005
+        ],
+        "magnitude_T": 0.005,
+        "magnitude_G": 50.0,
+        "inclination_rad": 0.0,
+        "inclination_deg": 0.0,
+        "azimuth_rad": 0.0,
+        "azimuth_deg": 0.0,
+        "unit_vector_input_frame": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+        "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+        "magnetic_quantization_frame_name": "magnetic",
+        "magnetic_quantization_frame_axes_columns_world": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "collision_configuration": {
+        "collision_model": "none",
+        "model_id": "none",
+        "active_process_count": 0,
+        "processes": [],
+        "elastic_records": [],
+        "missing_required_processes": [
+          "rank_resolved_depolarization_lower_K1",
+          "rank_resolved_depolarization_lower_K2",
+          "rank_resolved_depolarization_upper_K1",
+          "rank_resolved_depolarization_upper_K2",
+          "inelastic_excitation_deexcitation_lower_upper",
+          "collisional_alignment_transfer_matrix",
+          "elastic_neutral_pressure_broadening",
+          "He2S3_H_spin_exchange_rate",
+          "photoionization_He2S3_2P3_table",
+          "radiative_recombination_table"
+        ],
+        "policy": "No collisional operator is active. Missing collision rates are explicitly recorded and are not replaced by invented zeros as a physical claim.",
+        "scientific_limitation": "Collision-free two-term model; not validated for high-density atmospheres where depolarizing/inelastic collisions matter."
+      },
+      "wavelength_grid": {
+        "values_nm": [
+          1082.6,
+          1082.62,
+          1082.6399999999999,
+          1082.6599999999999,
+          1082.6799999999998,
+          1082.6999999999998,
+          1082.72,
+          1082.74,
+          1082.76,
+          1082.78,
+          1082.8,
+          1082.82,
+          1082.84,
+          1082.86,
+          1082.8799999999999,
+          1082.9,
+          1082.92,
+          1082.94,
+          1082.96,
+          1082.98,
+          1083.0,
+          1083.02,
+          1083.04,
+          1083.06,
+          1083.08,
+          1083.1,
+          1083.1200000000001,
+          1083.14,
+          1083.16,
+          1083.18,
+          1083.2,
+          1083.22,
+          1083.24,
+          1083.26,
+          1083.28,
+          1083.3000000000002,
+          1083.3200000000002,
+          1083.3400000000001,
+          1083.3600000000001,
+          1083.38,
+          1083.4
+        ],
+        "frame": "vacuum",
+        "n_points": 41,
+        "min_nm": 1082.6,
+        "max_nm": 1083.4,
+        "step_nm": 0.01999999999998181
+      },
+      "line_profile": {
+        "profile_type": "voigt",
+        "doppler_width_velocity_m_s": 12000.0,
+        "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+        "temperature_K": null,
+        "atomic_mass_kg": null,
+        "microturbulent_velocity_m_s": 0.0,
+        "doppler_width_from_thermal_plus_microturbulent": false,
+        "bulk_velocity_m_s": 0.0,
+        "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+        "relativistic_doppler": false,
+        "include_natural_broadening": true,
+        "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+        "lower_natural_rate_s_inv": 0.0,
+        "extra_lorentz_hwhm_hz": 0.0,
+        "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+        "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+      },
+      "slab": {
+        "mode": "optical_depth_tau",
+        "number_density_m3": 1e+16,
+        "length_m": null,
+        "optical_depth_tau": 0.5,
+        "optical_depth_reference": "max_eta_I",
+        "note": "Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I)."
+      },
+      "derived_slab_length_m": 0.7987110063262847,
+      "slab_geometry_note": "derived length_m = optical_depth_tau / max_nu(eta_net_I) (relative optical-depth scaling matching HAZEL tau convention)",
+      "boundary_stokes_input": [
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1e-09,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "boundary_units": "W m^-2 Hz^-1 sr^-1",
+      "line_of_sight_world": [
+        0.8660254037844386,
+        0.0,
+        0.5
+      ],
+      "north_hint_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "output_normalization": "physical",
+      "see_settings": {
+        "radiation_coupling_mode": "flat_multiplet",
+        "reference_frequency_hz": null,
+        "include_stimulated_emission": true,
+        "collision_model": "none",
+        "condition_number_limit": 1000000000000.0,
+        "residual_tolerance": 1e-08,
+        "trace_tolerance": 1e-09,
+        "positivity_tolerance": 1e-10
+      },
+      "synthetic_fixture_note": "integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+    },
+    "provenance": {
+      "calculation_date": "2026-12-24",
+      "backend_identifier": "atomic_physics_engine.polarized_synthesis",
+      "implementation": "our implementation (atomic_physics_engine)",
+      "software_version": "1.0.0",
+      "polarized_line_schema_version": "1.0",
+      "atomic_model_file": "data/he_i_10830_atomic_model.json",
+      "atomic_model_sha256": "9d9072790677213d33d3d4af298d07f9cfcfad897fdcef85afe53398991bfdf0",
+      "atomic_model_relation": "NIST two-term M2-A model, unmodified",
+      "radiation_field_input": "explicit user-supplied unpolarized RadiationField; no solar/Allen default",
+      "hazel_used_for_this_result": false,
+      "precomputed_magnetic_result_reused": true,
+      "provenance_extra": {
+        "engine_version": "1.0.0",
+        "engine_workflow_schema_version": "1.0",
+        "calculation_id": "end_to_end_he_i_10830",
+        "configuration_sha256": "c215db237054f3c389752540627e637060e36da7f57614ce0d30cb7d4b556dcd",
+        "execution_environment": {
+          "python_version": "3.13.15",
+          "python_implementation": "CPython",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "machine": "AMD64",
+          "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+          "numeric_library_versions": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "h5py": "3.16.0"
+          },
+          "operating_environment": "local Windows project .venv (no cloud/GPU configured)"
+        },
+        "input_origin": "explicit configuration; generated computational result not an observation"
+      },
+      "source_modifications": "none (ExoData/frozen snapshot/HAZEL source/Windows .venv untouched)",
+      "deterministic_reproduction": "fixed inputs, frequency grid and static date; no timestamps in saved output"
+    },
+    "warnings": [
+      "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+      "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+      "Weak-field linear Zeeman approximation is NOT valid at this field (B=50 G, mixing=3.144e-04, shift deviation fraction=5.064e-03); only the exact field-dressed components are normative.",
+      "Exact H_B is within each LS term only; inter-term/configurations mixing is neglected in M2-A (higher-term/inter-term boundary not quantifiable from the two-term atomic model) and 3He hyperfine structure is omitted.",
+      "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+      "Synthetic fixture note: integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+    ],
+    "execution": {
+      "status": "success",
+      "calculation_date": "2026-12-24",
+      "method": "density-matrix/magnetic solver full Hermitian SEE + field-dressed polarized line coefficients + exact augmented 5x5 matrix exponential slab transfer",
+      "converged": true,
+      "deterministic": true
+    },
+    "validation": {
+      "ok": true,
+      "checks": {
+        "execution_status_present": true,
+        "stokes_columns": true,
+        "wavelength_numeric": true,
+        "n_points_at_least_two": true,
+        "shapes_match": true,
+        "wavelength_monotonic": true,
+        "wavelength_finite": true,
+        "stokes_finite": true,
+        "units_recorded": true
+      },
+      "issues": []
+    },
+    "diagnostics": {
+      "combined_magnetic_solver": {
+        "magnetic_field": {
+          "vector_input_frame_T": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "input_frame_name": "world",
+          "input_frame_axes_columns_world": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "vector_world_T": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "magnitude_T": 0.005,
+          "magnitude_G": 50.0,
+          "inclination_rad": 0.0,
+          "inclination_deg": 0.0,
+          "azimuth_rad": 0.0,
+          "azimuth_deg": 0.0,
+          "unit_vector_input_frame": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "inclination_azimuth_reference": "Spherical polar angle theta from +z of input frame and azimuth phi=atan2(By,Bx) in that frame",
+          "zero_field_angle_convention": "For B=0 inclination/azimuth are undefined (recorded as null)",
+          "magnetic_quantization_frame_name": "magnetic",
+          "magnetic_quantization_frame_axes_columns_world": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "solver_diagnostics": {
+          "schema_version": "1.0",
+          "method": "direct dense LU (numpy.linalg.solve) on real Hermitian coordinates",
+          "linear_system_dimension": 90,
+          "lower_block_dimension": 3,
+          "upper_block_dimension": 9,
+          "operator_max_abs_s_inv": 201803817780.0509,
+          "rate_scale_s_inv": 201803817780.0509,
+          "trace_row_replaced": 0,
+          "condition_number": 1410315216.7908795,
+          "singular_value_max": 3.4641016159700264,
+          "singular_value_min": 2.456260540003576e-09,
+          "rank_estimate": 90,
+          "nullity_estimate": 0,
+          "rank_tolerance": 6.922665672644043e-14,
+          "matrix_scaling": "L / max_abs(L) with trace row set to unit trace coefficients",
+          "settings": {
+            "radiation_coupling_mode": "flat_multiplet",
+            "reference_frequency_hz": null,
+            "include_stimulated_emission": true,
+            "collision_model": "none",
+            "condition_number_limit": 1000000000000.0,
+            "residual_tolerance": 1e-08,
+            "trace_tolerance": 1e-09,
+            "positivity_tolerance": 1e-10
+          },
+          "convergence": {
+            "iterative": false,
+            "linear_solve": true,
+            "tolerance_basis": "direct solve; residual/condition/trace/positivity checks"
+          },
+          "singular_values_summary": {
+            "count": 90,
+            "first_10": [
+              3.4641016159700264,
+              1.0000034339780257,
+              1.0000034339780255,
+              0.9967517575190797,
+              0.9967517575190792,
+              0.9934889927951118,
+              0.9934889909945905,
+              0.9902151368599003,
+              0.9902151368599003,
+              0.986930192659653
+            ],
+            "last_10": [
+              6.390744849898265e-05,
+              5.062898679078959e-05,
+              5.062848549240845e-05,
+              5.0628370923331414e-05,
+              5.061903321190242e-05,
+              5.061544441832432e-05,
+              5.061542267705647e-05,
+              3.6406512558178514e-05,
+              6.303375445252435e-09,
+              2.456260540003576e-09
+            ]
+          },
+          "residual_scaled_inf": 1.3234889800848443e-23,
+          "linear_residual_inf_s_inv": 1.1368683772161603e-12,
+          "relative_linear_residual": 5.633532555143485e-24,
+          "trace_lower": 0.9997001267619843,
+          "trace_upper": 0.0002998732380156614,
+          "trace_total": 0.9999999999999999,
+          "trace_error": 1.1102230246251565e-16,
+          "hermiticity_error_lower": 0.0,
+          "hermiticity_error_upper": 0.0,
+          "min_eigenvalue_lower": 0.1819827386634664,
+          "min_eigenvalue_upper": 1.3230942515493486e-05,
+          "min_eigenvalue_global": 1.3230942515493486e-05,
+          "max_eigenvalue_lower": 0.41141663646511833,
+          "max_eigenvalue_upper": 6.170323998377016e-05,
+          "positivity_ok": true,
+          "physical_checks_ok": true,
+          "physical_check_failures": [],
+          "tensor_hermiticity_error": 0.0
+        },
+        "hanle_response_summary": {
+          "lower_alignment_K2_norm": 0.1852434418672109,
+          "lower_alignment_K2_depolarization_ratio": 0.9985541350770455,
+          "lower_alignment_plane_rotation_Q2": {
+            "available": false,
+            "reason": "Q component vanishes at B or at zero-field reference",
+            "abs_B": 0.0,
+            "abs_zero": 0.0
+          },
+          "regimes": {
+            "lower_K2_Q2": {
+              "regime": "saturated",
+              "field_T": 0.005,
+              "field_G": 50.0,
+              "critical_field_T": 8.712659944205916e-09,
+              "critical_field_G": 8.712659944205916e-05,
+              "ratio_B_over_BH": 573877.556569288,
+              "analytic_EQ043_modulus": 1.7425319888385377e-06,
+              "analytic_EQ043_phase_rad": -1.5707945842629079,
+              "analytic_EQ044_linear_rotation_rad": -0.7853972921314539,
+              "thresholds": {
+                "weak_ratio": 0.1,
+                "saturated_ratio": 10.0,
+                "note": "explicit reporting convention, not a sharp physical boundary"
+              }
+            },
+            "upper_K2_Q2": {
+              "J=1": {
+                "regime": "saturated",
+                "field_T": 0.005,
+                "field_G": 50.0,
+                "critical_field_T": 3.872293147822153e-05,
+                "critical_field_G": 0.3872293147822153,
+                "ratio_B_over_BH": 129.12245558712647,
+                "analytic_EQ043_modulus": 0.007744354051304322,
+                "analytic_EQ043_phase_rad": -1.5630518953302053,
+                "analytic_EQ044_linear_rotation_rad": -0.7815259476651026,
+                "thresholds": {
+                  "weak_ratio": 0.1,
+                  "saturated_ratio": 10.0,
+                  "note": "explicit reporting convention, not a sharp physical boundary"
+                }
+              },
+              "J=2": {
+                "regime": "saturated",
+                "field_T": 0.005,
+                "field_G": 50.0,
+                "critical_field_T": 3.872293147822153e-05,
+                "critical_field_G": 0.3872293147822153,
+                "ratio_B_over_BH": 129.12245558712647,
+                "analytic_EQ043_modulus": 0.007744354051304322,
+                "analytic_EQ043_phase_rad": -1.5630518953302053,
+                "analytic_EQ044_linear_rotation_rad": -0.7815259476651026,
+                "thresholds": {
+                  "weak_ratio": 0.1,
+                  "saturated_ratio": 10.0,
+                  "note": "explicit reporting convention, not a sharp physical boundary"
+                }
+              }
+            }
+          }
+        },
+        "double_counting_guard": {
+          "single_magnetic_hamiltonian_used": true,
+          "single_field_vector_used": true,
+          "hanle_contribution": "H_B enters the density-matrix SEE commutator -i/hbar[H_atom+H_B,rho] once; magnetic sublevel mixing and coherence precession act on the full density matrix and its response is reported in hanle_diagnostics.",
+          "zeeman_contribution": "Transition frequencies and dipole strengths use eigenvalues and eigenvectors of the same H_atom+H_B and the same CG dipole blocks; no additional Zeeman term is added to the SEE.",
+          "weak_field_formula_role": "Weak-field linear Zeeman frequencies are retained only as labelled diagnostic comparisons and never added to or substituted into the exact combined result.",
+          "no_isolated_hanle_factor_substitution": "The single-coherence EQ-043/EQ-044 formula is a diagnostic only; the normative Hanle response is the full SEE result."
+        },
+        "zeeman_result_included": true
+      },
+      "line_coefficients": {
+        "units": {
+          "emission": "W m^-3 Hz^-1 sr^-1",
+          "eta_abs": "m^-1",
+          "eta_stim": "m^-1",
+          "eta_net": "m^-1",
+          "rho_abs": "m^-1",
+          "rho_stim": "m^-1",
+          "rho_net": "m^-1"
+        },
+        "diagnostics": {
+          "method": "field-dressed eigenbasis transformation + direct density-matrix dipole response sums; line profiles from LineProfileSpec",
+          "density_matrix_trace_total": 0.9999999999999999,
+          "density_matrix_hermiticity_error_lower": 0.0,
+          "density_matrix_hermiticity_error_upper": 0.0,
+          "number_of_frequency_points": 41,
+          "number_of_field_dressed_lower_states": 3,
+          "number_of_field_dressed_upper_states": 9,
+          "number_of_emission_pair_terms": 45,
+          "number_of_absorption_pair_terms": 19,
+          "number_of_stimulated_emission_pair_terms": 45,
+          "upper_field_dressed_spontaneous_decay_rates_s-1": [
+            10215992.249604022,
+            10215996.243109506,
+            10215996.006526586,
+            10216000.157733578,
+            10215999.86668507,
+            10215999.975585239,
+            10216003.993507482,
+            10216003.756860308,
+            10216007.75039989
+          ],
+          "upper_decay_rate_range_s-1": [
+            10215992.249604022,
+            10216007.75039989
+          ],
+          "dipole_scales_C_m_by_J": {
+            "J=0": 2.1462735965014598e-29,
+            "J=1": 2.1466181566626935e-29,
+            "J=2": 2.1466448158111945e-29
+          },
+          "coherence_profile_approximation": "Off-diagonal field-dressed coherence pairs use a line profile centered at the mean of the two transition frequencies and the mean upper decay rate (explicit complete-redistribution multi-term approximation).",
+          "coherence_weight_threshold": 1e-18,
+          "max_pair_rest_frequency_split_hz": 31908954005.375,
+          "dipole_matrix_element_convention": "D_{alpha beta,i} = <upper alpha| d_i |lower beta> in observer sky basis; emission coherency uses D^* emitted-field amplitude; absorption response uses D.",
+          "emission_units": "W m^-3 Hz^-1 sr^-1",
+          "eta_units": "m^-1",
+          "rho_units": "m^-1",
+          "absorption_meets_stimulated_emission": "eta_net = eta_abs - eta_stim; rho_net = rho_abs - rho_stim",
+          "propagation_matrix_convention": "EQ-065 / radiative_transfer.build_propagation_matrix",
+          "profile_rest_frequency_spread_note": "Pair prefactors are evaluated at the pair mean rest frequency; off-diagonal coherence pairs use the mean-frequency profile approximation documented above."
+        },
+        "line_profile": {
+          "profile_type": "voigt",
+          "doppler_width_velocity_m_s": 12000.0,
+          "doppler_width_velocity_definition": "Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)",
+          "temperature_K": null,
+          "atomic_mass_kg": null,
+          "microturbulent_velocity_m_s": 0.0,
+          "doppler_width_from_thermal_plus_microturbulent": false,
+          "bulk_velocity_m_s": 0.0,
+          "bulk_velocity_convention": "positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)",
+          "relativistic_doppler": false,
+          "include_natural_broadening": true,
+          "natural_broadening_definition": "Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1",
+          "lower_natural_rate_s_inv": 0.0,
+          "extra_lorentz_hwhm_hz": 0.0,
+          "extra_lorentz_note": "Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.",
+          "normalization": "integral Re[profile(nu)] dnu = 1 in Hz"
+        },
+        "observer_frame": {
+          "name": "observer",
+          "axes_columns_world": [
+            [
+              -0.5000000000000002,
+              0.0,
+              0.8660254037844387
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            [
+              0.8660254037844386,
+              0.0,
+              0.5000000000000001
+            ]
+          ],
+          "z_axis_propagation_world": [
+            0.8660254037844387,
+            0.0,
+            0.5000000000000001
+          ],
+          "x_axis_sky_reference_world": [
+            -0.5000000000000002,
+            0.0,
+            0.8660254037844386
+          ],
+          "stokes_convention": "EQ-063a"
+        },
+        "quantization_frame": {
+          "name": "magnetic",
+          "axes_columns_world": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "summary": {
+          "max_abs_emission": [
+            1.8276559557687325e-11,
+            5.594018686604158e-12,
+            3.0814879110195774e-33,
+            7.35836532190859e-14
+          ],
+          "max_abs_eta_abs": [
+            0.6260671395131907,
+            0.02121964475456939,
+            0.0,
+            0.002150655477148433
+          ],
+          "max_abs_eta_net": [
+            0.626008651489326,
+            0.021237546540162668,
+            0.0,
+            0.0021504200193974803
+          ],
+          "max_abs_rho_net": [
+            0.02274738201389549,
+            6.462348535570529e-27,
+            0.002036340597610065
+          ],
+          "integral_emission_I_W_m-2_sr-1": -0.4299580341790251,
+          "max_abs_emission_over_eta_net_I": 2.919537855300544e-11
+        },
+        "warnings": []
+      },
+      "transfer": {
+        "frequency_count": 41,
+        "method": "exact augmented 5x5 matrix exponential (scipy.linalg.expm) per frequency",
+        "matrix_exponential_converged": true,
+        "max_eta_I_optical_depth": 0.5,
+        "max_frobenius_K_L": 1.0002988693551225,
+        "note": "Homogeneous single layer only; no continuum, scattering phase matrix or planetary/transit geometry is included.",
+        "length_m_values_count": 41,
+        "length_m_first": 0.7987110063262847,
+        "length_m_last": 0.7987110063262847
+      },
+      "transfer_units": {
+        "propagation_matrix": "m^-1",
+        "emission_per_length": "W m^-3 Hz^-1 sr^-1",
+        "emergent_stokes": "W m^-2 Hz^-1 sr^-1"
+      },
+      "normalization_factor": null,
+      "convergence": {
+        "see_linear_solve": true,
+        "see_physical_checks_ok": true,
+        "matrix_exponential_converged": true,
+        "stokes_finite": true,
+        "stokes_dimensions_valid": [
+          41,
+          4
+        ]
+      },
+      "stokes_convention": {
+        "stokes_order": [
+          "I",
+          "Q",
+          "U",
+          "V"
+        ],
+        "stokes_definition": "EQ-063a: I=|Ex|^2+|Ey|^2, Q=|Ex|^2-|Ey|^2, U=2 Re(Ex Ey*), V=2 Im(Ex Ey*)",
+        "time_dependence": "exp(-i omega t)",
+        "observer_basis": "right-handed sky frame: z = propagation direction k toward observer, x = projected reference/north direction, y = k x x, so e_x x e_y = k",
+        "sign_notes": "Q>0 linear parallel e_x; U>0 at +45 deg from e_x toward e_y; V>0 pure state E_y=-i E_x. No RCP/LCP label is attached.",
+        "transfer_equation": "dS/ds = -K S + j, s increasing toward observer",
+        "propagation_matrix_pattern": [
+          [
+            "eta_I",
+            "eta_Q",
+            "eta_U",
+            "eta_V"
+          ],
+          [
+            "eta_Q",
+            "eta_I",
+            "rho_V",
+            "-rho_U"
+          ],
+          [
+            "eta_U",
+            "-rho_V",
+            "eta_I",
+            "rho_Q"
+          ],
+          [
+            "eta_V",
+            "rho_U",
+            "-rho_Q",
+            "eta_I"
+          ]
+        ],
+        "unit_note": "eta and rho have identical inverse-length units; j has intensity per length; boundary and emergent Stokes share intensity units.",
+        "same_convention_everywhere": "Internal atomic line coefficients, slab transfer and our synthesis output all use this convention. HAZEL outputs are not silently mapped; any comparison explicitly labels backend and frame/basis status."
+      },
+      "missing_parameters": {
+        "collision_model": "none",
+        "missing_parameter_names": [
+          "AT_HeI_10830_A_uncertainty",
+          "AT_HeI_10830_f_uncertainty",
+          "AT_HeI_10830_observed_wavelength",
+          "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+          "AT_measured_lande_g_HeI_2S3_2P3",
+          "COL_He2S3_H_spin_exchange_rate",
+          "COL_collisional_alignment_transfer_matrix",
+          "COL_electron_impact_state_to_state_M_rates",
+          "COL_neutral_pressure_broadening_damping",
+          "COL_other_ionization_excitation_cascade_rates",
+          "COL_photoionization_He2S3_2P3_cross_section_table",
+          "COL_radiative_recombination_He_to_2S3_2P3_table",
+          "COL_rank_dependent_depolarization_2S3_2P3"
+        ],
+        "dependencies": {
+          "AT_HeI_10830_A_uncertainty": {
+            "used_in_this_calculation": true,
+            "substitution": "nominal NIST A_ul=1.0216e7 s^-1; no uncertainty interval",
+            "affected_quantities": [
+              "spontaneous/absorption rates",
+              "kappa coupling",
+              "alignment amplitude"
+            ]
+          },
+          "AT_HeI_10830_f_uncertainty": {
+            "used_in_this_calculation": true,
+            "substitution": "nominal NIST f_lu; used only for model cross-checks",
+            "affected_quantities": [
+              "radiative-rate normalization cross-check"
+            ]
+          },
+          "AT_HeI_10830_observed_wavelength": {
+            "used_in_this_calculation": false,
+            "substitution": "NIST Ritz vacuum wavelength; observed value not needed",
+            "affected_quantities": [
+              "wavelength provenance only"
+            ]
+          },
+          "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f": {
+            "used_in_this_calculation": false,
+            "substitution": "M2-B extended model not used; baseline M2-A only",
+            "affected_quantities": [
+              "extended five-term pumping (not part of baseline)"
+            ]
+          },
+          "AT_measured_lande_g_HeI_2S3_2P3": {
+            "used_in_this_calculation": true,
+            "substitution": "LS-coupling DERIVED g values (2.0; 0,1.5,1.5) from atomic model",
+            "affected_quantities": [
+              "H_B",
+              "Zeeman coherences",
+              "Hanle scales",
+              "Larmor precession"
+            ]
+          },
+          "COL_He2S3_H_spin_exchange_rate": {
+            "used_in_this_calculation": false,
+            "substitution": "collision_model='none' (zero collisional operator, explicitly flagged)",
+            "affected_quantities": [
+              "lower-level coherence relaxation",
+              "alignment amplitude"
+            ]
+          },
+          "COL_collisional_alignment_transfer_matrix": {
+            "used_in_this_calculation": false,
+            "substitution": "collision_model='none'",
+            "affected_quantities": [
+              "inter-level alignment transfer"
+            ]
+          },
+          "COL_electron_impact_state_to_state_M_rates": {
+            "used_in_this_calculation": false,
+            "substitution": "collision_model='none'",
+            "affected_quantities": [
+              "level/M-sublevel populations",
+              "alignment transfer"
+            ]
+          },
+          "COL_neutral_pressure_broadening_damping": {
+            "used_in_this_calculation": false,
+            "substitution": "not needed for zero-width atomic SEE; RT not implemented here",
+            "affected_quantities": [
+              "line profiles (future RT)"
+            ]
+          },
+          "COL_other_ionization_excitation_cascade_rates": {
+            "used_in_this_calculation": false,
+            "substitution": "omitted; closed two-term atom",
+            "affected_quantities": [
+              "population balance beyond 2^3S/2^3P"
+            ]
+          },
+          "COL_photoionization_He2S3_2P3_cross_section_table": {
+            "used_in_this_calculation": false,
+            "substitution": "closed two-term atom; no photoionization sink",
+            "affected_quantities": [
+              "absolute metastable population",
+              "external source/sink"
+            ]
+          },
+          "COL_radiative_recombination_He_to_2S3_2P3_table": {
+            "used_in_this_calculation": false,
+            "substitution": "closed two-term atom; no recombination source",
+            "affected_quantities": [
+              "absolute metastable population",
+              "level balance"
+            ]
+          },
+          "COL_rank_dependent_depolarization_2S3_2P3": {
+            "used_in_this_calculation": false,
+            "substitution": "collision_model='none'",
+            "affected_quantities": [
+              "K=1,2 coherence decay",
+              "Hanle/alignment"
+            ]
+          }
+        },
+        "policy": "No missing atomic parameter is replaced by an invented value; nominal atomic model inputs are used with explicit provenance; collision rates are used only when explicitly supplied and labelled.",
+        "collision_missing_required_processes": [
+          "rank_resolved_depolarization_lower_K1",
+          "rank_resolved_depolarization_lower_K2",
+          "rank_resolved_depolarization_upper_K1",
+          "rank_resolved_depolarization_upper_K2",
+          "inelastic_excitation_deexcitation_lower_upper",
+          "collisional_alignment_transfer_matrix",
+          "elastic_neutral_pressure_broadening",
+          "He2S3_H_spin_exchange_rate",
+          "photoionization_He2S3_2P3_table",
+          "radiative_recombination_table"
+        ],
+        "magnetic_parameter_note": "Measured Lande g-factors and quantitative A/f uncertainties are MISSING; collision/photoionization/recombination rates remain MISSING/incomplete; no arbitrary constants have been inserted."
+      },
+      "limitations": [
+        "Homogeneous single slab only; no 3D atmospheric structure, escape, stellar-disk spatial integration, occultation, planet transit geometry or covering fractions.",
+        "No continuum opacity/emission, other species, line overlap or scattering phase matrix; line-only coefficients plus external boundary condition.",
+        "No magnetic inversion or observational fitting; synthetic configurations are not observations.",
+        "Collision-enabled results are conditional on explicitly supplied partial/flagged rate models."
+      ]
+    },
+    "assumptions": {
+      "scientific_scope": "Atomic polarized spectral synthesis under specified local physical conditions (He I 10830 M2-A, single homogeneous slab). This is NOT a complete exoplanet transit, escaping atmosphere, 3D atmosphere, stellar disk synthesis, planetary LOS integration or magnetic-field inversion.",
+      "stokes_reference_convention": "EQ-063a in the observer frame built from line_of_sight_world and north_hint_world: z=propagation toward observer, x=projected north, y=k x x, x cross y = k; no RCP/LCP label ambiguity; V>0 pure state E_y=-i E_x.",
+      "units": "physical SI line coefficients; output Stokes units: W m^-2 Hz^-1 sr^-1; wavelength_nm frame: vacuum",
+      "line_profile": "{'profile_type': 'voigt', 'doppler_width_velocity_m_s': 12000.0, 'doppler_width_velocity_definition': 'Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)', 'temperature_K': None, 'atomic_mass_kg': None, 'microturbulent_velocity_m_s': 0.0, 'doppler_width_from_thermal_plus_microturbulent': False, 'bulk_velocity_m_s': 0.0, 'bulk_velocity_convention': 'positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)', 'relativistic_doppler': False, 'include_natural_broadening': True, 'natural_broadening_definition': 'Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1', 'lower_natural_rate_s_inv': 0.0, 'extra_lorentz_hwhm_hz': 0.0, 'extra_lorentz_note': 'Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.', 'normalization': 'integral Re[profile(nu)] dnu = 1 in Hz'}",
+      "slab": "{'mode': 'optical_depth_tau', 'number_density_m3': 1e+16, 'length_m': None, 'optical_depth_tau': 0.5, 'optical_depth_reference': 'max_eta_I', 'note': 'Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I).'}",
+      "radiation_field": "Explicitly supplied unpolarized RadiationField; no solar/Allen default",
+      "magnetic_field": "One uniform field vector passed once into the full SEE and field-dressed line coefficients; no double counting; no magnetic inversion",
+      "collisions": "Zero collisions unless an explicit CollisionModel was supplied with collision_model='explicit_rates'; missing rates remain flagged",
+      "provenance": "Atomic model NIST M2-A; this result identifies backend='atomic_physics_engine.polarized_synthesis' (our implementation, not HAZEL)",
+      "not_claimed": "No complete planetary transit spectrum, atmospheric escape, 3D structure, stellar-disk integration, planetary LOS integration or transit covering fraction."
+    }
+  },
+  "provenance": {
+    "calculation_date": "2026-12-24",
+    "engine_version": "1.0.0",
+    "engine_workflow_schema_version": "1.0",
+    "backend_identifier": "atomic_physics_engine.polarized_synthesis",
+    "synthesis_software_version": "1.0.0",
+    "configuration_sha256": "c215db237054f3c389752540627e637060e36da7f57614ce0d30cb7d4b556dcd",
+    "atomic_model_file": "data/he_i_10830_atomic_model.json",
+    "atomic_model_sha256": "9d9072790677213d33d3d4af298d07f9cfcfad897fdcef85afe53398991bfdf0",
+    "atomic_data_sources": {
+      "CODATA_2022": {
+        "source_key": "CODATA_2022",
+        "source_type": "CODATA 2022 constants",
+        "reference": "CODATA 2022 (NIST); scientific requirements registry REQ-CONST-001..008",
+        "url": "https://physics.nist.gov/cuu/Constants/",
+        "notes": "Unit conversions and derived radiative quantities."
+      },
+      "EXODATA_collision_1001": {
+        "source_key": "EXODATA_collision_1001",
+        "source_type": "ExoData registered csv file (read-only)",
+        "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+        "url": null,
+        "files": [
+          {
+            "source_key": "exodata_file_1001",
+            "source_type": "exodata_csv",
+            "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+            "file_id": 1001,
+            "relative_path": "data/derived/magnetic_foundation/collision_depolarization_parameters_2026-12-23.csv",
+            "sha256": "1d3372b026f6ef28b737ebbbaaacc116ce34c7ddb7c17c5169661986c58ddc5d",
+            "url": null,
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "ExoData sparse collision/depolarization parameters and explicit gaps",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "ExoData sparse collision/depolarization parameters and explicit gaps"
+      },
+      "EXODATA_collision_notes_1002": {
+        "source_key": "EXODATA_collision_notes_1002",
+        "source_type": "ExoData registered md file (read-only)",
+        "reference": "ExoData derived magnetic_foundation notes, 2026-12-23",
+        "url": null,
+        "files": [
+          {
+            "source_key": "exodata_file_1002",
+            "source_type": "exodata_md",
+            "reference": "ExoData derived magnetic_foundation notes, 2026-12-23",
+            "file_id": 1002,
+            "relative_path": "data/derived/magnetic_foundation/collision_depolarization_notes.md",
+            "sha256": "b920cdb6f05cb64f666678e2e5f72b8a371ef8dd51e96577eed434019601b407",
+            "url": null,
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "ExoData collision/depolarization provenance notes",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "ExoData collision/depolarization provenance notes"
+      },
+      "EXODATA_derived_HeI_999": {
+        "source_key": "EXODATA_derived_HeI_999",
+        "source_type": "ExoData registered csv file (read-only)",
+        "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+        "url": null,
+        "files": [
+          {
+            "source_key": "exodata_file_999",
+            "source_type": "exodata_csv",
+            "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+            "file_id": 999,
+            "relative_path": "data/derived/magnetic_foundation/he_i_10830_atomic_parameters_2026-12-23.csv",
+            "sha256": "5773743863ff0fff08e0ba55e5e04276367505c7407eade48f43746018d097cf",
+            "url": null,
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "ExoData derived He I 10830 triplet table (cross-check only)",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "ExoData derived He I 10830 triplet table (cross-check only)"
+      },
+      "EXODATA_derived_verified_997": {
+        "source_key": "EXODATA_derived_verified_997",
+        "source_type": "ExoData registered csv file (read-only)",
+        "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+        "url": null,
+        "files": [
+          {
+            "source_key": "exodata_file_997",
+            "source_type": "exodata_csv",
+            "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+            "file_id": 997,
+            "relative_path": "data/derived/magnetic_foundation/atomic_parameters_verified_2026-12-23.csv",
+            "sha256": "246f0b78cea9ca230360f0899792f11672ca3c2ea22ebc00d0cf6c28dc84603f",
+            "url": null,
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "ExoData verified priority atomic table (cross-check only for He I rows)",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "ExoData verified priority atomic table (cross-check only for He I rows)"
+      },
+      "EXODATA_hanle_regimes_1000": {
+        "source_key": "EXODATA_hanle_regimes_1000",
+        "source_type": "ExoData registered json file (read-only)",
+        "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+        "url": null,
+        "files": [
+          {
+            "source_key": "exodata_file_1000",
+            "source_type": "exodata_json",
+            "reference": "ExoData derived magnetic_foundation table, 2026-12-23",
+            "file_id": 1000,
+            "relative_path": "data/derived/magnetic_foundation/he_i_10830_hanle_zeeman_regimes.json",
+            "sha256": "ced0bf55520995841af86ad5b26fdd14d2cadce3d92893ce45ab7b9404be8d80",
+            "url": null,
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "ExoData derived Hanle/Zeeman regime notes (context only)",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "ExoData derived Hanle/Zeeman regime notes (context only)"
+      },
+      "HAZEL2_helium_atom": {
+        "source_key": "HAZEL2_helium_atom",
+        "source_type": "ExoData registered atom file (read-only)",
+        "reference": "HAZEL 2.0 commit 1638c35f2844ae26e95d51c3a18aeab7bc1c65d8 (MIT)",
+        "url": "https://github.com/aasensio/hazel2",
+        "files": [
+          {
+            "source_key": "exodata_file_694",
+            "source_type": "exodata_atom",
+            "reference": "HAZEL 2.0 commit 1638c35f2844ae26e95d51c3a18aeab7bc1c65d8 (MIT)",
+            "file_id": 694,
+            "relative_path": "data/raw/GitHub/HAZEL2/hazel2-1638c35f2844ae26e95d51c3a18aeab7bc1c65d8/hazel/data/helium.atom",
+            "sha256": "7783cee5046d5ef1b9e80850c0912ba505c4a13b9efdd749a48e4f5af73103bf",
+            "url": "https://github.com/aasensio/hazel2",
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "Pristine HAZEL 2.0 helium atom reference file (read-only)",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "Pristine HAZEL 2.0 helium atom reference file (read-only)"
+      },
+      "HAZEL2_io_py": {
+        "source_key": "HAZEL2_io_py",
+        "source_type": "ExoData registered f90 file (read-only)",
+        "reference": "HAZEL 2.0 commit 1638c35f2844ae26e95d51c3a18aeab7bc1c65d8 (MIT)",
+        "url": "https://github.com/aasensio/hazel2",
+        "files": [
+          {
+            "source_key": "exodata_file_748",
+            "source_type": "exodata_f90",
+            "reference": "HAZEL 2.0 commit 1638c35f2844ae26e95d51c3a18aeab7bc1c65d8 (MIT)",
+            "file_id": 748,
+            "relative_path": "data/raw/GitHub/HAZEL2/hazel2-1638c35f2844ae26e95d51c3a18aeab7bc1c65d8/src/hazel/io_py.f90",
+            "sha256": "37465ae5f0bd3ff7448fe263a5648a3c3c2ad596be038cc717680b8325c19de2",
+            "url": "https://github.com/aasensio/hazel2",
+            "retrieved_at": null,
+            "database": "data/database/exodata.sqlite (read-only metadata check)",
+            "notes": "HAZEL 2.0 Python binding source (read-only; documents hardcoded model)",
+            "method": null,
+            "depends_on": []
+          }
+        ],
+        "notes": "HAZEL 2.0 Python binding source (read-only; documents hardcoded model)"
+      },
+      "NIST_ASD_HeI_10830_CSV": {
+        "source_key": "NIST_ASD_HeI_10830_CSV",
+        "source_type": "NIST ASD 5.12 derived transition values retained in packaged model (raw snapshot not redistributed)",
+        "reference": "NIST Atomic Spectra Database (ASD) 5.12, DOI 10.18434/T4W30F; derived transition values retained in packaged model",
+        "url": "https://physics.nist.gov/asd",
+        "files": [],
+        "notes": "NIST-derived factual values with attribution. The raw NIST SRD snapshot is not redistributed; NIST terms require prior permission for raw SRD redistribution."
+      },
+      "NIST_ASD_HeI_levels_DB": {
+        "source_key": "NIST_ASD_HeI_levels_DB",
+        "source_type": "NIST ASD 5.12 energy levels retained in packaged model (raw ExoData/NIST snapshots not redistributed)",
+        "reference": "NIST Atomic Spectra Database (ASD) 5.12, DOI 10.18434/T4W30F; ExoData source_id=6 atomic_levels data for He I (values retained; database not bundled)",
+        "url": "https://physics.nist.gov/asd",
+        "database": "ExoData atomic_levels query (full database not bundled)",
+        "files": [],
+        "notes": "Selected He I baseline levels with attribution. The raw ExoData database and raw NIST HTML snapshot are not redistributed.",
+        "raw_html_content_checks_performed": [
+          {
+            "energy_cm": 159855.971776,
+            "found_in_raw_nist_html": true
+          },
+          {
+            "energy_cm": 169087.82825101,
+            "found_in_raw_nist_html": true
+          },
+          {
+            "energy_cm": 169086.84033581,
+            "found_in_raw_nist_html": true
+          },
+          {
+            "energy_cm": 169086.76391031,
+            "found_in_raw_nist_html": true
+          }
+        ],
+        "raw_html_redistributed": false
+      },
+      "SCIENTIFIC_REQUIREMENTS": {
+        "source_key": "SCIENTIFIC_REQUIREMENTS",
+        "source_type": "scientific requirements registry (internal specification not included)",
+        "reference": "Scientific requirements registry identifiers (internal specification not included in showcase)",
+        "files": [],
+        "notes": "Requirement identifiers retained for missing-data analysis and model-coverage tracking; source specification not included."
+      }
+    },
+    "environment": {
+      "python_version": "3.13.15",
+      "python_implementation": "CPython",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numeric_library_versions": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "h5py": "3.16.0"
+      },
+      "operating_environment": "local Windows project .venv (no cloud/GPU configured)"
+    },
+    "hazel_reference_backend": {
+      "name": "HAZEL 2.0 (aasensio/hazel2)",
+      "software_version": "1.1.0",
+      "source_commit": "1638c35f2844ae26e95d51c3a18aeab7bc1c65d8",
+      "license": "MIT",
+      "integration_mode": "replaceable read-only reference backend in isolated WSL2 venv",
+      "source_modified": false
+    },
+    "hazel_used_for_this_result": false,
+    "assumptions_and_scope": {
+      "scientific_scope": "Atomic polarized spectral synthesis under specified local physical conditions (He I 10830 M2-A, single homogeneous slab). This is NOT a complete exoplanet transit, escaping atmosphere, 3D atmosphere, stellar disk synthesis, planetary LOS integration or magnetic-field inversion.",
+      "stokes_reference_convention": "EQ-063a in the observer frame built from line_of_sight_world and north_hint_world: z=propagation toward observer, x=projected north, y=k x x, x cross y = k; no RCP/LCP label ambiguity; V>0 pure state E_y=-i E_x.",
+      "units": "physical SI line coefficients; output Stokes units: W m^-2 Hz^-1 sr^-1; wavelength_nm frame: vacuum",
+      "line_profile": "{'profile_type': 'voigt', 'doppler_width_velocity_m_s': 12000.0, 'doppler_width_velocity_definition': 'Gaussian 1/e velocity width parameter Delta_v; Delta_nu_D = nu_rest*Delta_v/c; profile exp(-((nu-nu_c)/Delta_nu_D)^2)', 'temperature_K': None, 'atomic_mass_kg': None, 'microturbulent_velocity_m_s': 0.0, 'doppler_width_from_thermal_plus_microturbulent': False, 'bulk_velocity_m_s': 0.0, 'bulk_velocity_convention': 'positive receding (redshift); non-relativistic nu=nu_rest/(1+beta)', 'relativistic_doppler': False, 'include_natural_broadening': True, 'natural_broadening_definition': 'Lorentz HWHM gamma_L=(Gamma_u+Gamma_l)/(4*pi) for optical coherence decay rates in s^-1', 'lower_natural_rate_s_inv': 0.0, 'extra_lorentz_hwhm_hz': 0.0, 'extra_lorentz_note': 'Explicit added Lorentz HWHM in Hz; zero by default; must be tied to a stated physical mechanism/provenance when nonzero.', 'normalization': 'integral Re[profile(nu)] dnu = 1 in Hz'}",
+      "slab": "{'mode': 'optical_depth_tau', 'number_density_m3': 1e+16, 'length_m': None, 'optical_depth_tau': 0.5, 'optical_depth_reference': 'max_eta_I', 'note': 'Single homogeneous slab with line-only coefficients; physical length mode uses length_m directly, while optical_depth_tau mode derives length_m=tau/max_nu(eta_net_I).'}",
+      "radiation_field": "Explicitly supplied unpolarized RadiationField; no solar/Allen default",
+      "magnetic_field": "One uniform field vector passed once into the full SEE and field-dressed line coefficients; no double counting; no magnetic inversion",
+      "collisions": "Zero collisions unless an explicit CollisionModel was supplied with collision_model='explicit_rates'; missing rates remain flagged",
+      "provenance": "Atomic model NIST M2-A; this result identifies backend='atomic_physics_engine.polarized_synthesis' (our implementation, not HAZEL)",
+      "not_claimed": "No complete planetary transit spectrum, atmospheric escape, 3D structure, stellar-disk integration, planetary LOS integration or transit covering fraction."
+    },
+    "numerical_methods": "density-matrix/magnetic solver full Hermitian SEE + field-dressed polarized line coefficients + exact augmented 5x5 matrix exponential slab transfer",
+    "solver_tolerances": {
+      "radiation_coupling_mode": "flat_multiplet",
+      "reference_frequency_hz": null,
+      "include_stimulated_emission": true,
+      "collision_model": "none",
+      "condition_number_limit": 1000000000000.0,
+      "residual_tolerance": 1e-08,
+      "trace_tolerance": 1e-09,
+      "positivity_tolerance": 1e-10
+    },
+    "output_files": "see output_paths after optional save",
+    "provenance_extra": {
+      "engine_version": "1.0.0",
+      "engine_workflow_schema_version": "1.0",
+      "calculation_id": "end_to_end_he_i_10830",
+      "configuration_sha256": "c215db237054f3c389752540627e637060e36da7f57614ce0d30cb7d4b556dcd",
+      "execution_environment": {
+        "python_version": "3.13.15",
+        "python_implementation": "CPython",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "machine": "AMD64",
+        "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "numeric_library_versions": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1",
+          "h5py": "3.16.0"
+        },
+        "operating_environment": "local Windows project .venv (no cloud/GPU configured)"
+      },
+      "input_origin": "explicit configuration; generated computational result not an observation"
+    },
+    "deterministic_reproduction": "fixed inputs, static build date, no timestamps",
+    "source_modifications": "none (ExoData/frozen snapshot/HAZEL source/Windows .venv untouched)"
+  },
+  "warnings": [
+    "Field is in the lower-level saturated Hanle regime (B > 10 B_H^lower): linear-polarization magnitudes lose first-order sensitivity to |B|; saturated signals do not uniquely determine field strength.",
+    "Pure K=2 linear alignment is invariant under B -> -B; linear polarization alone cannot determine the sign of the field vector and has a 90-degree Van Vleck-type orientation ambiguity unless additional information resolves it.",
+    "Weak-field linear Zeeman approximation is NOT valid at this field (B=50 G, mixing=3.144e-04, shift deviation fraction=5.064e-03); only the exact field-dressed components are normative.",
+    "Exact H_B is within each LS term only; inter-term/configurations mixing is neglected in M2-A (higher-term/inter-term boundary not quantifiable from the two-term atomic model) and 3He hyperfine structure is omitted.",
+    "Collision model is 'none'; collisional depolarization/alignment destruction and transfer are omitted and missing rates are recorded.",
+    "Synthetic fixture note: integrated workflow synthetic homogeneous-slab end-to-end fixture; no planetary transit/atmosphere/3D/inversion"
+  ],
+  "missing_parameters": {
+    "collision_model": "none",
+    "missing_parameter_names": [
+      "AT_HeI_10830_A_uncertainty",
+      "AT_HeI_10830_f_uncertainty",
+      "AT_HeI_10830_observed_wavelength",
+      "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f",
+      "AT_measured_lande_g_HeI_2S3_2P3",
+      "COL_He2S3_H_spin_exchange_rate",
+      "COL_collisional_alignment_transfer_matrix",
+      "COL_electron_impact_state_to_state_M_rates",
+      "COL_neutral_pressure_broadening_damping",
+      "COL_other_ionization_excitation_cascade_rates",
+      "COL_photoionization_He2S3_2P3_cross_section_table",
+      "COL_radiative_recombination_He_to_2S3_2P3_table",
+      "COL_rank_dependent_depolarization_2S3_2P3"
+    ],
+    "dependencies": {
+      "AT_HeI_10830_A_uncertainty": {
+        "used_in_this_calculation": true,
+        "substitution": "nominal NIST A_ul=1.0216e7 s^-1; no uncertainty interval",
+        "affected_quantities": [
+          "spontaneous/absorption rates",
+          "kappa coupling",
+          "alignment amplitude"
+        ]
+      },
+      "AT_HeI_10830_f_uncertainty": {
+        "used_in_this_calculation": true,
+        "substitution": "nominal NIST f_lu; used only for model cross-checks",
+        "affected_quantities": [
+          "radiative-rate normalization cross-check"
+        ]
+      },
+      "AT_HeI_10830_observed_wavelength": {
+        "used_in_this_calculation": false,
+        "substitution": "NIST Ritz vacuum wavelength; observed value not needed",
+        "affected_quantities": [
+          "wavelength provenance only"
+        ]
+      },
+      "AT_HeI_extended_3S3_3P3_3D3_NIST_A_f": {
+        "used_in_this_calculation": false,
+        "substitution": "M2-B extended model not used; baseline M2-A only",
+        "affected_quantities": [
+          "extended five-term pumping (not part of baseline)"
+        ]
+      },
+      "AT_measured_lande_g_HeI_2S3_2P3": {
+        "used_in_this_calculation": true,
+        "substitution": "LS-coupling DERIVED g values (2.0; 0,1.5,1.5) from atomic model",
+        "affected_quantities": [
+          "H_B",
+          "Zeeman coherences",
+          "Hanle scales",
+          "Larmor precession"
+        ]
+      },
+      "COL_He2S3_H_spin_exchange_rate": {
+        "used_in_this_calculation": false,
+        "substitution": "collision_model='none' (zero collisional operator, explicitly flagged)",
+        "affected_quantities": [
+          "lower-level coherence relaxation",
+          "alignment amplitude"
+        ]
+      },
+      "COL_collisional_alignment_transfer_matrix": {
+        "used_in_this_calculation": false,
+        "substitution": "collision_model='none'",
+        "affected_quantities": [
+          "inter-level alignment transfer"
+        ]
+      },
+      "COL_electron_impact_state_to_state_M_rates": {
+        "used_in_this_calculation": false,
+        "substitution": "collision_model='none'",
+        "affected_quantities": [
+          "level/M-sublevel populations",
+          "alignment transfer"
+        ]
+      },
+      "COL_neutral_pressure_broadening_damping": {
+        "used_in_this_calculation": false,
+        "substitution": "not needed for zero-width atomic SEE; RT not implemented here",
+        "affected_quantities": [
+          "line profiles (future RT)"
+        ]
+      },
+      "COL_other_ionization_excitation_cascade_rates": {
+        "used_in_this_calculation": false,
+        "substitution": "omitted; closed two-term atom",
+        "affected_quantities": [
+          "population balance beyond 2^3S/2^3P"
+        ]
+      },
+      "COL_photoionization_He2S3_2P3_cross_section_table": {
+        "used_in_this_calculation": false,
+        "substitution": "closed two-term atom; no photoionization sink",
+        "affected_quantities": [
+          "absolute metastable population",
+          "external source/sink"
+        ]
+      },
+      "COL_radiative_recombination_He_to_2S3_2P3_table": {
+        "used_in_this_calculation": false,
+        "substitution": "closed two-term atom; no recombination source",
+        "affected_quantities": [
+          "absolute metastable population",
+          "level balance"
+        ]
+      },
+      "COL_rank_dependent_depolarization_2S3_2P3": {
+        "used_in_this_calculation": false,
+        "substitution": "collision_model='none'",
+        "affected_quantities": [
+          "K=1,2 coherence decay",
+          "Hanle/alignment"
+        ]
+      }
+    },
+    "policy": "No missing atomic parameter is replaced by an invented value; nominal atomic model inputs are used with explicit provenance; collision rates are used only when explicitly supplied and labelled.",
+    "collision_missing_required_processes": [
+      "rank_resolved_depolarization_lower_K1",
+      "rank_resolved_depolarization_lower_K2",
+      "rank_resolved_depolarization_upper_K1",
+      "rank_resolved_depolarization_upper_K2",
+      "inelastic_excitation_deexcitation_lower_upper",
+      "collisional_alignment_transfer_matrix",
+      "elastic_neutral_pressure_broadening",
+      "He2S3_H_spin_exchange_rate",
+      "photoionization_He2S3_2P3_table",
+      "radiative_recombination_table"
+    ],
+    "magnetic_parameter_note": "Measured Lande g-factors and quantitative A/f uncertainties are MISSING; collision/photoionization/recombination rates remain MISSING/incomplete; no arbitrary constants have been inserted."
+  },
+  "missing_inputs": [],
+  "affected_calculations": [],
+  "output_paths": {
+    "result_json": "examples/outputs/end_to_end_result.json",
+    "stokes_hdf5": "examples/outputs/end_to_end_result.h5"
+  },
+  "limitations": [
+    "Homogeneous single slab only; no 3D atmospheric structure, escape, stellar-disk spatial integration, occultation, planet transit geometry or covering fractions.",
+    "No continuum opacity/emission, other species, line overlap or scattering phase matrix; line-only coefficients plus external boundary condition.",
+    "No magnetic inversion or observational fitting; synthetic configurations are not observations.",
+    "Collision-enabled results are conditional on explicitly supplied partial/flagged rate models.",
+    "The integrated engine is a homogeneous local slab atomic line synthesis; it is not a planetary transit/3D atmosphere/escape/stellar-disk LOS/inversion model.",
+    "Missing measured Lande g, quantitative A/f uncertainties, complete collisional/photoionization/recombination data remain flagged; no imaginary/undocumented inputs are inserted."
+  ]
+}

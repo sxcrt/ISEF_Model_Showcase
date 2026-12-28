@@ -1,0 +1,892 @@
+{
+  "schema_version": "1.0",
+  "benchmark_stage": "MAGNETIC_INTERACTIONS_BENCHMARK",
+  "generated_date": "2026-12-24",
+  "comparison_type": "exact atomic magnetic Hamiltonian / field-dressed eigenproblem (Hanle and Zeeman share this H_B)",
+  "comparison_status": "performed_for_equivalent_magnetic_subproblem",
+  "why_physically_equivalent": [
+    "Same LS terms and quantum numbers: lower 2^3S (L=0,S=1,J=1), upper 2^3P (L=1,S=1,J=0,1,2).",
+    "Same fine-structure energies supplied to our Hamiltonian via explicit HAZEL-comparison override: 2^3P J=1/-0.987913 cm^-1 and J=2/-1.064340 cm^-1 relative to J=0; lower J=1 at 0 cm^-1.",
+    "Same LS magnetic interaction H_B = mu_B B (L_z + 2 S_z) (g_L=1,g_S=2) and same field magnitudes (Gauss in HAZEL paschen; converted to tesla for our engine).",
+    "Both diagonalize the within-term Hamiltonian per fixed M; our eigenpairs feed both the full density-matrix SEE (Hanle/Zeeman combined physics) and our field-dressed transition components."
+  ],
+  "hazel_reference": {
+    "software_version": "1.1.0",
+    "source_commit": "1638c35f2844ae26e95d51c3a18aeab7bc1c65d8",
+    "environment": "isolated WSL2 venv <hazel2_env>",
+    "source_modified": false,
+    "invoked_routine": "__maths_MOD_paschen from compiled hazel.codes.hazel_code extension via ctypes",
+    "probe": {
+      "status": "ok",
+      "source": "hazel.codes.hazel_code compiled __maths_MOD_paschen via ctypes; no HAZEL source modified",
+      "hazel_version": "1.1.0",
+      "hazel_file": "<hazel2_env>/lib/python3.14/site-packages/hazel/codes/hazel_code.cpython-314-x86_64-linux-gnu.so",
+      "python_version": "3.14.4",
+      "python_executable": "<hazel2_env>/bin/python",
+      "numpy_version": "2.5.5",
+      "scipy_version": "1.18.1",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "use_paschen_back_flag": 1,
+      "_probe_invocation": {
+        "wsl_distro": "Ubuntu",
+        "wsl_python": "<hazel2_env>/bin/python",
+        "probe_script": "scripts\\hazel_paschen_probe.py",
+        "probe_script_sha256": "53a68fa4399fcfccbfb42868d00d18e21543845dd464d24b0506f750758e2846"
+      }
+    }
+  },
+  "field_values_G": [
+    0.0,
+    0.5,
+    10.0,
+    100.0,
+    818.0,
+    3000.0
+  ],
+  "comparisons": [
+    {
+      "term_key": "lower",
+      "label": "2^3S",
+      "e0_cm_hazel": {
+        "2": 0.0
+      },
+      "per_field": [
+        {
+          "field_G": 0.0,
+          "max_abs_eigenvalue_difference_cm": 0.0,
+          "max_abs_eigenvalue_difference_MHz": 0.0,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 0.0,
+          "max_abs_shift_difference_MHz": 0.0
+        },
+        {
+          "field_G": 0.5,
+          "max_abs_eigenvalue_difference_cm": 3.640640302518972e-11,
+          "max_abs_eigenvalue_difference_MHz": 1.091436504986026e-06,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -4.668644771929821e-05,
+                  "eigenvalue_hazel_cm": -4.668641131289519e-05,
+                  "abs_difference_cm": 3.640640302518972e-11,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 4.668644771929821e-05,
+                  "eigenvalue_hazel_cm": 4.668641131289519e-05,
+                  "abs_difference_cm": 3.640640302518972e-11,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 3.640640302518972e-11,
+          "max_abs_shift_difference_MHz": 1.091436504986026e-06
+        },
+        {
+          "field_G": 10.0,
+          "max_abs_eigenvalue_difference_cm": 7.281280603411641e-10,
+          "max_abs_eigenvalue_difference_MHz": 2.182873009484499e-05,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.0009337289543859641,
+                  "eigenvalue_hazel_cm": -0.0009337282262579038,
+                  "abs_difference_cm": 7.281280603411641e-10,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0009337289543859641,
+                  "eigenvalue_hazel_cm": 0.0009337282262579038,
+                  "abs_difference_cm": 7.281280603411641e-10,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 7.281280603411641e-10,
+          "max_abs_shift_difference_MHz": 2.182873009484499e-05
+        },
+        {
+          "field_G": 100.0,
+          "max_abs_eigenvalue_difference_cm": 7.281280604495843e-09,
+          "max_abs_eigenvalue_difference_MHz": 0.00021828730098095346,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.009337289543859642,
+                  "eigenvalue_hazel_cm": -0.009337282262579037,
+                  "abs_difference_cm": 7.281280604495843e-09,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.009337289543859642,
+                  "eigenvalue_hazel_cm": 0.009337282262579037,
+                  "abs_difference_cm": 7.281280604495843e-09,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 7.281280604495843e-09,
+          "max_abs_shift_difference_MHz": 0.00021828730098095346
+        },
+        {
+          "field_G": 818.0,
+          "max_abs_eigenvalue_difference_cm": 5.95608753428678e-08,
+          "max_abs_eigenvalue_difference_MHz": 0.0017855901219669932,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.07637902846877187,
+                  "eigenvalue_hazel_cm": -0.07637896890789653,
+                  "abs_difference_cm": 5.95608753428678e-08,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.07637902846877187,
+                  "eigenvalue_hazel_cm": 0.07637896890789653,
+                  "abs_difference_cm": 5.95608753428678e-08,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 5.95608753428678e-08,
+          "max_abs_shift_difference_MHz": 0.0017855901219669932
+        },
+        {
+          "field_G": 3000.0,
+          "max_abs_eigenvalue_difference_cm": 2.1843841813140585e-07,
+          "max_abs_eigenvalue_difference_MHz": 0.0065486190293245925,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.28011868631578923,
+                  "eigenvalue_hazel_cm": -0.2801184678773711,
+                  "abs_difference_cm": 2.1843841813140585e-07,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.0,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": 0.28011868631578923,
+                  "eigenvalue_hazel_cm": 0.2801184678773711,
+                  "abs_difference_cm": 2.1843841813140585e-07,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 2.1843841813140585e-07,
+          "max_abs_shift_difference_MHz": 0.0065486190293245925
+        }
+      ],
+      "summary": {
+        "max_abs_eigenvalue_difference_cm": 2.1843841813140585e-07,
+        "max_abs_eigenvalue_difference_MHz": 0.0065486190293245925,
+        "max_eigenvector_overlap_error": 0.0,
+        "max_abs_shift_difference_cm": 2.1843841813140585e-07,
+        "max_abs_shift_difference_MHz": 0.0065486190293245925
+      }
+    },
+    {
+      "term_key": "upper",
+      "label": "2^3P",
+      "e0_cm_hazel": {
+        "0": 0.0,
+        "2": -0.987913,
+        "4": -1.06434
+      },
+      "per_field": [
+        {
+          "field_G": 0.0,
+          "max_abs_eigenvalue_difference_cm": 1.1102230246251565e-16,
+          "max_abs_eigenvalue_difference_MHz": 3.328364894805702e-12,
+          "max_eigenvector_overlap_error": 0.0,
+          "M_levels": [
+            {
+              "M": -2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.06434,
+                  "eigenvalue_hazel_cm": -1.06434,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.06434,
+                  "eigenvalue_hazel_cm": -1.06434,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.987913,
+                  "eigenvalue_hazel_cm": -0.987913,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.06434,
+                  "eigenvalue_hazel_cm": -1.06434,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.987913,
+                  "eigenvalue_hazel_cm": -0.987913,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": 1.1102230246251565e-16,
+                  "eigenvalue_hazel_cm": 0.0,
+                  "abs_difference_cm": 1.1102230246251565e-16,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.06434,
+                  "eigenvalue_hazel_cm": -1.06434,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.987913,
+                  "eigenvalue_hazel_cm": -0.987913,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.06434,
+                  "eigenvalue_hazel_cm": -1.06434,
+                  "abs_difference_cm": 0.0,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 0.0,
+          "max_abs_shift_difference_MHz": 0.0
+        },
+        {
+          "field_G": 0.5,
+          "max_abs_eigenvalue_difference_cm": 5.46096501352622e-11,
+          "max_abs_eigenvalue_difference_MHz": 1.6371561244570287e-06,
+          "max_eigenvector_overlap_error": 2.220446049250313e-16,
+          "M_levels": [
+            {
+              "M": -2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.064410029671579,
+                  "eigenvalue_hazel_cm": -1.0644100296169694,
+                  "abs_difference_cm": 5.46096501352622e-11,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0643750166182293,
+                  "eigenvalue_hazel_cm": -1.0643750165909216,
+                  "abs_difference_cm": 2.7307711647495125e-11,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9879480130533498,
+                  "eigenvalue_hazel_cm": -0.9879480130260477,
+                  "abs_difference_cm": 2.7302049510069537e-11,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0643400023765863,
+                  "eigenvalue_hazel_cm": -1.0643400023765828,
+                  "abs_difference_cm": 3.552713678800501e-15,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9879129979911291,
+                  "eigenvalue_hazel_cm": -0.9879129979911322,
+                  "abs_difference_cm": 3.1086244689504383e-15,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": 3.677154136738636e-10,
+                  "eigenvalue_hazel_cm": 3.6771473480661723e-10,
+                  "abs_difference_cm": 6.788672463887119e-16,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0643049869466503,
+                  "eigenvalue_hazel_cm": -1.0643049869739523,
+                  "abs_difference_cm": 2.7301938487767075e-11,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9878779833817708,
+                  "eigenvalue_hazel_cm": -0.9878779834090784,
+                  "abs_difference_cm": 2.7307600625192663e-11,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.064269970328421,
+                  "eigenvalue_hazel_cm": -1.0642699703830307,
+                  "abs_difference_cm": 5.46096501352622e-11,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 5.46096501352622e-11,
+          "max_abs_shift_difference_MHz": 1.6371561244570287e-06
+        },
+        {
+          "field_G": 10.0,
+          "max_abs_eigenvalue_difference_cm": 1.0921918924822194e-09,
+          "max_abs_eigenvalue_difference_MHz": 3.274308920549163e-05,
+          "max_eigenvector_overlap_error": 2.220446049250313e-16,
+          "M_levels": [
+            {
+              "M": -2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.065740593431579,
+                  "eigenvalue_hazel_cm": -1.065740592339387,
+                  "abs_difference_cm": 1.0921918924822194e-09,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0650410096850502,
+                  "eigenvalue_hazel_cm": -1.0650410091378422,
+                  "abs_difference_cm": 5.472080566448767e-10,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9886125837465287,
+                  "eigenvalue_hazel_cm": -0.9886125832015447,
+                  "abs_difference_cm": 5.449840578819476e-10,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0643409506244232,
+                  "eigenvalue_hazel_cm": -1.0643409506229404,
+                  "abs_difference_cm": 1.482813871689359e-12,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9879121964616886,
+                  "eigenvalue_hazel_cm": -0.9879121964629417,
+                  "abs_difference_cm": 1.2531087278944142e-12,
+                  "eigenvector_overlap_error": 0.0
+                },
+                {
+                  "eigenvalue_ours_cm": 1.4708611162372875e-07,
+                  "eigenvalue_hazel_cm": 1.4708588221626265e-07,
+                  "abs_difference_cm": 2.294074661093821e-13,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0636404162534714,
+                  "eigenvalue_hazel_cm": -1.0636404167984554,
+                  "abs_difference_cm": 5.449840578819476e-10,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9872119903149499,
+                  "eigenvalue_hazel_cm": -0.9872119908621577,
+                  "abs_difference_cm": 5.472078346002718e-10,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0629394065684212,
+                  "eigenvalue_hazel_cm": -1.0629394076606131,
+                  "abs_difference_cm": 1.0921918924822194e-09,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 1.0921918924822194e-09,
+          "max_abs_shift_difference_MHz": 3.274308920549163e-05
+        },
+        {
+          "field_G": 100.0,
+          "max_abs_eigenvalue_difference_cm": 1.0921920923223638e-08,
+          "max_abs_eigenvalue_difference_MHz": 0.0003274309519654844,
+          "max_eigenvector_overlap_error": 4.440892098500626e-16,
+          "M_levels": [
+            {
+              "M": -2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0783459343157895,
+                  "eigenvalue_hazel_cm": -1.0783459233938686,
+                  "abs_difference_cm": 1.0921920923223638e-08,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0714141983604462,
+                  "eigenvalue_hazel_cm": -1.0714141927884961,
+                  "abs_difference_cm": 5.571950012495108e-09,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9948447359553433,
+                  "eigenvalue_hazel_cm": -0.9948447306053726,
+                  "abs_difference_cm": 5.349970688683925e-09,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.064434962423741,
+                  "eigenvalue_hazel_cm": -1.0644349622757938,
+                  "abs_difference_cm": 1.4794721003852374e-10,
+                  "eigenvector_overlap_error": 3.3306690738754696e-16
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9878327460712376,
+                  "eigenvalue_hazel_cm": -0.9878327461962456,
+                  "abs_difference_cm": 1.2500800394832368e-10,
+                  "eigenvector_overlap_error": 4.440892098500626e-16
+                },
+                {
+                  "eigenvalue_ours_cm": 1.470849497853255e-05,
+                  "eigenvalue_hazel_cm": 1.4708472039229442e-05,
+                  "abs_difference_cm": 2.2939303107659772e-11,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0574082640446567,
+                  "eigenvalue_hazel_cm": -1.0574082693946276,
+                  "abs_difference_cm": 5.34997091072853e-09,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9808388016395538,
+                  "eigenvalue_hazel_cm": -0.9808388072115041,
+                  "abs_difference_cm": 5.571950234539713e-09,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0503340656842106,
+                  "eigenvalue_hazel_cm": -1.0503340766061315,
+                  "abs_difference_cm": 1.0921920923223638e-08,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 1.0921920923223638e-08,
+          "max_abs_shift_difference_MHz": 0.0003274309519654844
+        },
+        {
+          "field_G": 818.0,
+          "max_abs_eigenvalue_difference_cm": 8.93413130143017e-08,
+          "max_abs_eigenvalue_difference_MHz": 0.0026783851829504895,
+          "max_eigenvector_overlap_error": 1.532107773982716e-14,
+          "M_levels": [
+            {
+              "M": -2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.1789085427031578,
+                  "eigenvalue_hazel_cm": -1.1789084533618448,
+                  "abs_difference_cm": 8.93413130143017e-08,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.1261294011471914,
+                  "eigenvalue_hazel_cm": -1.1261293498207732,
+                  "abs_difference_cm": 5.1326418226693704e-08,
+                  "eigenvector_overlap_error": 1.2101430968414206e-14
+                },
+                {
+                  "eigenvalue_ours_cm": -1.0406921415559665,
+                  "eigenvalue_hazel_cm": -1.0406921035410717,
+                  "abs_difference_cm": 3.8014894787608e-08,
+                  "eigenvector_overlap_error": 1.2101430968414206e-14
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.070306106999082,
+                  "eigenvalue_hazel_cm": -1.0703060982329131,
+                  "abs_difference_cm": 8.766168901885862e-09,
+                  "eigenvector_overlap_error": 1.5210055437364645e-14
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9829305564944646,
+                  "eigenvalue_hazel_cm": -0.9829305637273179,
+                  "abs_difference_cm": 7.232853316274657e-09,
+                  "eigenvector_overlap_error": 1.532107773982716e-14
+                },
+                {
+                  "eigenvalue_ours_cm": 0.000983663493546394,
+                  "eigenvalue_hazel_cm": 0.0009836619602307725,
+                  "abs_difference_cm": 1.5333156213898774e-09,
+                  "eigenvector_overlap_error": 2.220446049250313e-16
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.0115608584440337,
+                  "eigenvalue_hazel_cm": -1.0115608964589284,
+                  "abs_difference_cm": 3.8014894787608e-08,
+                  "eigenvector_overlap_error": 1.2101430968414206e-14
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9261235988528086,
+                  "eigenvalue_hazel_cm": -0.9261236501792269,
+                  "abs_difference_cm": 5.1326418337716007e-08,
+                  "eigenvector_overlap_error": 1.2101430968414206e-14
+                }
+              ]
+            },
+            {
+              "M": 2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.9497714572968423,
+                  "eigenvalue_hazel_cm": -0.9497715466381552,
+                  "abs_difference_cm": 8.93413129032794e-08,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 8.93413130143017e-08,
+          "max_abs_shift_difference_MHz": 0.0026783851829504895
+        },
+        {
+          "field_G": 3000.0,
+          "max_abs_eigenvalue_difference_cm": 3.2765762725261993e-07,
+          "max_abs_eigenvalue_difference_MHz": 0.009822928545651071,
+          "max_eigenvector_overlap_error": 2.042810365310288e-14,
+          "M_levels": [
+            {
+              "M": -2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.484518029473684,
+                  "eigenvalue_hazel_cm": -1.4845177018160567,
+                  "abs_difference_cm": 3.2765762725261993e-07,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            },
+            {
+              "M": -1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.3159928704444939,
+                  "eigenvalue_hazel_cm": -1.3159926586786148,
+                  "abs_difference_cm": 2.1176587905458177e-07,
+                  "eigenvector_overlap_error": 1.3433698597964394e-14
+                },
+                {
+                  "eigenvalue_ours_cm": -1.1564381590291901,
+                  "eigenvalue_hazel_cm": -1.156438043137442,
+                  "abs_difference_cm": 1.1589174819803816e-07,
+                  "eigenvector_overlap_error": 1.3433698597964394e-14
+                }
+              ]
+            },
+            {
+              "M": 0.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -1.1190713718845313,
+                  "eigenvalue_hazel_cm": -1.1190713078270562,
+                  "abs_difference_cm": 6.405747510207505e-08,
+                  "eigenvector_overlap_error": 1.7985612998927536e-14
+                },
+                {
+                  "eigenvalue_ours_cm": -0.9463252507427594,
+                  "eigenvalue_hazel_cm": -0.9463252944466276,
+                  "abs_difference_cm": 4.370386819108063e-08,
+                  "eigenvector_overlap_error": 2.042810365310288e-14
+                },
+                {
+                  "eigenvalue_ours_cm": 0.01314362262729063,
+                  "eigenvalue_hazel_cm": 0.01314360227368366,
+                  "abs_difference_cm": 2.0353606969975013e-08,
+                  "eigenvector_overlap_error": 3.6637359812630166e-15
+                }
+              ]
+            },
+            {
+              "M": 1.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.8958148409708101,
+                  "eigenvalue_hazel_cm": -0.8958149568625581,
+                  "abs_difference_cm": 1.1589174797599355e-07,
+                  "eigenvector_overlap_error": 1.3322676295501878e-14
+                },
+                {
+                  "eigenvalue_ours_cm": -0.7362601295555062,
+                  "eigenvalue_hazel_cm": -0.7362603413213854,
+                  "abs_difference_cm": 2.1176587916560408e-07,
+                  "eigenvector_overlap_error": 1.3322676295501878e-14
+                }
+              ]
+            },
+            {
+              "M": 2.0,
+              "branches": [
+                {
+                  "eigenvalue_ours_cm": -0.6441619705263162,
+                  "eigenvalue_hazel_cm": -0.6441622981839433,
+                  "abs_difference_cm": 3.2765762714159763e-07,
+                  "eigenvector_overlap_error": 0.0
+                }
+              ]
+            }
+          ],
+          "max_abs_shift_difference_cm": 3.2765762725261993e-07,
+          "max_abs_shift_difference_MHz": 0.009822928545651071
+        }
+      ],
+      "summary": {
+        "max_abs_eigenvalue_difference_cm": 3.2765762725261993e-07,
+        "max_abs_eigenvalue_difference_MHz": 0.009822928545651071,
+        "max_eigenvector_overlap_error": 2.042810365310288e-14,
+        "max_abs_shift_difference_cm": 3.2765762725261993e-07,
+        "max_abs_shift_difference_MHz": 0.009822928545651071
+      }
+    }
+  ],
+  "overall_summary": {
+    "max_abs_eigenvalue_difference_cm": 3.2765762725261993e-07,
+    "max_abs_eigenvalue_difference_MHz": 0.009822928545651071,
+    "max_abs_shift_difference_cm": 3.2765762725261993e-07,
+    "max_abs_shift_difference_MHz": 0.009822928545651071,
+    "max_eigenvector_overlap_error": 2.042810365310288e-14,
+    "tolerance_note": "Small residual differences reflect HAZEL's legacy compiled constants (PE/(4*pi*PME*PC^2)) versus CODATA 2022 mu_B and floating diagonalization; they are quantified rather than hidden."
+  },
+  "not_compared_and_why": {
+    "full_density_matrix_SEE": "HAZEL's public Python chromosphere path does not expose atomic density tensors rho^K_Q and hardcodes a five-term/four-line helium atom with Allen solar radiation; our baseline is the configurable two-term NIST M2-A atom. This is not an equivalent Hanle/Zeeman SEE configuration.",
+    "stokes_emergent_profiles": "Our engine has no line-coefficient/RT Stokes synthesis layer in magnetic/collision stage; comparing HAZEL slab Stokes would require equivalent atomic/radiation/RT configurations not available here.",
+    "magnetic_interface_finding_retained": "HAZEL atmosphere.rho is an RT magneto-optical coefficient array, not atomic rho^K_Q; no HAZEL sign/basis mapping to EQ-063a is assumed."
+  },
+  "limitations": [
+    "Comparison validates the shared field-dressed magnetic Hamiltonian used by both Hanle and Zeeman, not the full non-equilibrium radiation/atomic-polarization solution.",
+    "Our baseline combined calculation uses NIST fine-structure energies; the HAZEL comparison used HAZEL's hardcoded energies through an explicit override, as required for a physically equivalent comparison.",
+    "Inter-term/configurations mixing and hyperfine structure are absent in both models."
+  ]
+}

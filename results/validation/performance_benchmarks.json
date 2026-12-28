@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.0",
+  "benchmark_stage": "INTEGRATED_WORKFLOW_BENCHMARK",
+  "generated_date": "2026-12-24",
+  "title": "Local development hardware performance benchmarks",
+  "hardware_and_environment": {
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700",
+    "physical_cores": 16,
+    "logical_cores_os_cpu_count": 24,
+    "ram_total_gb": 15.696025848388672,
+    "operating_system": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "python",
+    "python_implementation": "CPython",
+    "numeric_library_versions": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "h5py": "3.16.0"
+    },
+    "execution_environment": "local Windows project .venv; no cloud/GPU configured"
+  },
+  "benchmarks": {
+    "see_solve": {
+      "repeats": 5,
+      "wall_seconds": [
+        0.038351799943484366,
+        0.03006360004656017,
+        0.030508699943311512,
+        0.03327989997342229,
+        0.03249420004431158
+      ],
+      "cpu_process_seconds": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "median_wall_seconds": 0.03249420004431158,
+      "min_wall_seconds": 0.03006360004656017,
+      "mean_wall_seconds": 0.032939639990217984,
+      "median_cpu_seconds": 0.03125,
+      "cpu_over_wall_median": 0.9617100884891797
+    },
+    "full_magnetic_interaction_see_hanle_zeeman": {
+      "repeats": 3,
+      "wall_seconds": [
+        0.08286029996816069,
+        0.06590020004659891,
+        0.06455499993171543
+      ],
+      "cpu_process_seconds": [
+        0.078125,
+        0.0625,
+        0.03125
+      ],
+      "median_wall_seconds": 0.06590020004659891,
+      "min_wall_seconds": 0.06455499993171543,
+      "mean_wall_seconds": 0.071105166648825,
+      "median_cpu_seconds": 0.0625,
+      "cpu_over_wall_median": 0.9484037978003923
+    },
+    "single_full_stokes_synthesis_41pt": {
+      "repeats": 3,
+      "wall_seconds": [
+        0.09198280004784465,
+        0.09236240002792329,
+        0.0891073999227956
+      ],
+      "cpu_process_seconds": [
+        0.078125,
+        0.09375,
+        0.078125
+      ],
+      "median_wall_seconds": 0.09198280004784465,
+      "min_wall_seconds": 0.0891073999227956,
+      "mean_wall_seconds": 0.09115086666618784,
+      "median_cpu_seconds": 0.078125,
+      "cpu_over_wall_median": 0.8493435724870677
+    },
+    "wavelength_resolution_scaling": [
+      {
+        "n_wavelength_points": 11,
+        "per_point_wall_seconds_median": 0.007849327277984808,
+        "repeats": 3,
+        "wall_seconds": [
+          0.0863426000578329,
+          0.08439439989160746,
+          0.08704890008084476
+        ],
+        "cpu_process_seconds": [
+          0.078125,
+          0.078125,
+          0.09375
+        ],
+        "median_wall_seconds": 0.0863426000578329,
+        "min_wall_seconds": 0.08439439989160746,
+        "mean_wall_seconds": 0.08592863334342837,
+        "median_cpu_seconds": 0.078125,
+        "cpu_over_wall_median": 0.9048256590335629
+      },
+      {
+        "n_wavelength_points": 21,
+        "per_point_wall_seconds_median": 0.004232104756825027,
+        "repeats": 3,
+        "wall_seconds": [
+          0.09038850001525134,
+          0.08887419989332557,
+          0.08814560004975647
+        ],
+        "cpu_process_seconds": [
+          0.078125,
+          0.078125,
+          0.09375
+        ],
+        "median_wall_seconds": 0.08887419989332557,
+        "min_wall_seconds": 0.08814560004975647,
+        "mean_wall_seconds": 0.08913609998611112,
+        "median_cpu_seconds": 0.078125,
+        "cpu_over_wall_median": 0.8790515143176796
+      },
+      {
+        "n_wavelength_points": 41,
+        "per_point_wall_seconds_median": 0.0021644170742436517,
+        "repeats": 3,
+        "wall_seconds": [
+          0.08874110004398972,
+          0.08652839995920658,
+          0.09332280000671744
+        ],
+        "cpu_process_seconds": [
+          0.09375,
+          0.0625,
+          0.09375
+        ],
+        "median_wall_seconds": 0.08874110004398972,
+        "min_wall_seconds": 0.08652839995920658,
+        "mean_wall_seconds": 0.08953076666997124,
+        "median_cpu_seconds": 0.09375,
+        "cpu_over_wall_median": 1.0564439696321921
+      },
+      {
+        "n_wavelength_points": 81,
+        "per_point_wall_seconds_median": 0.0012302462961582214,
+        "repeats": 2,
+        "wall_seconds": [
+          0.0985464999685064,
+          0.10075340000912547
+        ],
+        "cpu_process_seconds": [
+          0.09375,
+          0.078125
+        ],
+        "median_wall_seconds": 0.09964994998881593,
+        "min_wall_seconds": 0.0985464999685064,
+        "mean_wall_seconds": 0.09964994998881593,
+        "median_cpu_seconds": 0.0859375,
+        "cpu_over_wall_median": 0.8623938096270501
+      },
+      {
+        "n_wavelength_points": 161,
+        "per_point_wall_seconds_median": 0.0006839925465202942,
+        "repeats": 2,
+        "wall_seconds": [
+          0.11241659999359399,
+          0.10782899998594075
+        ],
+        "cpu_process_seconds": [
+          0.09375,
+          0.09375
+        ],
+        "median_wall_seconds": 0.11012279998976737,
+        "min_wall_seconds": 0.10782899998594075,
+        "mean_wall_seconds": 0.11012279998976737,
+        "median_cpu_seconds": 0.09375,
+        "cpu_over_wall_median": 0.851322342046436
+      }
+    ],
+    "supported_configuration_variants": {
+      "baseline_collision_free_anisotropic_B50G": {
+        "repeats": 2,
+        "wall_seconds": [
+          0.11493040004279464,
+          0.08529259997885674
+        ],
+        "cpu_process_seconds": [
+          0.125,
+          0.078125
+        ],
+        "median_wall_seconds": 0.1001115000108257,
+        "min_wall_seconds": 0.08529259997885674,
+        "mean_wall_seconds": 0.1001115000108257,
+        "median_cpu_seconds": 0.1015625,
+        "cpu_over_wall_median": 1.0144938392593998
+      },
+      "isotropic_radiation_B50G": {
+        "repeats": 2,
+        "wall_seconds": [
+          0.0711298999376595,
+          0.07059010001830757
+        ],
+        "cpu_process_seconds": [
+          0.078125,
+          0.0625
+        ],
+        "median_wall_seconds": 0.07085999997798353,
+        "min_wall_seconds": 0.07059010001830757,
+        "mean_wall_seconds": 0.07085999997798353,
+        "median_cpu_seconds": 0.0703125,
+        "cpu_over_wall_median": 0.9922734973447129
+      },
+      "zero_field": {
+        "repeats": 2,
+        "wall_seconds": [
+          0.060570500092580914,
+          0.05652749992441386
+        ],
+        "cpu_process_seconds": [
+          0.0625,
+          0.046875
+        ],
+        "median_wall_seconds": 0.05854900000849739,
+        "min_wall_seconds": 0.05652749992441386,
+        "mean_wall_seconds": 0.05854900000849739,
+        "median_cpu_seconds": 0.0546875,
+        "cpu_over_wall_median": 0.934046695794344
+      },
+      "collision_enabled_partial_rate_2e8": {
+        "repeats": 2,
+        "wall_seconds": [
+          0.21262150001712143,
+          0.182796600041911
+        ],
+        "cpu_process_seconds": [
+          0.203125,
+          0.15625
+        ],
+        "median_wall_seconds": 0.19770905002951622,
+        "min_wall_seconds": 0.182796600041911,
+        "mean_wall_seconds": 0.19770905002951622,
+        "median_cpu_seconds": 0.1796875,
+        "cpu_over_wall_median": 0.9088481279596166
+      },
+      "strong_field_B1000G": {
+        "repeats": 2,
+        "wall_seconds": [
+          0.08821160008665174,
+          0.09322649997193366
+        ],
+        "cpu_process_seconds": [
+          0.09375,
+          0.09375
+        ],
+        "median_wall_seconds": 0.0907190500292927,
+        "min_wall_seconds": 0.08821160008665174,
+        "mean_wall_seconds": 0.0907190500292927,
+        "median_cpu_seconds": 0.09375,
+        "cpu_over_wall_median": 1.0334102922123702
+      },
+      "with_zeeman_diagnostics": {
+        "repeats": 2,
+        "wall_seconds": [
+          0.09251049999147654,
+          0.10401990008540452
+        ],
+        "cpu_process_seconds": [
+          0.078125,
+          0.09375
+        ],
+        "median_wall_seconds": 0.09826520003844053,
+        "min_wall_seconds": 0.09251049999147654,
+        "mean_wall_seconds": 0.09826520003844053,
+        "median_cpu_seconds": 0.0859375,
+        "cpu_over_wall_median": 0.874546634682288
+      },
+      "supported_atomic_model_scope": "Only He I 10830 M2-A two-term NIST model is supported for science; no alternative atomic models to benchmark."
+    },
+    "batch_field_scan_sequential": {
+      "n_jobs": 8,
+      "wall_seconds_total": 0.7035714000230655,
+      "mean_wall_seconds_per_job": 0.0879435875103809,
+      "jobs": [
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wall_seconds": 0.0584861000534147,
+          "max_I": 9.99999909212419e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.0001
+          ],
+          "wall_seconds": 0.08883410005364567,
+          "max_I": 9.99999912288259e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.0005
+          ],
+          "wall_seconds": 0.0880092999432236,
+          "max_I": 9.999999121948728e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.001
+          ],
+          "wall_seconds": 0.08771730004809797,
+          "max_I": 9.999999121904269e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.002
+          ],
+          "wall_seconds": 0.09716830006800592,
+          "max_I": 9.999999121889838e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.005
+          ],
+          "wall_seconds": 0.0942752999253571,
+          "max_I": 9.999999121863559e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.01
+          ],
+          "wall_seconds": 0.09378660004585981,
+          "max_I": 9.999999121780433e-10,
+          "validation_ok": true
+        },
+        {
+          "field_T": [
+            0.0,
+            0.0,
+            0.02
+          ],
+          "wall_seconds": 0.09527169994544238,
+          "max_I": 9.999999121449598e-10,
+          "validation_ok": true
+        }
+      ]
+    },
+    "batch_field_scan_process_pool": {
+      "2_workers": {
+        "workers": 2,
+        "wall_seconds_total": 1.4544108000118285,
+        "speedup_vs_sequential": 0.48375012067934553,
+        "worker_results": [
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.10118660004809499,
+            "max_I": 9.99999909212419e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "wall_seconds": 0.13337589998263866,
+            "max_I": 9.99999912288259e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.0005
+            ],
+            "wall_seconds": 0.09042390005197376,
+            "max_I": 9.999999121948728e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.001
+            ],
+            "wall_seconds": 0.09031779994256794,
+            "max_I": 9.999999121904269e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.002
+            ],
+            "wall_seconds": 0.0927342000650242,
+            "max_I": 9.999999121889838e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "wall_seconds": 0.09133790002670139,
+            "max_I": 9.999999121863559e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.01
+            ],
+            "wall_seconds": 0.08994149998761714,
+            "max_I": 9.999999121780433e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.02
+            ],
+            "wall_seconds": 0.08803310000803322,
+            "max_I": 9.999999121449598e-10,
+            "validation_ok": true
+          }
+        ],
+        "note": "Windows spawn startup/import overhead included; synthetic batch is small."
+      },
+      "4_workers": {
+        "workers": 4,
+        "wall_seconds_total": 1.1511875999858603,
+        "speedup_vs_sequential": 0.6111700647502695,
+        "worker_results": [
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.1105358999921009,
+            "max_I": 9.99999909212419e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "wall_seconds": 0.17842500004917383,
+            "max_I": 9.99999912288259e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.0005
+            ],
+            "wall_seconds": 0.19516539992764592,
+            "max_I": 9.999999121948728e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.001
+            ],
+            "wall_seconds": 0.19838269997853786,
+            "max_I": 9.999999121904269e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.002
+            ],
+            "wall_seconds": 0.0955943000735715,
+            "max_I": 9.999999121889838e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.005
+            ],
+            "wall_seconds": 0.0901875999988988,
+            "max_I": 9.999999121863559e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.01
+            ],
+            "wall_seconds": 0.0902623999863863,
+            "max_I": 9.999999121780433e-10,
+            "validation_ok": true
+          },
+          {
+            "field_T": [
+              0.0,
+              0.0,
+              0.02
+            ],
+            "wall_seconds": 0.0888374000787735,
+            "max_I": 9.999999121449598e-10,
+            "validation_ok": true
+          }
+        ],
+        "note": "Windows spawn startup/import overhead included; synthetic batch is small."
+      }
+    },
+    "memory": {
+      "synthesis_41pt_wall_seconds": 0.6570916000055149,
+      "python_tracemalloc_current_mb": 0.07713031768798828,
+      "python_tracemalloc_peak_mb": 0.7427444458007812,
+      "process_peak_working_set_before_mb": null,
+      "process_peak_working_set_after_mb": null,
+      "process_peak_working_set_delta_mb": null,
+      "note": "Process working set is monotonic peak including interpreter/packages; delta is approximate. Arrays are small (41x4 Stokes plus 90x90 SEE and coefficient matrices)."
+    }
+  },
+  "analysis": {
+    "linear_fit_slope_seconds_per_wavelength_point": 0.000162022694845506,
+    "linear_fit_intercept_seconds": 0.08453870021947942,
+    "linear_fit_r2": 0.9725417962859692,
+    "see_solve_median_seconds": 0.03249420004431158,
+    "full_magnetic_interaction_median_seconds": 0.06590020004659891,
+    "full_synthesis_41pt_median_seconds": 0.09198280004784465,
+    "estimated_coefficient_transfer_part_at_41pt_seconds": 0.059488600003533065,
+    "workload_classification": "CPU-bound single-threaded Python/NumPy/SciPy for this small dense problem",
+    "evidence": {
+      "single_synthesis_cpu_over_wall_median": 0.8493435724870677,
+      "memory_peak_tracemalloc_mb": 0.7427444458007812,
+      "runtime_scaling": "linear in wavelength points above fixed SEE/Hamiltonian cost",
+      "process_pool_speedup_vs_sequential": {
+        "2_workers": 0.48375012067934553,
+        "4_workers": 0.6111700647502695
+      }
+    },
+    "bottlenecks": [
+      "Full SEE + Hanle diagnostics + exact field-dressed Hamiltonian stage is repeated once per full synthesis call (fixed cost ~0.1 s scale); integrated workflow can reuse a precomputed magnetic result for multi-output reuse.",
+      "Per-frequency polarized coefficient assembly and exact 5x5 matrix exponential scale linearly with wavelength points; Python-level loops/small dense linear algebra dominate.",
+      "For batches, each magnetic-field configuration is independent and CPU-bound; process-level parallelism is applicable but small batches are sensitive to spawn/import overhead on Windows."
+    ],
+    "multicore_suitability": "Suitable for independent batch/job-level process parallelism for large enough batches; not currently internally multithreaded within one synthesis. Measure startup overhead and batch size before relying on speedup.",
+    "gpu_suitability": "No cloud GPU configured and no GPU code added. The current 90x90 dense SEE and tiny per-frequency 2x2/5x5 linear algebra are CPU-oriented; GPU acceleration is not expected to help automatically and would require batched/vectorized reformulation for large grids. Do not assume GPU benefit."
+  },
+  "limitations": [
+    "Timings are single-run local measurements with OS scheduler noise; absolute values are hardware-specific, not production SLAs.",
+    "Only He I 10830 M2-A atomic model is supported; alternative atomic models cannot be benchmarked.",
+    "Tracemalloc measures Python allocations; process working-set delta is approximate."
+  ]
+}
